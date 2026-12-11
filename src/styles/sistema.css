@@ -373,3 +373,20 @@ h1, h2, h3, h4 { font-family: var(--font-heading); letter-spacing: -0.01em; }
   }
   .data-table-scroll.rolou-lado tr > :nth-child(2)::after, .data-table-scroll.rolou-lado tr > :first-child::after { opacity: 1; }
 }
+
+/* ---------------------------- Barra de status ---------------------------- */
+.status-bar {
+  position: sticky; bottom: 0; z-index: 20; display: flex; align-items: center; gap: 0; height: 26px; margin-top: 24px;
+  padding: 0 calc(var(--gutter) - 8px); border-top: 1px solid var(--border); background: var(--header);
+  font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden;
+}
+.status-bar-item { display: inline-flex; align-items: center; gap: 6px; padding: 0 8px; height: 100%; }
+.status-bar-item + .status-bar-item { border-left: 1px solid var(--border); }
+.status-bar-espaco { flex: 1; }
+.status-bar-espaco + .status-bar-item { border-left: 0; }
+.status-conexao.is-online { color: var(--accent); }
+.status-conexao.is-erro { color: var(--error); }
+.status-conexao.is-checando svg { animation: spin 1.2s linear infinite; }
+@media (max-width: 699px) {
+  .status-bar .status-bar-item:not(.status-conexao):not(:nth-child(2)) { display: none; }
+}

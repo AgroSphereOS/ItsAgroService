@@ -1,8 +1,9 @@
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { StatusBar } from './status-bar';
 import { motion } from 'framer-motion';
 import { Monitor, Moon, Search, Settings2, Sparkles, Sun } from 'lucide-react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { findArea, findPage, PLATFORM_VERSION, CLIENT_NAME, DEVELOPER_NAME } from '../../config/navigation';
+import { findArea, findPage, CLIENT_NAME, DEVELOPER_NAME, PLATFORM_VERSION } from '../../config/navigation';
 import { useNavegacaoPermitida, useSomenteLeitura, useUsuario } from '../../providers/auth-provider';
 import { PERFIL_ROTULO } from '../../config/access';
 import { AUTH_MODE } from '../../services/auth-api';
@@ -102,10 +103,7 @@ export function AppShell() {
           </motion.div>
         </ErrorBoundary>
       </main>
-      <footer className="app-footer">
-        <span>{CLIENT_NAME}<span className="footer-divider">/</span>Gestão de inspeções e operações agroindustriais</span>
-        <span className="footer-dev">Desenvolvido por {DEVELOPER_NAME}<span className="footer-divider">/</span>v{PLATFORM_VERSION}</span>
-      </footer>
+      <StatusBar />
     </div>
     <Modal open={mobileOpen} onClose={() => setMobileOpen(false)} title={'Navega\u00e7\u00e3o'} variant="navigation" hideHeader className="mobile-sidebar-dialog">
       <Sidebar mobile onNavigate={() => setMobileOpen(false)} onWorkspace={openWorkspace} onCommand={openSearch} />

@@ -2,11 +2,8 @@ import { Link } from 'react-router-dom';
 import { CreditCard, FileChartColumn, TrendingDown, TrendingUp, Wallet } from 'lucide-react';
 import { BarChartH, ChartCard, DonutChart, SaldoDivergente } from '../../components/charts/charts';
 import { DataTable } from '../../components/ui/data-table/data-table';
-import { LiveBadge } from '../../components/ui/live-badge';
 import { PageHeading } from '../../components/ui/page-heading';
 import { useAdministracao } from '../../providers/administracao-provider';
-import { usoRealtime } from '../../hooks/use-live-status';
-import { useSyncStatus } from '../../services/realtime-sync';
 import { formatBRL, type ContaBancariaRecord, type GrupoContaPagar } from '../../data/administracao-data';
 import { COR_GRUPO_PAGAR } from '../../data/financeiro-hub-data';
 import { formatCompacto } from '../../data/gestao-data';
@@ -23,8 +20,6 @@ export default function FinanceiroPage() {
   const saldoNegativo = contasBancarias.filter((c) => c.saldo < 0).reduce((acc, c) => acc + c.saldo, 0);
   const cartoesAtivos = cartoes.filter((c) => c.ativo);
   const limiteAtivo = cartoesAtivos.reduce((acc, c) => acc + c.limiteMensal, 0);
-  const { sincronizadoEm, contexto } = usoRealtime();
-  const syncStatus = useSyncStatus();
 
 
   const colunasContas: ColumnDef<ContaBancariaRecord>[] = [
@@ -52,7 +47,6 @@ export default function FinanceiroPage() {
         description="Posição de caixa consolidada, fluxo previsto e compromissos da operação."
         action={
           <div className="page-heading-actions">
-            <LiveBadge updated={sincronizadoEm} context={contexto} cloud={syncStatus === 'online' || syncStatus === 'syncing'} />
             <Link to="/relatorios?categoria=Financeiro" className="button button-secondary button-sm"><FileChartColumn size={15} />Consultar relat&oacute;rios</Link>
           </div>
         }

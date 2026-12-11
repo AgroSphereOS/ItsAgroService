@@ -7,9 +7,6 @@ import { IconButton } from '../../components/ui/button';
 import { Tooltip } from '../../components/ui/tooltip';
 import { useToast } from '../../providers/toast-provider';
 import { useLiveMetrics } from '../../hooks/use-live-metrics';
-import { usoRealtime } from '../../hooks/use-live-status';
-import { useSyncStatus } from '../../services/realtime-sync';
-import { LiveBadge } from '../../components/ui/live-badge';
 import {
   CARGOS_MATRIZ, COMPOSICAO_EFETIVO, COORDENACOES_PRODUCAO,
   LANCAMENTOS_DIARIOS, MATRIZ_COLABORADORES, PRODUCAO_META,
@@ -23,8 +20,6 @@ type VisaoMatriz = 'coordenacao' | 'supervisao';
 export function CockpitPanel() {
   const { toast } = useToast();
   const live = useLiveMetrics();
-  const { sincronizadoEm, contexto } = usoRealtime();
-  const syncStatus = useSyncStatus();
   const [visao, setVisao] = useState<VisaoMatriz>('coordenacao');
   const producao = {
     realizado: live.producaoRealizada,
@@ -141,7 +136,6 @@ export function CockpitPanel() {
         <ChartCard
           title="Produção × Meta"
           description="Acompanhamento do volume classificado no período"
-          action={<LiveBadge updated={sincronizadoEm} context={contexto} label="Produção em tempo real" cloud={syncStatus === 'online' || syncStatus === 'syncing'} />}
           className="cockpit-meta-card"
         >
           <div className="cockpit-meta-head">
