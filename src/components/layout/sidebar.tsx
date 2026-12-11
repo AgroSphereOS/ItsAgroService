@@ -3,7 +3,8 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown, CircleHelp, House, Search, Sprout, X } from 'lucide-react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { findArea, PLATFORM_VERSION } from '../../config/navigation';
-import { useNavegacaoPermitida } from '../../providers/auth-provider';
+import { useNavegacaoPermitida, useUsuario } from '../../providers/auth-provider';
+import { PERFIL_ROTULO } from '../../config/access';
 import { useWorkspace } from '../../providers/workspace-provider';
 import { PoweredBy } from '../brand';
 import { ITSLogo } from '../its-logo';
@@ -23,6 +24,7 @@ interface SidebarProps {
 export function Sidebar({ compact = false, mobile = false, onNavigate, onWorkspace, onCommand }: SidebarProps) {
   const { preferences } = useWorkspace();
   const { areas, configuracoes } = useNavegacaoPermitida();
+  const usuario = useUsuario();
   const { pathname } = useLocation();
   const activeArea = findArea(pathname);
   const [expanded, setExpanded] = useState<WorkAreaId | null>(activeArea?.id ?? null);
@@ -67,14 +69,14 @@ export function Sidebar({ compact = false, mobile = false, onNavigate, onWorkspa
       {mobile && <IconButton icon={X} label="Fechar navegacao" onClick={onNavigate} />}
     </div>
 
-    <Tooltip content="Seu workspace local" side={compact ? 'right' : 'bottom'} className="workspace-tooltip">
-      <button type="button" className="workspace-switcher" onClick={onWorkspace} aria-label="Abrir opcoes do workspace">
+    <Tooltip content="Sobre o workspace" side={compact ? 'right' : 'bottom'} className="workspace-tooltip">
+      <button type="button" className="workspace-switcher" onClick={onWorkspace} aria-label="Sobre o workspace">
         <span className="workspace-symbol"><Sprout size={19} strokeWidth={1.6} /></span>
         {!compact && (
           <>
             <span className="workspace-switcher-text">
               <strong>{preferences.workspaceName}</strong>
-              <small>Ambiente local</small>
+              <small>{PERFIL_ROTULO[usuario.perfil]}{usuario.empresa ? ` · ${usuario.empresa}` : ''}</small>
             </span>
             <ChevronDown size={14} />
           </>

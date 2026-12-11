@@ -48,10 +48,10 @@ test('audit entries reach the API when the sync is active', async ({ page }) => 
   });
 
   await page.goto('/pessoas/clientes');
-  await page.getByRole('button', { name: 'Novo Cliente', exact: true }).click();
+  await page.getByRole('button', { name: 'Novo cliente', exact: true }).click();
   await page.locator('#cliente-razao').fill('SINCRONIZADO LTDA');
   await page.locator('#cliente-cnpj').fill('44.555.666/0001-70');
-  await page.getByRole('button', { name: 'Salvar Cliente', exact: true }).click();
+  await page.getByRole('button', { name: 'Salvar cliente', exact: true }).click();
   await expect(page.locator('.client-name', { hasText: 'SINCRONIZADO LTDA' })).toBeVisible();
   // Espera o ciclo envie a trilha contendo a criação feita neste teste.
   await expect

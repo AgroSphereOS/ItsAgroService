@@ -58,28 +58,28 @@ export function CockpitPanel() {
     { key: 'ociosos', header: 'Ociosos', width: '90px', align: 'right', render: (r) => <span className="font-mono text-xs">{r.ociosos}</span> },
     { key: 'meta', header: 'Meta (t)', width: '130px', align: 'right', render: (r) => <span className="font-mono text-xs">{formatTon(r.meta)}</span> },
     {
-      key: 'producaoDia', header: 'Prod. Dia (t)', width: '130px', align: 'right',
+      key: 'producaoDia', header: 'Prod. dia (t)', width: '130px', align: 'right',
       render: (r) => <strong className={`font-mono text-xs ${r.producaoDia > 0 ? 'text-accent' : 'text-muted'}`}>{formatTon(r.producaoDia)}</strong>,
     },
     {
-      key: 'percentualMeta', header: '% Meta', width: '150px',
+      key: 'percentualMeta', header: '% meta', width: '150px',
       render: (r) => (
         <div className="cockpit-inline-bar">
           <span className="cockpit-bar-track">
             <span className="cockpit-bar-fill" style={{ width: `${Math.min(r.percentualMeta, 100)}%` }} />
           </span>
-          <span className="font-mono text-[11px]">{formatPercent(r.percentualMeta)}</span>
+          <span className="font-mono text-[13px]">{formatPercent(r.percentualMeta)}</span>
         </div>
       ),
     },
     {
-      key: 'percentualVolume', header: '% Volume', width: '150px',
+      key: 'percentualVolume', header: '% volume', width: '150px',
       render: (r) => (
         <div className="cockpit-inline-bar">
           <span className="cockpit-bar-track">
             <span className="cockpit-bar-fill is-volume" style={{ width: `${Math.min(r.percentualVolume, 100)}%` }} />
           </span>
-          <span className="font-mono text-[11px]">{formatPercent(r.percentualVolume)}</span>
+          <span className="font-mono text-[13px]">{formatPercent(r.percentualVolume)}</span>
         </div>
       ),
     },
@@ -141,7 +141,7 @@ export function CockpitPanel() {
         <ChartCard
           title="Produção × Meta"
           description="Acompanhamento do volume classificado no período"
-          action={<LiveBadge updated={sincronizadoEm} context={contexto} label="Produ\u00e7\u00e3o em tempo real" cloud={syncStatus === 'online' || syncStatus === 'syncing'} />}
+          action={<LiveBadge updated={sincronizadoEm} context={contexto} label="Produção em tempo real" cloud={syncStatus === 'online' || syncStatus === 'syncing'} />}
           className="cockpit-meta-card"
         >
           <div className="cockpit-meta-head">
@@ -161,9 +161,9 @@ export function CockpitPanel() {
           </div>
 
           <p className="cockpit-projection">
-            <TrendingUp size={13} className="text-accent" />
-            No ritmo atual, o dia fecha em <strong>{formatPercent(live.percentualMeta)}</strong> da meta
-            — <strong>{formatTon(live.producaoRealizada)} t</strong>
+            <TrendingUp size={15} className="text-accent" />
+            <span>No ritmo atual, o dia fecha em <strong>{formatPercent(live.percentualMeta)}</strong> da meta
+            ({formatTon(live.producaoRealizada)} t).</span>
           </p>
 
           <div className="cockpit-averages">
@@ -182,19 +182,8 @@ export function CockpitPanel() {
           </div>
         </ChartCard>
 
-        <ChartCard title="Ociosos" description="Colaboradores sem lançamento no período" className="cockpit-idle-card">
-          <div className="cockpit-idle">
-            <strong className="cockpit-idle-value">0</strong>
-            <span className="cockpit-idle-sub">de {live.efetivoTotal} · 0,0%</span>
-            <div className="cockpit-idle-badge">
-              <UserCheck size={15} />
-              Nenhum ocioso no período
-            </div>
-          </div>
-        </ChartCard>
-
         <ChartCard
-          title="Composição do Efetivo · FTE"
+          title="Composição do efetivo · FTE"
           description="Distribuição do quadro ativo por função"
           className="cockpit-fte-card"
         >
@@ -221,6 +210,10 @@ export function CockpitPanel() {
               </li>
             ))}
           </ul>
+          <p className="cockpit-idle-inline">
+            <UserCheck size={16} />
+            <span>Ociosos no período: <strong>0</strong> de {live.efetivoTotal} colaboradores sem lançamento</span>
+          </p>
         </ChartCard>
       </div>
 

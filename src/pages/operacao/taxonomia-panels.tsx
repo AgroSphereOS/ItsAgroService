@@ -55,14 +55,14 @@ export function SementesPanel() {
 
   const columns: ColumnDef<SementeRestritivaRecord>[] = [
     {
-      key: 'nome', header: 'Semente / Infestante',
+      key: 'nome', header: 'Semente / infestante',
       render: (r) => (
         <span className="hierarchy-node">
           <Leaf size={14} className="text-accent" />
           <span className="flex flex-col">
             <strong>{r.nome}</strong>
             {(r.nomeCientifico || r.aliasPopular) && (
-              <small className="text-[10px] text-muted italic">
+              <small className="text-[12px] text-muted italic">
                 {r.nomeCientifico}{r.nomeCientifico && r.aliasPopular ? ' · ' : ''}{r.aliasPopular ? `“${r.aliasPopular}”` : ''}
               </small>
             )}

@@ -98,10 +98,10 @@ test('command search recognizes old names and navigates with the keyboard', asyn
 
 test('bank registrations survive navigation and reload', async ({ page }) => {
   await page.goto('/financeiro/bancos');
-  await page.getByRole('button', { name: 'Novo Banco', exact: true }).click();
+  await page.getByRole('button', { name: 'Novo banco', exact: true }).click();
   await page.locator('#banco-cod').fill('998');
   await page.locator('#banco-nome').fill('Banco de teste de navegacao');
-  await page.getByRole('button', { name: 'Salvar Banco', exact: true }).click();
+  await page.getByRole('button', { name: 'Salvar banco', exact: true }).click();
   await expect(page.getByRole('cell', { name: 'Banco de teste de navegacao', exact: true })).toBeVisible();
   await page.locator('.desktop-sidebar').getByRole('link', { name: 'Fornecedores', exact: true }).click();
   await page.locator('.desktop-sidebar').getByRole('link', { name: 'Institui\u00e7\u00f5es banc\u00e1rias', exact: true }).click();
@@ -111,11 +111,11 @@ test('bank registrations survive navigation and reload', async ({ page }) => {
 
 test('role registrations remain available in the employee form', async ({ page }) => {
   await page.goto('/pessoas/cargos');
-  await page.getByRole('button', { name: 'Novo Cargo', exact: true }).click();
+  await page.getByRole('button', { name: 'Novo cargo', exact: true }).click();
   await page.locator('#c-nome').fill('Cargo de teste de navegacao');
-  await page.getByRole('button', { name: 'Salvar Cargo', exact: true }).click();
+  await page.getByRole('button', { name: 'Salvar cargo', exact: true }).click();
   await page.locator('.desktop-sidebar').getByRole('link', { name: 'Colaboradores', exact: true }).click();
-  await page.getByRole('button', { name: 'Novo Funcion\u00e1rio', exact: true }).click();
+  await page.getByRole('button', { name: 'Novo funcion\u00e1rio', exact: true }).click();
   await expect(page.locator('#f-cargo option', { hasText: 'CARGO DE TESTE DE NAVEGACAO' })).toHaveCount(1);
 });
 
@@ -133,8 +133,8 @@ test('report links open the correct category and CSV still downloads', async ({ 
 test('recent pages and the relocation guide lead to canonical destinations', async ({ page }) => {
   await page.goto('/financeiro/cartoes');
   await page.locator('.desktop-sidebar').getByRole('link', { name: 'Inicio', exact: true }).click();
-  await expect(page.locator('.recent-pages-list')).toContainText('Cart\u00f5es de despesa');
-  await page.getByRole('link', { name: 'Ver guia de navega\u00e7\u00e3o' }).click();
+  await expect(page.locator('.home-links')).toContainText('Cart\u00f5es de despesa');
+  await page.getByRole('link', { name: 'Guia de navega\u00e7\u00e3o' }).click();
   await page.getByRole('textbox', { name: 'Buscar no guia de navegacao' }).fill('tesouraria');
   await page.locator('.guide-destination').click();
   await expect(page).toHaveURL(/\/financeiro\/contas-bancarias$/);
@@ -338,21 +338,21 @@ test('two open tabs share bank account changes in real time', async ({ context, 
 
 test('duplicate CNPJ is rejected when registering a client', async ({ page }) => {
   await page.goto('/pessoas/clientes');
-  await page.getByRole('button', { name: 'Novo Cliente', exact: true }).click();
+  await page.getByRole('button', { name: 'Novo cliente', exact: true }).click();
   await page.locator('#cliente-razao').fill('CLIENTE DUPLICADO TESTE');
   await page.locator('#cliente-cnpj').fill('02.003.402/0009-22');
-  await page.getByRole('button', { name: 'Salvar Cliente', exact: true }).click();
+  await page.getByRole('button', { name: 'Salvar cliente', exact: true }).click();
   await expect(page.getByRole('alert')).toContainText('j\u00e1 est\u00e1 cadastrado');
   await expect(page.getByRole('cell', { name: 'CLIENTE DUPLICADO TESTE' })).toHaveCount(0);
 });
 
 test('client fantasy name is not derived from the first word of razao social', async ({ page }) => {
   await page.goto('/pessoas/clientes');
-  await page.getByRole('button', { name: 'Novo Cliente', exact: true }).click();
+  await page.getByRole('button', { name: 'Novo cliente', exact: true }).click();
   await page.locator('#cliente-razao').fill('EMPRESA TESTE FANTASIA LTDA');
   await page.locator('#cliente-fantasia').fill('FANTASIA CORRETA');
   await page.locator('#cliente-cnpj').fill('11.222.333/0001-81');
-  await page.getByRole('button', { name: 'Salvar Cliente', exact: true }).click();
+  await page.getByRole('button', { name: 'Salvar cliente', exact: true }).click();
   await expect(page.locator('.client-name', { hasText: 'EMPRESA TESTE FANTASIA LTDA' })).toBeVisible();
   const alias = page.locator('.client-alias').first();
   await expect(alias).toHaveText('FANTASIA CORRETA');
@@ -498,10 +498,10 @@ test('sync stays local when the API is unreachable', async ({ page }) => {
 
 test('every mutation registers an audit entry automatically', async ({ page }) => {
   await page.goto('/pessoas/clientes');
-  await page.getByRole('button', { name: 'Novo Cliente', exact: true }).click();
+  await page.getByRole('button', { name: 'Novo cliente', exact: true }).click();
   await page.locator('#cliente-razao').fill('AUDITORIA AUTOMATICA LTDA');
   await page.locator('#cliente-cnpj').fill('11.222.333/0001-81');
-  await page.getByRole('button', { name: 'Salvar Cliente', exact: true }).click();
+  await page.getByRole('button', { name: 'Salvar cliente', exact: true }).click();
   await expect(page.locator('.client-name', { hasText: 'AUDITORIA AUTOMATICA LTDA' })).toBeVisible();
 
   // A trilha é reativa: a criação aparece sem recarregar a página.

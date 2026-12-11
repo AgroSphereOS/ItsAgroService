@@ -172,7 +172,7 @@ export default function EquipePage({ view = 'funcionarios' }: { view?: EquipeTab
     },
     {
       key: 'cargo',
-      header: 'Cargo / Função',
+      header: 'Cargo / função',
       render: (row) => (
         <span className="cargo-tag">
           <Briefcase size={13} className="text-muted" />
@@ -182,7 +182,7 @@ export default function EquipePage({ view = 'funcionarios' }: { view?: EquipeTab
     },
     {
       key: 'supervisao',
-      header: 'Supervisão / Posto',
+      header: 'Supervisão / posto',
       width: '180px',
       render: (row) => (
         <div className="vinculo-cell">
@@ -248,7 +248,7 @@ export default function EquipePage({ view = 'funcionarios' }: { view?: EquipeTab
   const cargoColumns: ColumnDef<CargoRecord>[] = [
     {
       key: 'nome',
-      header: 'Nome do Cargo',
+      header: 'Nome do cargo',
       render: (row) => (
         <div className="cargo-cell">
           <strong className="text-text font-medium">{row.nome}</strong>
@@ -289,7 +289,7 @@ export default function EquipePage({ view = 'funcionarios' }: { view?: EquipeTab
     },
     {
       key: 'totalFuncionarios',
-      header: 'Efetivo Alocado',
+      header: 'Efetivo alocado',
       width: '150px',
       render: (row) => (
         <span className="count-pill">
@@ -333,7 +333,7 @@ export default function EquipePage({ view = 'funcionarios' }: { view?: EquipeTab
             }}
           >
             <Plus size={16} />
-            {tab === 'funcionarios' ? 'Novo Funcionário' : 'Novo Cargo'}
+            {tab === 'funcionarios' ? 'Novo funcionário' : 'Novo cargo'}
           </Button>
         }
       />
@@ -457,7 +457,7 @@ export default function EquipePage({ view = 'funcionarios' }: { view?: EquipeTab
               Cancelar
             </Button>
             <Button type="submit" form="novo-func-form">
-              Confirmar Admissão
+              Confirmar admissão
             </Button>
           </>
         }
@@ -548,7 +548,7 @@ export default function EquipePage({ view = 'funcionarios' }: { view?: EquipeTab
               Cancelar
             </Button>
             <Button type="submit" form="novo-cargo-form">
-              Salvar Cargo
+              Salvar cargo
             </Button>
           </>
         }

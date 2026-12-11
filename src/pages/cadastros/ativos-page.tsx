@@ -80,11 +80,11 @@ export default function AtivosPage() {
   const categoriaColumns: ColumnDef<CategoriaAtivoRecord>[] = [
     {
       key: 'nome',
-      header: 'Nome da Categoria',
+      header: 'Nome da categoria',
       render: (row) => (
         <div className="flex flex-col">
           <strong className="text-text font-medium text-xs">{row.nome}</strong>
-          <span className="text-[11px] text-muted">{row.tipo}</span>
+          <span className="text-[13px] text-muted">{row.tipo}</span>
         </div>
       )
     },
@@ -109,7 +109,7 @@ export default function AtivosPage() {
     },
     {
       key: 'totalAtivos',
-      header: 'Qtd. Ativos',
+      header: 'Qtd. ativos',
       width: '110px',
       render: (row) => (
         <span className="count-pill">
@@ -123,17 +123,17 @@ export default function AtivosPage() {
   const marcaColumns: ColumnDef<MarcaAtivoRecord>[] = [
     {
       key: 'nome',
-      header: 'Nome da Marca',
+      header: 'Nome da marca',
       render: (row) => (
         <div className="flex flex-col">
           <strong className="text-text font-medium text-xs">{row.nome}</strong>
-          <span className="text-[11px] text-muted">Origem: {row.origem}</span>
+          <span className="text-[13px] text-muted">Origem: {row.origem}</span>
         </div>
       )
     },
     {
       key: 'totalItens',
-      header: 'Itens em Uso',
+      header: 'Itens em uso',
       width: '110px',
       render: (row) => (
         <span className="count-pill">
@@ -152,10 +152,10 @@ export default function AtivosPage() {
         action={
           <div className="flex items-center gap-2">
             <Button variant="secondary" size="sm" onClick={() => setIsAddMarcaModal(true)}>
-              <Plus size={15} /> Nova Marca
+              <Plus size={15} /> Nova marca
             </Button>
             <Button size="sm" onClick={() => setIsAddCatModal(true)}>
-              <Plus size={15} /> Nova Categoria
+              <Plus size={15} /> Nova categoria
             </Button>
           </div>
         }
@@ -215,11 +215,11 @@ export default function AtivosPage() {
         }
       />
 
-      {/* Modal Nova Categoria */}
+      {/* Modal Nova categoria */}
       <Modal
         open={isAddCatModal}
         onClose={() => setIsAddCatModal(false)}
-        title="Cadastrar Categoria de Ativo"
+        title="Cadastrar categoria de ativo"
         description="Crie uma nova classificação técnica para bens e equipamentos."
         size="md"
         footer={
@@ -228,7 +228,7 @@ export default function AtivosPage() {
               Cancelar
             </Button>
             <Button type="submit" form="nova-cat-form">
-              Salvar Categoria
+              Salvar categoria
             </Button>
           </>
         }
@@ -276,11 +276,11 @@ export default function AtivosPage() {
         </form>
       </Modal>
 
-      {/* Modal Nova Marca */}
+      {/* Modal Nova marca */}
       <Modal
         open={isAddMarcaModal}
         onClose={() => setIsAddMarcaModal(false)}
-        title="Homologar Nova Marca"
+        title="Homologar Nova marca"
         description="Cadastre um fabricante aprovado para fornecimento de equipamentos."
         size="md"
         footer={
@@ -289,7 +289,7 @@ export default function AtivosPage() {
               Cancelar
             </Button>
             <Button type="submit" form="nova-marca-form">
-              Salvar Fabricante
+              Salvar fabricante
             </Button>
           </>
         }

@@ -214,3 +214,9 @@
 [data-somente-leitura] :is(button, .button):has(> .lucide-plus, > .lucide-trash, > .lucide-pencil, > .lucide-square-pen) {
   display: none !important;
 }
+
+/* Escala tipográfica: utilitários pequenos sobem para o mínimo legível,
+   e números usam a fonte do texto com algarismos alinhados. */
+.text-xs { font-size: 13px; line-height: 1.45; }
+.font-mono { font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+td, .data-cell, .kpi-value, strong { font-variant-numeric: tabular-nums; }

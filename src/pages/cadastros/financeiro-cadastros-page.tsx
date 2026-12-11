@@ -121,7 +121,7 @@ export default function FinanceiroCadastrosPage({ view = 'bancos' }: { view?: Fi
     },
     {
       key: 'nome',
-      header: 'Instituição Bancária',
+      header: 'Instituição bancária',
       render: (row) => (
         <div className="flex items-center gap-2">
           <Building size={15} className="text-muted" />
@@ -131,7 +131,7 @@ export default function FinanceiroCadastrosPage({ view = 'bancos' }: { view?: Fi
     },
     {
       key: 'status',
-      header: 'Status Operacional',
+      header: 'Status operacional',
       width: '160px',
       render: (row) => (
         <span className="status-pill status-pill-accent">
@@ -142,7 +142,7 @@ export default function FinanceiroCadastrosPage({ view = 'bancos' }: { view?: Fi
     },
     {
       key: 'contasVinculadas',
-      header: 'Contas Vinculadas',
+      header: 'Contas vinculadas',
       width: '160px',
       render: (row) => (
         <span className="count-pill">
@@ -156,11 +156,11 @@ export default function FinanceiroCadastrosPage({ view = 'bancos' }: { view?: Fi
   const fornecedorColumns: ColumnDef<FornecedorRecord>[] = [
     {
       key: 'nome',
-      header: 'Razão Social / Nome',
+      header: 'Razão social / nome',
       render: (row) => (
         <div className="flex flex-col">
           <strong className="text-text font-medium text-xs">{row.nome}</strong>
-          <span className="text-[11px] text-muted font-mono">{row.cnpj}</span>
+          <span className="text-[13px] text-muted font-mono">{row.cnpj}</span>
         </div>
       )
     },
@@ -190,11 +190,11 @@ export default function FinanceiroCadastrosPage({ view = 'bancos' }: { view?: Fi
   const categoriaDespesaColumns: ColumnDef<CategoriaDespesaRecord>[] = [
     {
       key: 'nome',
-      header: 'Nome da Categoria',
+      header: 'Nome da categoria',
       render: (row) => (
         <div className="flex flex-col">
           <strong className="text-text font-medium text-xs">{row.nome}</strong>
-          <span className="text-[11px] text-muted">{row.descricao}</span>
+          <span className="text-[13px] text-muted">{row.descricao}</span>
         </div>
       )
     },
@@ -214,7 +214,7 @@ export default function FinanceiroCadastrosPage({ view = 'bancos' }: { view?: Fi
   const tipoDocColumns: ColumnDef<TipoDocumentoCaixaRecord>[] = [
     {
       key: 'nome',
-      header: 'Tipo de Documento Fiscal',
+      header: 'Tipo de documento fiscal',
       render: (row) => (
         <div className="flex items-center gap-2">
           <Receipt size={14} className="text-muted" />
@@ -234,7 +234,7 @@ export default function FinanceiroCadastrosPage({ view = 'bancos' }: { view?: Fi
     },
     {
       key: 'prazoEnvioHoras',
-      header: 'Prazo Limite',
+      header: 'Prazo limite',
       width: '120px',
       render: (row) => <span className="text-xs font-mono text-secondary">{row.prazoEnvioHoras}h</span>
     }
@@ -243,17 +243,17 @@ export default function FinanceiroCadastrosPage({ view = 'bancos' }: { view?: Fi
   const tipoDespesaColumns: ColumnDef<TipoDespesaCaixaRecord>[] = [
     {
       key: 'nome',
-      header: 'Rubrica de Despesa',
+      header: 'Rubrica de despesa',
       render: (row) => (
         <div className="flex flex-col">
           <strong className="text-text font-medium text-xs">{row.nome}</strong>
-          <span className="text-[11px] text-muted">{row.categoria}</span>
+          <span className="text-[13px] text-muted">{row.categoria}</span>
         </div>
       )
     },
     {
       key: 'maximoAceito',
-      header: 'Teto / Limite Operacional',
+      header: 'Teto / limite operacional',
       width: '180px',
       render: (row) => (
         <span className="status-pill status-pill-blue font-mono font-medium">
@@ -283,12 +283,12 @@ export default function FinanceiroCadastrosPage({ view = 'bancos' }: { view?: Fi
           <div className="flex items-center gap-2">
             {tab === 'bancos' && (
               <Button onClick={() => setIsAddBancoModal(true)}>
-                <Plus size={16} /> Novo Banco
+                <Plus size={16} /> Novo banco
               </Button>
             )}
             {tab === 'fornecedores' && (
               <Button onClick={() => setIsAddFornecedorModal(true)}>
-                <Plus size={16} /> Novo Fornecedor
+                <Plus size={16} /> Novo fornecedor
               </Button>
             )}
             {tab === 'caixa' && (
@@ -439,11 +439,11 @@ export default function FinanceiroCadastrosPage({ view = 'bancos' }: { view?: Fi
         }
       />
 
-      {/* Modal Novo Banco */}
+      {/* Modal Novo banco */}
       <Modal
         open={isAddBancoModal}
         onClose={() => setIsAddBancoModal(false)}
-        title="Cadastrar Instituição Bancária"
+        title="Cadastrar instituição bancária"
         description="Homologue um novo código bancário FEBRABAN para transações."
         size="md"
         footer={
@@ -452,7 +452,7 @@ export default function FinanceiroCadastrosPage({ view = 'bancos' }: { view?: Fi
               Cancelar
             </Button>
             <Button type="submit" form="novo-banco-form">
-              Salvar Banco
+              Salvar banco
             </Button>
           </>
         }
@@ -484,7 +484,7 @@ export default function FinanceiroCadastrosPage({ view = 'bancos' }: { view?: Fi
         </form>
       </Modal>
 
-      {/* Modal Novo Fornecedor */}
+      {/* Modal Novo fornecedor */}
       <Modal
         open={isAddFornecedorModal}
         onClose={() => setIsAddFornecedorModal(false)}
@@ -497,7 +497,7 @@ export default function FinanceiroCadastrosPage({ view = 'bancos' }: { view?: Fi
               Cancelar
             </Button>
             <Button type="submit" form="novo-fornecedor-form">
-              Confirmar Homologação
+              Confirmar homologação
             </Button>
           </>
         }

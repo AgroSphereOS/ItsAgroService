@@ -50,7 +50,7 @@ export function PdfPreview({
           <span className="count-pill">{paginas} página(s)</span>
           <span className="count-pill">{registros} registro(s)</span>
         </div>
-        <div className="pdf-orientation" role="group" aria-label="Orienta\u00e7\u00e3o da folha">
+        <div className="pdf-orientation" role="group" aria-label="Orientação da folha">
           <span className="pdf-orientation-label">Orienta&ccedil;&atilde;o</span>
           <button type="button" aria-pressed={orientacao === 'retrato'} onClick={() => onOrientacao('retrato')}
             className={cn('pdf-orientation-btn', orientacao === 'retrato' && 'is-active')}>

@@ -635,6 +635,7 @@ export function DataTable<T extends { id: string }>({
                     {columns.map((col) => (
                       <td
                         key={col.key}
+                        data-label={typeof col.header === 'string' ? col.header : undefined}
                         className={cn(
                           col.align === 'center' && 'text-center',
                           col.align === 'right' && 'text-right'

@@ -76,7 +76,7 @@ export function MalhaOperacionalPanel() {
   const vinculoColumns: ColumnDef<(typeof vinculos)[number]>[] = [
     { key: 'cidade', header: 'Cidade', render: (r) => <span className="hierarchy-node"><MapPin size={14} className="text-accent" /><strong>{r.cidade}</strong></span> },
     { key: 'uf', header: 'UF', width: '70px', render: (r) => <span className="uf-badge">{r.uf}</span> },
-    { key: 'tipoLocal', header: 'Tipo do Local', width: '180px', render: (r) => <span className="status-pill status-pill-neutral">{r.tipoLocal}</span> },
+    { key: 'tipoLocal', header: 'Tipo do local', width: '180px', render: (r) => <span className="status-pill status-pill-neutral">{r.tipoLocal}</span> },
     { key: 'supervisaoNome', header: 'Supervisão', width: '200px', render: (r) => <span className="hierarchy-person">{r.supervisaoNome}</span> },
     { key: 'coordenacaoNome', header: 'Coordenação', width: '150px', render: (r) => <span className="status-pill status-pill-blue">{r.coordenacaoNome}</span> },
   ];
@@ -230,12 +230,12 @@ export function LocaisServicoPanel() {
   };
 
   const localColumns: ColumnDef<(typeof locaisServico)[number]>[] = [
-    { key: 'nome', header: 'Nome do Local', render: (r) => <span className="hierarchy-node"><Building2 size={14} className="text-accent" /><strong>{r.nome}</strong></span> },
+    { key: 'nome', header: 'Nome do local', render: (r) => <span className="hierarchy-node"><Building2 size={14} className="text-accent" /><strong>{r.nome}</strong></span> },
     { key: 'telefone', header: 'Telefone', width: '150px', render: (r) => <span className="font-mono text-xs">{r.telefone}</span> },
     { key: 'tipo', header: 'Tipo', width: '170px', render: (r) => <span className="status-pill status-pill-blue">{r.tipo}</span> },
     { key: 'localizacao', header: 'Localização', width: '190px', render: (r) => <span className="text-xs text-secondary">{r.localizacao}</span> },
     {
-      key: 'distanciaMaximaKm', header: 'Distância Máx.', width: '140px', align: 'right',
+      key: 'distanciaMaximaKm', header: 'Distância máx.', width: '140px', align: 'right',
       render: (r) => r.distanciaMaximaKm > 0
         ? <span className="font-mono text-xs">{r.distanciaMaximaKm} km</span>
         : <span className="text-muted text-xs">—</span>,
@@ -243,9 +243,9 @@ export function LocaisServicoPanel() {
   ];
 
   const tipoColumns: ColumnDef<(typeof tiposLocal)[number]>[] = [
-    { key: 'nome', header: 'Tipo do Local', render: (r) => <strong className="text-text font-medium text-xs">{r.nome}</strong> },
+    { key: 'nome', header: 'Tipo do local', render: (r) => <strong className="text-text font-medium text-xs">{r.nome}</strong> },
     {
-      key: 'requerDistanciaMaxima', header: 'Exige Distância', width: '140px',
+      key: 'requerDistanciaMaxima', header: 'Exige distância', width: '140px',
       render: (r) => <span className={`status-pill ${r.requerDistanciaMaxima ? 'status-pill-accent' : 'status-pill-neutral'}`}>{r.requerDistanciaMaxima ? 'Sim' : 'Não'}</span>,
     },
   ];
@@ -383,7 +383,7 @@ export function IntegraPanel() {
   };
 
   const arqColumns: ColumnDef<(typeof tiposArquivo)[number]>[] = [
-    { key: 'nome', header: 'Tipo de Documento', render: (r) => <strong className="text-text font-medium text-xs">{r.nome}</strong> },
+    { key: 'nome', header: 'Tipo de documento', render: (r) => <strong className="text-text font-medium text-xs">{r.nome}</strong> },
     {
       key: 'quemPodeEnviar', header: 'Quem pode enviar', width: '210px',
       render: (r) => <span className={`status-pill ${r.quemPodeEnviar === 'Classificador' ? 'status-pill-accent' : 'status-pill-blue'}`}>{r.quemPodeEnviar}</span>,
@@ -506,7 +506,7 @@ export function ProdutoresPanel() {
   };
 
   const columns: ColumnDef<(typeof produtores)[number]>[] = [
-    { key: 'nome', header: 'Produtor / Razão Social', render: (r) => <span className="hierarchy-node"><UserRoundCog size={14} className="text-accent" /><strong>{r.nome}</strong></span> },
+    { key: 'nome', header: 'Produtor / razão social', render: (r) => <span className="hierarchy-node"><UserRoundCog size={14} className="text-accent" /><strong>{r.nome}</strong></span> },
     { key: 'documento', header: 'CPF / CNPJ', width: '180px', render: (r) => <span className="font-mono text-xs">{r.documento}</span> },
     { key: 'tipoDocumento', header: 'Tipo', width: '90px', render: (r) => <span className={`status-pill ${r.tipoDocumento === 'CPF' ? 'status-pill-blue' : 'status-pill-neutral'}`}>{r.tipoDocumento}</span> },
     { key: 'telefone', header: 'Telefone', width: '160px', render: (r) => <span className="font-mono text-xs">{r.telefone}</span> },
@@ -616,7 +616,7 @@ export function ProdutosPanel() {
   ];
 
   const tipoColumns: ColumnDef<(typeof tiposProduto)[number]>[] = [
-    { key: 'nome', header: 'Tipo de Produto', render: (r) => <strong className="text-text font-medium text-xs">{r.nome}</strong> },
+    { key: 'nome', header: 'Tipo de produto', render: (r) => <strong className="text-text font-medium text-xs">{r.nome}</strong> },
     {
       key: 'exigeCertificacao', header: 'Certificação', width: '140px',
       render: (r) => <span className={`status-pill ${r.exigeCertificacao ? 'status-pill-amber' : 'status-pill-neutral'}`}>{r.exigeCertificacao ? 'Exigida' : 'Dispensada'}</span>,
@@ -712,7 +712,7 @@ export function TransportadorasPanel() {
     { key: 'cnpj', header: 'CNPJ', width: '190px', render: (r) => <span className="font-mono text-xs">{r.cnpj}</span> },
     { key: 'contato', header: 'Contato', width: '180px', render: (r) => <span className="text-xs">{r.contato || '—'}</span> },
     { key: 'telefone', header: 'Telefone', width: '150px', render: (r) => <span className="font-mono text-xs">{r.telefone}</span> },
-    { key: 'telefoneContato', header: 'Tel. do Contato', width: '160px', render: (r) => <span className="font-mono text-xs">{r.telefoneContato || '—'}</span> },
+    { key: 'telefoneContato', header: 'Tel. do contato', width: '160px', render: (r) => <span className="font-mono text-xs">{r.telefoneContato || '—'}</span> },
     { key: 'regiao', header: 'Região', width: '150px', render: (r) => <span className="status-pill status-pill-blue">{r.regiao}</span> },
   ];
 

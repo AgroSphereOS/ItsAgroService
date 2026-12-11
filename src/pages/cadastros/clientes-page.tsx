@@ -134,7 +134,7 @@ export default function ClientesPage() {
     },
     {
       key: 'razaoSocial',
-      header: 'Cliente / Razão Social',
+      header: 'Cliente / razão social',
       render: (row) => (
         <div className="client-cell">
           <span className="client-name">{row.razaoSocial}</span>
@@ -160,19 +160,18 @@ export default function ClientesPage() {
     {
       key: 'cnpj',
       header: 'CNPJ',
-      width: '180px',
-      render: (row) => <span className="cnpj-badge font-mono">{row.cnpj}</span>
+      width: '190px',
+      render: (row) => <span className="cnpj-badge font-mono nowrap">{row.cnpj}</span>
     },
     {
       key: 'email',
-      header: 'E-mail Fiscal',
-      render: (row) => <span className="text-secondary truncate text-xs">{row.email}</span>
-    },
-    {
-      key: 'telefone',
-      header: 'Telefone',
-      width: '140px',
-      render: (row) => <span className="text-muted text-xs font-mono">{row.telefone}</span>
+      header: 'Contato',
+      render: (row) => (
+        <div className="contact-cell">
+          <span className="contact-email" title={row.email}>{row.email}</span>
+          <span className="contact-phone">{row.telefone}</span>
+        </div>
+      )
     },
     {
       key: 'cidade',
@@ -214,7 +213,7 @@ export default function ClientesPage() {
         description="Gestão integrada de clientes nacionais, regionais e unidades de embarque."
         action={
           <Button onClick={() => setIsAddModalOpen(true)}>
-            <Plus size={16} /> Novo Cliente
+            <Plus size={16} /> Novo cliente
           </Button>
         }
       />
@@ -283,11 +282,11 @@ export default function ClientesPage() {
         }
       />
 
-      {/* Modal Novo Cliente */}
+      {/* Modal Novo cliente */}
       <Modal
         open={isAddModalOpen}
         onClose={() => setIsAddModalOpen(false)}
-        title="Cadastrar Novo Cliente"
+        title="Cadastrar Novo cliente"
         description="Adicione uma holding, filial regional ou unidade final ao AgroSphere'OS."
         size="md"
         footer={
@@ -296,7 +295,7 @@ export default function ClientesPage() {
               Cancelar
             </Button>
             <Button type="submit" form="novo-cliente-form">
-              Salvar Cliente
+              Salvar cliente
             </Button>
           </>
         }

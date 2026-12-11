@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { CreditCard, FileChartColumn, TrendingDown, TrendingUp, Wallet } from 'lucide-react';
-import { AreaChart, BarChartH, ChartCard, DonutChart } from '../../components/charts/charts';
+import { BarChartH, ChartCard, DonutChart, SaldoDivergente } from '../../components/charts/charts';
 import { DataTable } from '../../components/ui/data-table/data-table';
 import { LiveBadge } from '../../components/ui/live-badge';
 import { PageHeading } from '../../components/ui/page-heading';
@@ -8,7 +8,7 @@ import { useAdministracao } from '../../providers/administracao-provider';
 import { usoRealtime } from '../../hooks/use-live-status';
 import { useSyncStatus } from '../../services/realtime-sync';
 import { formatBRL, type ContaBancariaRecord, type GrupoContaPagar } from '../../data/administracao-data';
-import { COR_GRUPO_PAGAR, FLUXO_PREVISTO } from '../../data/financeiro-hub-data';
+import { COR_GRUPO_PAGAR } from '../../data/financeiro-hub-data';
 import { formatCompacto } from '../../data/gestao-data';
 import type { ColumnDef } from '../../types/data-grid';
 import { cn } from '../../utils/cn';
@@ -25,8 +25,6 @@ export default function FinanceiroPage() {
   const { sincronizadoEm, contexto } = usoRealtime();
   const syncStatus = useSyncStatus();
 
-  const resultadoPrevisto = FLUXO_PREVISTO.reduce((acc, m) => acc + (m.entradas - m.saidas), 0);
-  const saldoFinalPrevisto = saldoConsolidado + resultadoPrevisto;
 
   const colunasContas: ColumnDef<ContaBancariaRecord>[] = [
     {
@@ -96,32 +94,26 @@ export default function FinanceiroPage() {
 
       <div className="fin-grid">
         <ChartCard
-          title="Fluxo previsto · 12 meses"
-          description="Cenário ilustrativo de planejamento. Sem integração com lançamentos reais."
+          title="Saldo por conta"
+          description="Posição atual de cada conta bancária cadastrada. Em vermelho, as contas negativas."
           className="fin-wide"
-          action={
-            <div className="chart-legend-inline">
-              <span><i style={{ background: 'var(--accent)' }} />Entradas</span>
-              <span><i style={{ background: '#ee827b' }} />Saídas</span>
-            </div>
-          }
+          action={<Link to="/financeiro/contas-bancarias" className="text-link">Gerenciar contas</Link>}
           footer={
             <p className="fin-footnote">
-              Resultado previsto do ano: <strong className={resultadoPrevisto >= 0 ? 'balance-positive' : 'balance-negative'}>{formatBRL(resultadoPrevisto)}</strong>
-              {' / '}Saldo final neste cen&aacute;rio: {formatBRL(saldoFinalPrevisto)}.
+              Saldo consolidado: <strong className={saldoConsolidado >= 0 ? 'balance-positive' : 'balance-negative'}>{formatBRL(saldoConsolidado)}</strong>
+              {' · '}{contasBancarias.filter((c) => c.saldo < 0).length} de {contasBancarias.length} contas negativas.
             </p>
           }
         >
-          <AreaChart
-            labels={FLUXO_PREVISTO.map((m) => m.mes)}
-            series={[
-              { nome: 'Entradas', valores: FLUXO_PREVISTO.map((m) => m.entradas), cor: 'var(--accent)' },
-              { nome: 'Saídas', valores: FLUXO_PREVISTO.map((m) => m.saidas), cor: '#ee827b' },
-            ]}
-            ariaLabel="Fluxo previsto de entradas e saídas nos próximos 12 meses"
-            formatValue={(v) => formatCompacto(v)}
-            altura={230}
-          />
+          {contasBancarias.length > 0 ? (
+            <SaldoDivergente
+              itens={[...contasBancarias].sort((a, b) => b.saldo - a.saldo).map((c) => ({ rotulo: c.identificacao, detalhe: c.bancoNome, valor: c.saldo }))}
+              ariaLabel="Saldo atual de cada conta bancária"
+              formatValue={formatBRL}
+            />
+          ) : (
+            <p className="fin-empty">Nenhuma conta cadastrada. Use Contas banc&aacute;rias, nesta mesma &aacute;rea, para cadastrar.</p>
+          )}
         </ChartCard>
 
         <ChartCard title="Categorias de despesa" description="Quantidade de rubricas por grupo, não valores a pagar">
@@ -133,8 +125,7 @@ export default function FinanceiroPage() {
           />
         </ChartCard>
 
-        <ChartCard title="Posição por conta" description="Resumo dos saldos cadastrados" className="fin-wide"
-          action={<Link to="/financeiro/contas-bancarias" className="text-link">Gerenciar contas</Link>}>
+        <ChartCard title="Contas cadastradas" description="Agência, conta e saldo de cada conta da tesouraria" className="fin-wide">
           <DataTable<ContaBancariaRecord>
             columns={colunasContas}
             data={contasBancarias}

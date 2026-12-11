@@ -155,6 +155,32 @@ export function BarChartH({ itens, ariaLabel, formatValue, cor = 'var(--accent)'
   );
 }
 
+/* ----------------------- SALDO DIVERGENTE ----------------------- */
+
+interface ItemDivergente { rotulo: string; detalhe?: string; valor: number }
+
+/** Barras a partir de um eixo central: positivos à direita, negativos à esquerda. */
+export function SaldoDivergente({ itens, ariaLabel, formatValue }: { itens: ItemDivergente[]; ariaLabel: string; formatValue: (v: number) => string }) {
+  const max = Math.max(...itens.map((i) => Math.abs(i.valor)), 1);
+  return (
+    <ul className="div-list" aria-label={ariaLabel}>
+      {itens.map((item) => {
+        const largura = `${Math.max((Math.abs(item.valor) / max) * 50, 0.8)}%`;
+        const negativo = item.valor < 0;
+        return (
+          <li key={item.rotulo} className="div-row">
+            <span className="div-label"><strong>{item.rotulo}</strong>{item.detalhe && <small>{item.detalhe}</small>}</span>
+            <span className="div-track" aria-hidden="true">
+              <span className={negativo ? 'div-fill div-neg' : 'div-fill div-pos'} style={negativo ? { right: '50%', width: largura } : { left: '50%', width: largura }} />
+            </span>
+            <span className={negativo ? 'div-value balance-negative' : 'div-value'}>{formatValue(item.valor)}</span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 /* --------------------------- DONUT --------------------------- */
 
 interface DonutItem {
