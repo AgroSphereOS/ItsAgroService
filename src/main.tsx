@@ -7,6 +7,7 @@ import "./styles/home.css";
 import "./styles/assistente.css";
 import "./styles/ficha.css";
 import "./styles/permissoes.css";
+import "./styles/sistema.css";
 import App from "./App";
 
 createRoot(document.getElementById("root")!).render(

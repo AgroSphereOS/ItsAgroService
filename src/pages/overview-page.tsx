@@ -1,9 +1,9 @@
 import { useMemo } from 'react';
 import {
   AlertTriangle, ArrowRight, MessageCircle, ArrowUpRight, Building2, CircleDot, Clock3, FileSpreadsheet, Landmark, MapPin,
-  Plus, Search, Ship, Sprout, Truck, UserRoundX, type LucideIcon,
+  Plus, Ship, Sprout, Truck, UserRoundX, type LucideIcon,
 } from 'lucide-react';
-import { Link, useOutletContext } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { findPage } from '../config/navigation';
 import { PERFIL_ROTULO, podeAcessarTela } from '../config/access';
 import { useNavigationHistory } from '../providers/navigation-provider';
@@ -14,9 +14,7 @@ import { useLiveMetrics } from '../hooks/use-live-metrics';
 import {
   COLABORADORES_ATENCAO, LOCAIS_MAPA, formatMoeda, formatPercent, formatTon, type LocalEmbarqueMapa,
 } from '../data/gestao-data';
-import { Button } from '../components/ui/button';
 import { cn } from '../utils/cn';
-import type { ShellContext } from '../types/platform';
 
 /* ------------------------------ peças ------------------------------ */
 
@@ -240,17 +238,15 @@ function InicioCliente() {
 }
 
 export default function OverviewPage() {
-  const { openCommandPalette } = useOutletContext<ShellContext>();
   const usuario = useUsuario();
   return <>
     <div className="page-heading home-heading">
       <div className="page-heading-copy">
-        <span className={`perfil-chip perfil-${usuario.perfil}`}>{PERFIL_ROTULO[usuario.perfil]}{usuario.empresa ? ` · ${usuario.empresa}` : ''}</span>
         <h1>In&iacute;cio</h1>
         <p>{saudacao(usuario.nome)}</p>
       </div>
       <div className="page-heading-tools">
-        <Button variant="secondary" size="sm" onClick={openCommandPalette}><Search size={15} />Encontrar uma fun&ccedil;&atilde;o<kbd className="inline-shortcut">Ctrl K</kbd></Button>
+        <span className={`perfil-chip perfil-${usuario.perfil}`}>{PERFIL_ROTULO[usuario.perfil]}{usuario.empresa ? ` · ${usuario.empresa}` : ''}</span>
       </div>
     </div>
     {usuario.perfil === 'gerencia' && <InicioGerencia />}

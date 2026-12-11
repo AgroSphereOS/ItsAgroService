@@ -12,7 +12,6 @@ export function PageHeading({ title, description, action }: { title?: string; de
   const area = page?.areaId ? areaDe(page) : undefined;
   return <div className="page-heading">
     <div className="page-heading-copy">
-      {area && <span className="page-area-label"><area.icon size={13} strokeWidth={1.7} />{area.label}</span>}
       <h1>{page?.label ?? title}</h1><p>{page?.description ?? description}</p>
     </div>
     <div className="page-heading-tools">

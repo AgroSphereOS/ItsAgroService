@@ -1,11 +1,9 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronDown, CircleHelp, House, MessageCircle, Search, Sprout, X } from 'lucide-react';
+import { ChevronDown, CircleHelp, House, MessageCircle, X } from 'lucide-react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { findArea, PLATFORM_VERSION } from '../../config/navigation';
-import { useNavegacaoPermitida, useUsuario } from '../../providers/auth-provider';
-import { PERFIL_ROTULO } from '../../config/access';
-import { useWorkspace } from '../../providers/workspace-provider';
+import { useNavegacaoPermitida } from '../../providers/auth-provider';
 import { PoweredBy } from '../brand';
 import { ITSLogo } from '../its-logo';
 import { IconButton } from '../ui/button';
@@ -17,14 +15,13 @@ interface SidebarProps {
   compact?: boolean;
   mobile?: boolean;
   onNavigate?: () => void;
-  onWorkspace: () => void;
-  onCommand: () => void;
+  /** Mantidos por compatibilidade: workspace e busca ficam no menu do usuário e na barra superior. */
+  onWorkspace?: () => void;
+  onCommand?: () => void;
 }
 
-export function Sidebar({ compact = false, mobile = false, onNavigate, onWorkspace, onCommand }: SidebarProps) {
-  const { preferences } = useWorkspace();
+export function Sidebar({ compact = false, mobile = false, onNavigate }: SidebarProps) {
   const { areas, configuracoes } = useNavegacaoPermitida();
-  const usuario = useUsuario();
   const { pathname } = useLocation();
   const activeArea = findArea(pathname);
   const [expanded, setExpanded] = useState<WorkAreaId | null>(activeArea?.id ?? null);
@@ -69,25 +66,6 @@ export function Sidebar({ compact = false, mobile = false, onNavigate, onWorkspa
       {mobile && <IconButton icon={X} label="Fechar navegacao" onClick={onNavigate} />}
     </div>
 
-    <Tooltip content="Sobre o workspace" side={compact ? 'right' : 'bottom'} className="workspace-tooltip">
-      <button type="button" className="workspace-switcher" onClick={onWorkspace} aria-label="Sobre o workspace">
-        <span className="workspace-symbol"><Sprout size={19} strokeWidth={1.6} /></span>
-        {!compact && (
-          <>
-            <span className="workspace-switcher-text">
-              <strong>{preferences.workspaceName}</strong>
-              <small>{PERFIL_ROTULO[usuario.perfil]}{usuario.empresa ? ` · ${usuario.empresa}` : ''}</small>
-            </span>
-            <ChevronDown size={14} />
-          </>
-        )}
-      </button>
-    </Tooltip>
-
-    <div className="sidebar-search-row"><button type="button" className="sidebar-search" aria-label="Encontrar uma funcao" onClick={onCommand}>
-      <Search size={16} />{!compact && <><span>Encontrar uma fun&ccedil;&atilde;o</span><kbd>K</kbd></>}
-    </button></div>
-
     <nav className="sidebar-navigation" aria-label="Navegacao principal">
       <Tooltip content={'In\u00edcio'} side="right" className="nav-tooltip">
         <NavLink to="/" end onClick={onNavigate} aria-label="Inicio" className={({ isActive }) => cn('nav-link home-nav-link', isActive && 'nav-link-active')}>
@@ -99,7 +77,7 @@ export function Sidebar({ compact = false, mobile = false, onNavigate, onWorkspa
           <MessageCircle size={19} strokeWidth={1.65} />{!compact && <span>Assistente WhatsApp</span>}
         </NavLink>
       </Tooltip>
-      {!compact && <div className="work-area-heading">&Aacute;REAS DE TRABALHO</div>}
+      {!compact && <div className="work-area-heading">&Aacute;reas de trabalho</div>}
       {areas.map(renderArea)}
       {configuracoes && <div className="settings-navigation">{renderArea(configuracoes)}</div>}
     </nav>

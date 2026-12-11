@@ -1,0 +1,314 @@
+/* =====================================================================
+   Camada "sistema": escala e densidade de ERP sobre a base visual.
+   Carregada por último. Mantém a identidade (cores da marca) e muda
+   escala, densidade e consistência: casca compacta, cabeçalho de
+   página em linha, painéis chapados, indicador único, tabelas densas
+   e números tabulares.
+   ===================================================================== */
+
+:root {
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-heading: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-cond: 'IBM Plex Sans Condensed', 'IBM Plex Sans', system-ui, sans-serif;
+  --raio: 6px;
+  --raio-ctl: 4px;
+  --topo: 48px;
+  --gutter: 24px;
+}
+
+body { font-family: var(--font-sans); font-size: 13.5px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+h1, h2, h3, h4 { font-family: var(--font-heading); letter-spacing: -0.01em; }
+:focus-visible { outline-offset: 2px; }
+
+/* Rótulos: nada de CAIXA ALTA espaçada. */
+.eyebrow, .work-area-heading, .nav-group-label, .treasury-summary-label, .desempenho-kpi-label,
+.detail-section-title, .powered-by-label, .perm-grupo h4, .corp-card-flag, .relatorio-card-meta {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+/* ---------------------------- Casca ---------------------------- */
+
+.app-shell { --sidebar-width: 232px; }
+.app-shell.app-shell-compact { --sidebar-width: 60px; }
+
+.sidebar-inner { padding: 0 8px; }
+.sidebar-brand-row {
+  height: var(--topo); min-height: var(--topo); margin: 0 -8px 8px; padding: 0 14px;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-inner-compact .sidebar-brand-row { padding: 0; }
+.sidebar-brand-row .its-brand-mark { width: 26px; height: 26px; }
+.sidebar-brand-row .its-brand-wordmark { font-size: 15px; }
+.sidebar-navigation { margin-top: 0; padding-bottom: 8px; }
+
+.nav-link, .home-nav-link {
+  min-height: 32px; padding: 6px 10px; margin: 1px 0; gap: 10px;
+  font-size: 13.5px; border-radius: var(--raio-ctl);
+}
+.home-nav-link { margin-bottom: 1px; }
+.nav-link svg, .work-area-link svg { width: 17px; height: 17px; }
+.work-area-heading { margin: 14px 0 4px; padding: 0 10px; font-size: 12px; font-weight: 500; color: var(--muted); }
+.work-area-item { margin: 1px 0; }
+.work-area-row { border-radius: var(--raio-ctl); }
+.work-area-link { padding: 6px 10px; gap: 10px; font-size: 13.5px; min-height: 32px; }
+.work-area-expand { height: 28px; width: 26px; margin-right: 3px; border-radius: var(--raio-ctl); }
+.work-area-subnav { margin: 0 4px 0 18px; }
+.work-area-section { padding-top: 2px; }
+.work-area-section:last-child { padding-bottom: 6px; }
+.work-area-section-label { padding: 8px 8px 3px 14px; font-size: 11.5px; }
+.work-area-sublink { min-height: 28px; padding: 4px 4px 4px 13px; font-size: 13px; }
+.settings-navigation { margin-top: 10px; padding-top: 8px; }
+.help-link { margin-top: 6px; }
+.sidebar-version { min-height: 44px; padding-inline: 10px; }
+.sidebar-inner-compact { padding-inline: 8px; }
+.sidebar-inner-compact .work-area-link { padding: 8px 0; }
+
+.app-header {
+  height: var(--topo); min-height: var(--topo); padding: 0 var(--gutter) 0 16px; gap: 16px;
+}
+.header-search { width: 300px; height: 30px; margin-right: 4px; border-radius: var(--raio-ctl); }
+.header-actions { gap: 6px; }
+.workspace-avatar { width: 28px; height: 28px; font-size: 11px; }
+.locale-label { display: none; }
+.breadcrumb { font-size: 13px; gap: 8px; }
+.breadcrumb-segment { gap: 8px; }
+
+.main-content { padding: 0 var(--gutter) 0; }
+.page-content { max-width: 1680px; }
+.app-footer { margin-top: 24px; padding: 12px var(--gutter); font-size: 12px; }
+
+/* Cabeçalho de página: uma faixa compacta, título e ações na mesma linha. */
+.page-heading, .home-heading {
+  margin: 0 calc(var(--gutter) * -1) 16px; padding: 12px var(--gutter);
+  min-height: 60px; gap: 16px; align-items: center; flex-wrap: nowrap;
+  border-bottom: 1px solid var(--border); background: var(--header);
+}
+.page-heading h1 { font-size: 19px; font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; margin: 0; }
+.page-heading p, .home-heading .page-heading-copy p {
+  margin: 2px 0 0; font-size: 13px; line-height: 1.45; color: var(--muted); max-width: 760px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.home-heading .page-heading-copy { gap: 0; }
+.page-heading-tools { gap: 8px; flex-wrap: nowrap; }
+.context-page-select { height: 32px; border-radius: var(--raio-ctl); font-size: 13px; }
+
+/* ---------------------------- Controles ---------------------------- */
+
+.button { min-height: 32px; padding: 0 12px; gap: 7px; font-size: 13.5px; border-radius: var(--raio-ctl); }
+.button-sm { min-height: 28px; padding: 0 10px; font-size: 13px; }
+.icon-button { min-height: 30px; min-width: 30px; border-radius: var(--raio-ctl); }
+.form-group input, .form-group select, .form-group textarea, .search-input, .ficha-input { border-radius: var(--raio-ctl); }
+.form-group input, .form-group select { min-height: 34px; padding-block: 6px; }
+.tabs { gap: 4px; }
+.tab { padding: 8px 10px; font-size: 13.5px; }
+.tab-count { font-size: 11.5px; padding: 0 5px; border-radius: 3px; }
+.status-pill { padding: 1px 7px; border-radius: var(--raio-ctl); font-size: 12.5px; gap: 5px; }
+.status-pill svg { width: 12px; height: 12px; }
+.filter-chip { border-radius: var(--raio-ctl); }
+
+/* ---------------------------- Painéis ---------------------------- */
+
+.home-panel, .chart-card, .dual-panel-card, .data-table-container, .relatorios-aside, .mapa-lista,
+.cadastro-card, .relatorio-card, .goal-card, .corp-card, .access-card, .perm-editor, .fin-shortcut,
+.treasury-add-cta, .integra-tempo-item, .integra-funil-item, .hierarchy-cascade, .hierarchy-vinculos-block,
+.transportadoras-empty-card, .widget-menu, .modal-panel, .toast, .assistente-shell {
+  border-radius: var(--raio) !important;
+  box-shadow: none;
+}
+
+.chart-card-head { padding: 10px 14px; min-height: 44px; align-items: center; }
+.chart-card-head h3 { font-size: 14px; }
+.chart-card-head p { margin-top: 1px; font-size: 12.5px; }
+.chart-card-body { padding: 12px 14px; }
+.chart-card-footer { padding: 8px 14px; font-size: 12.5px; }
+
+/* Painéis do Início: cabeçalho com divisória e listas sem caixas internas. */
+.home-panel { padding: 0; }
+.home-panel > header { margin: 0; padding: 10px 14px; min-height: 44px; border-bottom: 1px solid var(--border); }
+.home-panel > :not(header) { margin-inline: 14px; }
+.home-panel > :last-child { margin-bottom: 10px; }
+.home-panel h2 { font-size: 14px; font-weight: 600; }
+.home-panel-link { font-size: 13px; font-weight: 500; }
+.home-grid, .home-col { gap: 12px; }
+.home-alerts { gap: 0; }
+.home-alert {
+  border: 0 !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important;
+  background: transparent !important; padding: 10px 2px !important;
+}
+.home-alerts li:last-child .home-alert { border-bottom: 0 !important; }
+.home-alert:hover { background: var(--surface-hover) !important; }
+.home-alert strong { font-size: 13.5px; font-weight: 600; }
+.home-alert small { font-size: 12.5px; }
+.home-links a, .home-links button { border-radius: var(--raio-ctl) !important; }
+
+/* ------------------------ Indicadores (um só) ------------------------ */
+
+.home-kpis, .mapa-kpi-row, .desempenho-kpi-grid, .fin-kpi-grid, .treasury-summary-grid, .tags-summary-grid {
+  gap: 0 !important;
+  border: 1px solid var(--border); border-radius: var(--raio); background: var(--surface);
+  overflow: hidden; margin-bottom: 12px;
+}
+.home-kpi, .mapa-kpi, .desempenho-kpi, .treasury-summary-card, .integra-volume-card {
+  border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important;
+  border-right: 1px solid var(--border) !important; transform: none !important;
+  padding: 12px 16px !important; gap: 4px; min-height: 0;
+}
+.home-kpi:last-child, .mapa-kpi:last-child, .desempenho-kpi:last-child, .treasury-summary-card:last-child { border-right: 0 !important; }
+.home-kpi:hover { background: var(--surface-hover) !important; }
+
+.home-kpi-label, .treasury-summary-label, .desempenho-kpi-label, .mapa-kpi span {
+  font-size: 12.5px !important; font-weight: 500; color: var(--muted) !important;
+}
+.home-kpi-value, .treasury-summary-body strong, .desempenho-kpi-body strong, .mapa-kpi strong, .cockpit-meta-value, .faturamento-valor {
+  font-family: var(--font-heading); font-size: 24px !important; font-weight: 600 !important; letter-spacing: -0.02em !important;
+  line-height: 1.2; font-variant-numeric: tabular-nums;
+}
+.home-kpi-detail, .treasury-summary-body small, .desempenho-kpi-body small { font-size: 12px !important; }
+.home-kpi-alerta, .home-kpi-critico { border-color: var(--border) !important; }
+.home-kpi-alerta { box-shadow: inset 0 2px 0 var(--warning) !important; }
+.home-kpi-critico { box-shadow: inset 0 2px 0 var(--error) !important; }
+
+/* Ícones de indicador: só o traço, sem caixa. */
+.treasury-summary-icon, .desempenho-kpi-icon {
+  width: auto !important; height: auto !important; background: none !important; border: 0 !important; align-self: flex-start; padding-top: 2px;
+}
+.treasury-summary-card { align-items: flex-start !important; }
+.treasury-summary-card.is-consolidated { background: transparent !important; box-shadow: inset 0 2px 0 var(--accent) !important; }
+.mapa-kpi { flex-direction: row-reverse; justify-content: flex-end; align-items: flex-start !important; }
+.mapa-kpi > div { display: flex; flex-direction: column; }
+.mapa-kpi > svg { margin-top: 4px; margin-left: auto; opacity: 0.8; }
+
+/* ---------------------------- Tabelas ---------------------------- */
+
+.data-table-toolbar { padding: 8px 10px !important; gap: 8px !important; min-height: 48px; }
+.data-table-search, .data-table-search input { height: 32px !important; min-height: 32px !important; }
+.data-table-search { border-radius: var(--raio-ctl) !important; }
+.table-filter-toggle-btn { height: 32px; border-radius: var(--raio-ctl) !important; }
+
+.data-table { font-size: 13.5px; }
+.data-table thead th {
+  padding: 7px 12px !important; font-family: var(--font-cond); font-size: 12.5px !important; font-weight: 600 !important;
+  color: var(--muted) !important; background: var(--bg) !important; letter-spacing: 0.01em;
+  border-bottom: 1px solid var(--border); white-space: nowrap;
+}
+.data-table td { padding: 7px 12px !important; line-height: 1.4; }
+.data-table .th-checkbox, .data-table .td-checkbox { width: 36px; padding-right: 0 !important; }
+.data-row:hover { background: var(--surface-hover); }
+.id-badge { padding: 0 !important; border: 0 !important; background: none !important; color: var(--muted) !important; font-size: 13px !important; font-family: var(--font-sans) !important; }
+.uf-badge { padding: 0 4px !important; font-size: 11.5px !important; border-radius: 3px !important; }
+.client-name, .user-name { font-weight: 500; }
+.client-alias, .user-subtext { font-size: 12.5px; }
+.table-action-btn { width: 28px; height: 28px; border-radius: var(--raio-ctl); }
+.data-table-footer { padding: 8px 12px !important; min-height: 44px; font-size: 12.5px; }
+.pagination-btn { min-width: 28px; height: 28px; border-radius: var(--raio-ctl) !important; }
+
+/* Abas que transbordam: rola com dica visual na borda. */
+.tabs { overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+
+/* ---------------------------- Fichas e modais ---------------------------- */
+
+.detail-drawer-panel { border-radius: 0; }
+.detail-drawer-header { padding: 14px 18px !important; }
+.detail-drawer-header h2 { font-size: 17px !important; }
+.detail-drawer-body { padding: 14px 18px !important; }
+.detail-section { margin-bottom: 16px !important; }
+.detail-section-title { font-size: 12.5px !important; font-weight: 600 !important; padding-bottom: 6px !important; margin-bottom: 6px !important; }
+.detail-grid { gap: 0 !important; border: 1px solid var(--border); border-radius: var(--raio); overflow: hidden; }
+.detail-field { border: 0 !important; border-radius: 0 !important; border-bottom: 1px solid var(--border) !important; padding: 7px 10px !important; min-height: 38px; }
+.detail-field:last-child { border-bottom: 0 !important; }
+.ficha-campo-ativo { border-radius: 0 !important; }
+.detail-drawer-footer { padding: 10px 18px !important; }
+.modal-header { padding: 14px 18px; }
+.modal-body { padding: 16px 18px; }
+.modal-footer { padding: 10px 18px; }
+
+/* ---------------------------- Celular e tablet ---------------------------- */
+
+@media (max-width: 1023px) {
+  :root { --gutter: 16px; }
+  .app-header { padding: 0 12px; }
+  .home-kpis, .mapa-kpi-row, .desempenho-kpi-grid, .fin-kpi-grid, .treasury-summary-grid, .tags-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .home-kpi, .mapa-kpi, .desempenho-kpi, .treasury-summary-card { border-bottom: 1px solid var(--border) !important; }
+  .home-kpi:nth-child(2n), .mapa-kpi:nth-child(2n), .desempenho-kpi:nth-child(2n), .treasury-summary-card:nth-child(2n) { border-right: 0 !important; }
+}
+
+@media (max-width: 699px) {
+  :root { --gutter: 12px; }
+  .page-heading, .home-heading { flex-wrap: wrap; min-height: 0; padding-block: 10px; }
+  .page-heading h1 { font-size: 18px; }
+  .page-heading p, .home-heading .page-heading-copy p { white-space: normal; }
+  .page-heading-tools { width: 100%; flex-wrap: wrap; }
+  .page-heading-tools > * { flex: 1 1 auto; }
+  .home-kpi-value, .treasury-summary-body strong, .desempenho-kpi-body strong, .mapa-kpi strong { font-size: 19px !important; }
+  .home-kpi, .mapa-kpi, .desempenho-kpi, .treasury-summary-card { padding: 10px 12px !important; }
+  .tabs { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  .data-table td { padding: 5px 12px !important; }
+}
+
+/* ---------------------------- Ajustes da 2ª passada ---------------------------- */
+
+/* Logo do menu: proporcional à barra de 48px. */
+.sidebar-brand-row .its-logo { gap: 8px; }
+.sidebar-brand-row .its-logo-mark, .sidebar-brand-row .its-logo-compact .its-logo-mark { width: 28px; height: 28px; }
+.sidebar-brand-row .its-logo-name { font-size: 16px; letter-spacing: -0.3px; }
+.sidebar-brand-row .its-logo-sub { margin-top: 2px; font-size: 6.6px; letter-spacing: 2px; }
+
+/* Nomes e cidades em uma linha: a tabela mostra mais registros por tela. */
+.client-name, .user-name, .treasury-account-name {
+  display: block; max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.client-alias, .user-subtext { display: block; max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.city-label { white-space: nowrap; }
+.location-cell { flex-wrap: nowrap; }
+.table-tabs-wrapper { margin-bottom: 10px !important; }
+.table-tabs-wrapper .tabs, .tabs { margin-top: 0; }
+
+/* Atalhos do Início: lista com divisórias. */
+.home-actions { display: flex !important; flex-direction: column; gap: 0 !important; }
+.home-action {
+  border: 0 !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important;
+  background: transparent !important; min-height: 38px !important; padding: 8px 2px !important; font-size: 13.5px !important; font-weight: 500 !important;
+}
+.home-action:last-child { border-bottom: 0 !important; }
+.home-action:hover { color: var(--accent); background: var(--surface-hover) !important; }
+
+/* Indicadores do mapa: rótulo em uma linha. */
+.mapa-kpi span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+
+@media (max-width: 699px) {
+  .page-heading, .home-heading { align-items: stretch; }
+  .page-heading-tools { justify-content: flex-start; }
+  .page-heading-tools > * { flex: 0 1 auto; }
+  .page-heading-tools > .context-page-select { flex: 1 1 100%; max-width: none; }
+  .page-heading-tools > .perfil-chip { align-self: flex-start; }
+  .home-kpi-value, .treasury-summary-body strong, .desempenho-kpi-body strong, .mapa-kpi strong {
+    font-size: 17px !important; overflow-wrap: anywhere;
+  }
+  .treasury-summary-body { min-width: 0; }
+  .treasury-summary-label { white-space: normal; }
+  /* Tabela em cartões no celular: nomes podem quebrar. */
+  .client-name, .user-name, .treasury-account-name, .client-alias, .user-subtext { white-space: normal; max-width: none; }
+}
+
+/* Sem CAIXA ALTA espaçada em nenhum rótulo do sistema. */
+.command-group, .filter-drawer-label, .detail-section-title, .its-brand-suffix, .powered-by-label, .treasury-summary-label,
+.corp-card-flag, .corp-card-row small, .goal-period-tag, .cockpit-averages span, .widget-menu-title, .desempenho-kpi-label,
+.mapa-detalhe-grid span, .integra-volume-card span, .relatorio-card-meta, .perm-grupo h4, .table-period-label, .pdf-orientation-label {
+  text-transform: none !important; letter-spacing: 0 !important;
+}
+.table-period-label, .goal-period-tag, .cockpit-averages span, .corp-card-row small, .mapa-detalhe-grid span { font-size: 12.5px !important; }
+
+/* Ações por linha lado a lado. */
+.data-table td.td-actions { white-space: nowrap; width: 1%; }
+.data-table td.td-actions > .table-action-btn { display: inline-grid; place-items: center; vertical-align: middle; }
+
+/* Tabelas dos painéis duplos (estrutura, ativos…): uma linha por registro, rolagem no painel. */
+.dual-panel-card .data-table td { white-space: nowrap; }
+.dual-panel-card .data-table-scroll { overflow-x: auto; }
+.hierarchy-node { font-size: 13.5px !important; }
+.dual-panel-header { padding: 10px 14px !important; }
+.ficha-resumo-item strong { font-size: 16px; }
