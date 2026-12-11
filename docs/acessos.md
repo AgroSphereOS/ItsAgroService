@@ -126,8 +126,8 @@ abertas daquele usuário.
    node db/criar-gerente.mjs seu@email.com "Seu Nome"
    ```
 
-3. Publique na Vercel normalmente. As funções novas (`/api/auth/*` e
-   `/api/users`) acompanham o site.
+3. Publique na Vercel normalmente. As funções novas (`/api/auth/*`, `/api/users` e
+   `/api/access-policy`) acompanham o site.
 4. Entre com o usuário criado e cadastre os demais em
    **Configurações › Usuários e acessos**.
 
