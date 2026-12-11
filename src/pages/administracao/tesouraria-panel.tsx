@@ -1,6 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { useFicha } from '../../components/ficha/ficha-provider';
-import { Check, Copy, Eye, Landmark, Plus, Trash2, TrendingDown, TrendingUp, Wallet } from 'lucide-react';
+import { Check, Copy, Landmark, Plus, Trash2, TrendingDown, TrendingUp, Wallet } from 'lucide-react';
 import { Button } from '../../components/ui/button';
 import { DataTable } from '../../components/ui/data-table/data-table';
 import { Modal } from '../../components/ui/modal';
@@ -21,7 +20,6 @@ const COLUNAS_PDF = [
 ];
 
 export function TesourariaPanel() {
-  const { abrirFicha } = useFicha();
   const { contasBancarias, saldoConsolidado, addContaBancaria, removeContasBancarias } = useAdministracao();
   const { toast } = useToast();
   const pdf = usePdfExport<ContaBancariaRecord>();
@@ -78,16 +76,12 @@ export function TesourariaPanel() {
       ),
     },
     {
-      key: 'acoes', header: '', width: '86px', align: 'right', sortable: false,
+      key: 'acoes', header: '', width: '48px', align: 'right', sortable: false,
       render: (r) => (
         <div className="treasury-row-actions">
           <button type="button" className="table-action-btn" aria-label={`Copiar dados bancários de ${r.identificacao}`}
             onClick={(e) => { e.stopPropagation(); copyDados(r); }}>
             {copiedId === r.id ? <Check size={14} className="text-accent" /> : <Copy size={14} />}
-          </button>
-          <button type="button" className="table-action-btn" aria-label={`Detalhes da conta ${r.identificacao}`}
-            onClick={(e) => { e.stopPropagation(); abrirFicha('agrosphere.admin.contas', r); }}>
-            <Eye size={14} />
           </button>
         </div>
       ),

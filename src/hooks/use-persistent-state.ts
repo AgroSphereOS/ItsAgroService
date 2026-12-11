@@ -76,6 +76,19 @@ function aplicarNaColecao(chave: string, transformar: (lista: Record<string, unk
   }
 }
 
+/** Último valor de cada coleção montada em alguma tela (inclui as seeds ainda não gravadas). */
+const ultimosValores = new Map<string, unknown>();
+
+/** Lê a coleção: o que está gravado no navegador ou, se ainda não houver, o que a tela já mostra. */
+export function lerColecaoAtual(chave: string): Record<string, unknown>[] | null {
+  try {
+    const gravado: unknown = JSON.parse(localStorage.getItem(chave) ?? 'null');
+    if (Array.isArray(gravado)) return gravado as Record<string, unknown>[];
+  } catch { /* cai no valor em memória */ }
+  const emMemoria = ultimosValores.get(chave);
+  return Array.isArray(emMemoria) ? (emMemoria as Record<string, unknown>[]) : null;
+}
+
 /** Altera campos de um registro (pelo id) em qualquer coleção persistida. */
 export function editarNaColecao(chave: string, id: string, alteracao: Record<string, unknown>): boolean {
   return aplicarNaColecao(chave, (lista) => lista.map((item) => (String(item.id) === id ? { ...item, ...alteracao } : item)));
@@ -255,6 +268,8 @@ export function usePersistentState<T>(
     obterCanal()?.postMessage({ chave: key, valor: proximo });
     publicarAlteracao();
   }, [key]);
+
+  ultimosValores.set(key, value);
 
   useEffect(() => {
     const conj = editores.get(key) ?? new Set<Dispatch<SetStateAction<unknown>>>();

@@ -14,7 +14,7 @@ import { Check, Copy, Lock, Pencil, Trash2, X } from 'lucide-react';
 import { Button, IconButton } from '../ui/button';
 import { ConfirmDialog } from '../ui/confirm-dialog';
 import { FICHAS, UFS, exibirValor, lerEdicao, paraEdicao, type CampoFicha } from '../../config/fichas';
-import { editarNaColecao, removerDaColecao } from '../../hooks/use-persistent-state';
+import { editarNaColecao, lerColecaoAtual, removerDaColecao } from '../../hooks/use-persistent-state';
 import { podeAlterarChave, useAuth } from '../../providers/auth-provider';
 import { useToast } from '../../providers/toast-provider';
 import { onlyDigits } from '../../utils/document-validation';
@@ -44,14 +44,7 @@ export const useFicha = () => useContext(Contexto);
 /* Resumo: números ligados ao registro, lidos das outras coleções      */
 /* ------------------------------------------------------------------ */
 
-function lerColecao(chave: string): Registro[] | null {
-  try {
-    const valor: unknown = JSON.parse(localStorage.getItem(chave) ?? 'null');
-    return Array.isArray(valor) ? (valor as Registro[]) : null;
-  } catch {
-    return null;
-  }
-}
+const lerColecao = (chave: string) => lerColecaoAtual(chave) as Registro[] | null;
 
 const contar = (chave: string, filtro: (r: Registro) => boolean): number | null => {
   const lista = lerColecao(chave);

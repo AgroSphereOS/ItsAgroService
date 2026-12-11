@@ -1,10 +1,8 @@
 import { useState, useMemo } from 'react';
-import { useFicha } from '../../components/ficha/ficha-provider';
 import { useSearchParams } from 'react-router-dom';
 import { usePersistentState } from '../../hooks/use-persistent-state';
 import { isClients } from '../../data/cadastros-validation';
 import {
-  Eye,
   Network,
   Plus
 } from 'lucide-react';
@@ -21,7 +19,6 @@ import type { ColumnDef, TableFilterConfig } from '../../types/data-grid';
 type NivelTab = 'Todos' | 'Nacional' | 'Regional' | 'Final';
 
 export default function ClientesPage() {
-  const { abrirFicha } = useFicha();
   const [clientes, setClientes] = usePersistentState<ClienteRecord[]>('agrosphere.cadastros.clientes', INITIAL_CLIENTES, isClients);
   const [params, setParams] = useSearchParams();
   const nivel = params.get('nivel');
@@ -178,26 +175,6 @@ export default function ClientesPage() {
         </div>
       )
     },
-    {
-      key: 'actions',
-      header: '',
-      width: '60px',
-      align: 'right',
-      sortable: false,
-      render: (row) => (
-        <button
-          type="button"
-          className="table-action-btn"
-          onClick={(e) => {
-            e.stopPropagation();
-            abrirFicha('agrosphere.cadastros.clientes', row);
-          }}
-          aria-label={`Ver ficha de ${row.razaoSocial}`}
-        >
-          <Eye size={15} />
-        </button>
-      )
-    }
   ];
 
   return (

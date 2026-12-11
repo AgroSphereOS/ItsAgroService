@@ -64,3 +64,4 @@ textarea.ficha-input { resize: vertical; }
 }
 .corp-card-ficha:hover { color: var(--accent); border-color: var(--accent-border); }
 .corp-card-head:has(.corp-card-ficha) .corp-card-flag { margin-left: auto; }
+.th-actions { position: relative; }

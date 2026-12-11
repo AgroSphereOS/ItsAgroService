@@ -2,8 +2,9 @@
 
 Cada pessoa entra com o próprio e-mail e senha. O perfil decide o que aparece
 no menu, quais telas abrem, o que pode ser alterado e quais dados o servidor
-entrega. As regras ficam em um único arquivo, `src/config/access.ts`, usado
-pelo site e pela API, então mudam juntas.
+entrega. As regras padrão ficam em `src/config/access.ts`, usado pelo site e
+pela API. A Gerência pode mudar o que Funcionário e Cliente acessam pela
+própria tela, sem mexer no código (veja "Permissões editáveis").
 
 ## Os três perfis
 
@@ -57,6 +58,40 @@ O usuário cliente tem um campo **Empresa**. Ele vê as ordens de serviço cujo
 nome do cliente contém essa palavra. "BRF" vê "BRF S.A.". "INPASA" vê todas as
 unidades INPASA. Ao cadastrar, a tela mostra quantas O.S. o nome encontra.
 
+## Permissões editáveis
+
+Em **Configurações › Usuários e acessos › Permissões por perfil**, a Gerência
+escolhe para Funcionário e para Cliente:
+
+- **Telas:** sem acesso, consulta ou edita. Liberar uma tela já ajusta os
+  cadastros que ela mostra.
+- **Cadastros:** sem acesso, consulta ou edita (edita inclui criar, alterar e
+  excluir). Vale em todos os lugares onde o cadastro aparece: listas, fichas,
+  painéis, resumos e a sincronização com o banco.
+- **Relatórios:** quais aparecem na central de relatórios.
+
+A política fica no banco (tabela `app_access_policy`, migração `0003`). O
+servidor recarrega a política a cada requisição autenticada, então a regra do
+site e a da API são sempre a mesma. **Restaurar padrão** volta às regras do
+código.
+
+Fixos, fora da política: a Gerência sempre tem tudo; início, ajuda,
+notificações e aparência ficam com todos; usuários, histórico e workspace (e o
+cadastro de usuários) nunca são liberados a outros perfis, para ninguém
+conseguir se dar mais acesso. O servidor descarta essas tentativas mesmo
+vindas de uma requisição forjada.
+
+## Ficha do registro e edição rápida
+
+Clicar em um registro (cliente, colaborador, fornecedor, produtor, conta,
+cartão etc.) abre a ficha no painel lateral, com o resumo e todos os campos.
+Quem pode editar aquele cadastro vê um lápis em cada campo (edição rápida,
+Enter salva, Esc cancela) e o botão **Editar ficha** para alterar tudo de uma
+vez. Quem só consulta vê o aviso "Somente consulta". CNPJ, CPF, e-mail,
+telefone, UF e números são validados, e documento repetido é recusado. Toda
+alteração passa pela mesma trava de permissão, entra no histórico de
+atividades e sincroniza com o banco.
+
 ## Como fica protegido
 
 | Camada | O que faz |
@@ -78,8 +113,8 @@ abertas daquele usuário.
 
 ## Colocar no ar
 
-1. Rode as migrações (cria as tabelas `app_users`, `app_sessions` e
-   `app_login_attempts`):
+1. Rode as migrações (cria as tabelas `app_users`, `app_sessions`,
+   `app_login_attempts` e `app_access_policy`):
 
    ```
    node db/migrate.mjs

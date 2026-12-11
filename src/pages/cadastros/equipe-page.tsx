@@ -1,10 +1,8 @@
 import { useState } from 'react';
-import { useFicha } from '../../components/ficha/ficha-provider';
 import { usePersistentState } from '../../hooks/use-persistent-state';
 import { isRoles, isEmployees } from '../../data/cadastros-validation';
 import {
   Briefcase,
-  Eye,
   IdCard,
   MapPin,
   Plus,
@@ -26,7 +24,6 @@ import type { ColumnDef, TableFilterConfig } from '../../types/data-grid';
 type EquipeTab = 'funcionarios' | 'cargos';
 
 export default function EquipePage({ view = 'funcionarios' }: { view?: EquipeTab }) {
-  const { abrirFicha } = useFicha();
   const tab = view;
   const [funcionarios, setFuncionarios] = usePersistentState<FuncionarioRecord[]>('agrosphere.cadastros.funcionarios', INITIAL_FUNCIONARIOS, isEmployees);
   const [cargos, setCargos] = usePersistentState<CargoRecord[]>('agrosphere.cadastros.cargos', INITIAL_CARGOS, isRoles);
@@ -217,26 +214,6 @@ export default function EquipePage({ view = 'funcionarios' }: { view?: EquipeTab
         </span>
       )
     },
-    {
-      key: 'actions',
-      header: '',
-      width: '60px',
-      align: 'right',
-      sortable: false,
-      render: (row) => (
-        <button
-          type="button"
-          className="table-action-btn"
-          onClick={(e) => {
-            e.stopPropagation();
-            abrirFicha('agrosphere.cadastros.funcionarios', row);
-          }}
-          aria-label={`Ver prontuário de ${row.nome}`}
-        >
-          <Eye size={15} />
-        </button>
-      )
-    }
   ];
 
   const cargoColumns: ColumnDef<CargoRecord>[] = [
@@ -292,26 +269,6 @@ export default function EquipePage({ view = 'funcionarios' }: { view?: EquipeTab
         </span>
       )
     },
-    {
-      key: 'actions',
-      header: '',
-      width: '60px',
-      align: 'right',
-      sortable: false,
-      render: (row) => (
-        <button
-          type="button"
-          className="table-action-btn"
-          onClick={(e) => {
-            e.stopPropagation();
-            abrirFicha('agrosphere.cadastros.cargos', row);
-          }}
-          aria-label={`Ver cargo ${row.nome}`}
-        >
-          <Eye size={15} />
-        </button>
-      )
-    }
   ];
 
   return (
