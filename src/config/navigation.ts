@@ -120,7 +120,7 @@ export const settingsArea: WorkArea = {
 export const allAreas = [...workAreas, settingsArea];
 export const utilityPages: NavigationPage[] = [
   { id: 'home', path: '/', label: 'In\u00edcio', description: 'Tudo no lugar. Seu trabalho em movimento.', icon: House, keywords: ['visao geral', 'home'] },
-  { id: 'notifications', path: '/notificacoes', label: 'Central de notifica\u00e7\u00f5es', description: 'As novidades do seu workspace, em um s\u00f3 lugar.', icon: Bell, keywords: ['notificacoes', 'avisos'] },
+  { id: 'notifications', path: '/notificacoes', label: 'Central de notifica\u00e7\u00f5es', description: 'Avisos do sistema e da sua equipe.', icon: Bell, keywords: ['notificacoes', 'avisos'] },
   { id: 'assistant', path: '/assistente', label: 'Assistente no WhatsApp', description: 'Simulação: pergunte por texto ou áudio e veja como o assistente responderia no WhatsApp.', icon: MessageCircle, keywords: ['whatsapp', 'bot', 'audio', 'assistente', 'zap', 'mensagem'] },
   { id: 'help', path: '/ajuda', label: 'Guia de navega\u00e7\u00e3o', description: 'Encontre cada fun\u00e7\u00e3o no seu novo lugar.', icon: CircleHelp, keywords: ['ajuda', 'onde encontrar', 'organizacao', 'antes agora'] },
 ];

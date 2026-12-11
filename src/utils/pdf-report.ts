@@ -1,3 +1,4 @@
+import { qtd } from '../utils/plural';
 /**
  * Geração de PDF profissional para relatórios e listagens.
  *
@@ -231,7 +232,7 @@ export function gerarPdf(opcoes: PdfOpcoes): PdfResultado {
     atual.push(`BT /F1 8.8 Tf 0.36 0.42 0.36 rg ${MARGEM} ${y} Td (${escapar(quebrar(descricao, AREA, 8.8)[0])}) Tj ET`);
     y -= 13;
   }
-  const resumo = `${linhas.length} registro(s) \u00b7 ${colunas.length} coluna(s) \u00b7 ${orientacao === 'paisagem' ? 'A4 paisagem' : 'A4 retrato'} \u00b7 ordena\u00e7\u00e3o e filtros conforme a listagem`;
+  const resumo = `${qtd(linhas.length, 'registro')} \u00b7 ${qtd(colunas.length, 'coluna')} \u00b7 ${orientacao === 'paisagem' ? 'A4 paisagem' : 'A4 retrato'} \u00b7 ordena\u00e7\u00e3o e filtros conforme a listagem`;
   atual.push(`BT /F1 7.6 Tf 0.44 0.49 0.44 rg ${MARGEM} ${y} Td (${escapar(resumo)}) Tj ET`);
   y -= 20;
   desenharCabecalhoTabela();

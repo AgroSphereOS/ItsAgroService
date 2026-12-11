@@ -179,21 +179,21 @@ export const COORDENACOES_PRODUCAO: CoordenacaoProducaoRow[] = [
 ];
 
 export const LANCAMENTOS_DIARIOS: LancamentoDiarioRow[] = [
-  { id: 'ld1', nome: 'SHARON FERREIRA DE FREITAS', funcao: 'ASSISTENTE ADMINISTRATIVO', situacao: 'Ativo', contrato: 'Efetivo', coordenacao: 'MATRIZ', supervisao: 'MATRIZ', data: '07/10/2026', tons: 0, nhe: 0 },
-  { id: 'ld2', nome: 'WELLINGTON DONISETE DE SOUSA', funcao: 'DIRETOR OPERACIONAL', situacao: 'Ativo', contrato: 'Efetivo', coordenacao: 'MATRIZ', supervisao: 'MATRIZ', data: '07/10/2026', tons: 0, nhe: 0 },
-  { id: 'ld3', nome: 'MARCELO GALLO', funcao: 'GERENTE OPERACIONAL', situacao: 'Ativo', contrato: 'Efetivo', coordenacao: 'FOB PR NORTE', supervisao: 'PONTA GROSSA PR', data: '07/10/2026', tons: 0, nhe: 0 },
-  { id: 'ld4', nome: 'JOAO PEDRO PEREIRA BOTELHO', funcao: 'ASSISTENTE ADMINISTRATIVO', situacao: 'Ativo', contrato: 'Efetivo', coordenacao: 'FOB MT1', supervisao: 'SORRISO MT', data: '07/10/2026', tons: 0, nhe: 0 },
-  { id: 'ld5', nome: 'MATHEUS FELIPE VITAL DA SILVA', funcao: 'SUPERVISOR(A) OPERACIONAL', situacao: 'Ativo', contrato: 'Efetivo', coordenacao: 'FOB MGO', supervisao: 'RIO VERDE GO', data: '07/10/2026', tons: 0, nhe: 0 },
-  { id: 'ld6', nome: 'SAVIO PEREIRA DE OLIVEIRA', funcao: 'CLASSIFICADOR I', situacao: 'Ativo', contrato: 'Efetivo', coordenacao: 'FOB MGO', supervisao: 'RIO VERDE GO', data: '07/10/2026', tons: 197.99, nhe: 0 },
-  { id: 'ld7', nome: 'LILIANE DE SOUZA PAULA', funcao: 'CLASSIFICADOR I', situacao: 'Ativo', contrato: 'Efetivo', coordenacao: 'FOB MT2', supervisao: 'NOVA MUTUM MT', data: '07/10/2026', tons: 0, nhe: 0 },
-  { id: 'ld8', nome: 'EDER ANTONIO DOS SANTOS CALVI', funcao: 'CLASSIFICADOR I', situacao: 'Ativo', contrato: 'Intermitente', coordenacao: 'FOB PR SUL', supervisao: 'CASCAVEL PR', data: '07/10/2026', tons: 38.58, nhe: 0 },
-  { id: 'ld9', nome: 'PATRIK CARLOS FRISSO', funcao: 'SUPERVISOR(A) OPERACIONAL', situacao: 'Ativo', contrato: 'Efetivo', coordenacao: 'FOB PR SUL', supervisao: 'CASCAVEL PR', data: '07/10/2026', tons: 0, nhe: 0 },
-  { id: 'ld10', nome: 'ED CARLOS GERONIMO DE SOUZA', funcao: 'GERENTE COMERCIAL', situacao: 'Ativo', contrato: 'Efetivo', coordenacao: 'COMERCIAL', supervisao: 'COMERCIAL MT', data: '07/10/2026', tons: 0, nhe: 0 },
-  { id: 'ld11', nome: 'GUILHERME DOS SANTOS OLIVEIRA', funcao: 'CLASSIFICADOR I', situacao: 'Ativo', contrato: 'Efetivo', coordenacao: 'FOB RS', supervisao: 'PASSO FUNDO RS', data: '07/10/2026', tons: 0, nhe: 0 },
-  { id: 'ld12', nome: 'BRENDA MARIANO ESPINDOLA', funcao: 'ASSISTENTE ADMINISTRATIVO', situacao: 'Ativo', contrato: 'Efetivo', coordenacao: 'MATRIZ', supervisao: 'MATRIZ', data: '07/10/2026', tons: 0, nhe: 0 },
-  { id: 'ld13', nome: 'ADALBERTO MORAIS DA SILVA', funcao: 'CLASSIFICADOR I', situacao: 'Ativo', contrato: 'Diarista', coordenacao: 'FOB MT1', supervisao: 'SINOP MT', data: '07/10/2026', tons: 412.35, nhe: 0 },
-  { id: 'ld14', nome: 'AGENOR JUNIOR COMEL', funcao: 'COORDENADOR OPERACIONAL', situacao: 'Ativo', contrato: 'Intermitente', coordenacao: 'FOB MT2', supervisao: 'NOVA MUTUM MT', data: '07/10/2026', tons: 107.66, nhe: 0 },
-  { id: 'ld15', nome: 'ALAILSON SANTOS DA SILVA', funcao: 'CLASSIFICADOR I', situacao: 'Ativo', contrato: 'Efetivo', coordenacao: 'FOB MT1', supervisao: 'SORRISO MT', data: '07/10/2026', tons: 621.28, nhe: 0 },
+  { id: 'ld1', nome: 'Sharon Ferreira de Freitas', funcao: 'ASSISTENTE ADMINISTRATIVO', situacao: 'Ativo', contrato: 'Efetivo', coordenacao: 'MATRIZ', supervisao: 'MATRIZ', data: '07/10/2026', tons: 0, nhe: 0 },
+  { id: 'ld2', nome: 'Wellington Donisete de Sousa', funcao: 'DIRETOR OPERACIONAL', situacao: 'Ativo', contrato: 'Efetivo', coordenacao: 'MATRIZ', supervisao: 'MATRIZ', data: '07/10/2026', tons: 0, nhe: 0 },
+  { id: 'ld3', nome: 'Marcelo Gallo', funcao: 'GERENTE OPERACIONAL', situacao: 'Ativo', contrato: 'Efetivo', coordenacao: 'FOB PR NORTE', supervisao: 'PONTA GROSSA PR', data: '07/10/2026', tons: 0, nhe: 0 },
+  { id: 'ld4', nome: 'Joao Pedro Pereira Botelho', funcao: 'ASSISTENTE ADMINISTRATIVO', situacao: 'Ativo', contrato: 'Efetivo', coordenacao: 'FOB MT1', supervisao: 'SORRISO MT', data: '07/10/2026', tons: 0, nhe: 0 },
+  { id: 'ld5', nome: 'Matheus Felipe Vital da Silva', funcao: 'SUPERVISOR(A) OPERACIONAL', situacao: 'Ativo', contrato: 'Efetivo', coordenacao: 'FOB MGO', supervisao: 'RIO VERDE GO', data: '07/10/2026', tons: 0, nhe: 0 },
+  { id: 'ld6', nome: 'Savio Pereira de Oliveira', funcao: 'CLASSIFICADOR I', situacao: 'Ativo', contrato: 'Efetivo', coordenacao: 'FOB MGO', supervisao: 'RIO VERDE GO', data: '07/10/2026', tons: 197.99, nhe: 0 },
+  { id: 'ld7', nome: 'Liliane de Souza Paula', funcao: 'CLASSIFICADOR I', situacao: 'Ativo', contrato: 'Efetivo', coordenacao: 'FOB MT2', supervisao: 'NOVA MUTUM MT', data: '07/10/2026', tons: 0, nhe: 0 },
+  { id: 'ld8', nome: 'Eder Antonio dos Santos Calvi', funcao: 'CLASSIFICADOR I', situacao: 'Ativo', contrato: 'Intermitente', coordenacao: 'FOB PR SUL', supervisao: 'CASCAVEL PR', data: '07/10/2026', tons: 38.58, nhe: 0 },
+  { id: 'ld9', nome: 'Patrik Carlos Frisso', funcao: 'SUPERVISOR(A) OPERACIONAL', situacao: 'Ativo', contrato: 'Efetivo', coordenacao: 'FOB PR SUL', supervisao: 'CASCAVEL PR', data: '07/10/2026', tons: 0, nhe: 0 },
+  { id: 'ld10', nome: 'Ed Carlos Geronimo de Souza', funcao: 'GERENTE COMERCIAL', situacao: 'Ativo', contrato: 'Efetivo', coordenacao: 'COMERCIAL', supervisao: 'COMERCIAL MT', data: '07/10/2026', tons: 0, nhe: 0 },
+  { id: 'ld11', nome: 'Guilherme dos Santos Oliveira', funcao: 'CLASSIFICADOR I', situacao: 'Ativo', contrato: 'Efetivo', coordenacao: 'FOB RS', supervisao: 'PASSO FUNDO RS', data: '07/10/2026', tons: 0, nhe: 0 },
+  { id: 'ld12', nome: 'Brenda Mariano Espindola', funcao: 'ASSISTENTE ADMINISTRATIVO', situacao: 'Ativo', contrato: 'Efetivo', coordenacao: 'MATRIZ', supervisao: 'MATRIZ', data: '07/10/2026', tons: 0, nhe: 0 },
+  { id: 'ld13', nome: 'Adalberto Morais da Silva', funcao: 'CLASSIFICADOR I', situacao: 'Ativo', contrato: 'Diarista', coordenacao: 'FOB MT1', supervisao: 'SINOP MT', data: '07/10/2026', tons: 412.35, nhe: 0 },
+  { id: 'ld14', nome: 'Agenor Junior Comel', funcao: 'COORDENADOR OPERACIONAL', situacao: 'Ativo', contrato: 'Intermitente', coordenacao: 'FOB MT2', supervisao: 'NOVA MUTUM MT', data: '07/10/2026', tons: 107.66, nhe: 0 },
+  { id: 'ld15', nome: 'Alailson Santos da Silva', funcao: 'CLASSIFICADOR I', situacao: 'Ativo', contrato: 'Efetivo', coordenacao: 'FOB MT1', supervisao: 'SORRISO MT', data: '07/10/2026', tons: 621.28, nhe: 0 },
 ];
 
 export const TOTAL_LANCAMENTOS = 180;
@@ -271,11 +271,11 @@ export const DESEMPENHO_KPIS: DesempenhoKpi[] = [
 ];
 
 export const COLABORADORES_ATENCAO: AtencaoColaboradorRow[] = [
-  { id: 'ca1', funcionario: 'ADELAR BERTON DE DEUS', problema: 'Informativo vencido', tempo: '2d 04h', coordenacao: 'FOB PR NORTE', supervisao: 'LONDRINA PR', os: '10842', severidade: 'critico' },
-  { id: 'ca2', funcionario: 'AELSON BASSAO SILVA', problema: 'Sem check-in na carga', tempo: '06h 12m', coordenacao: 'FOB MT2', supervisao: 'NOVA MUTUM MT', os: '10877', severidade: 'alerta' },
-  { id: 'ca3', funcionario: 'ADEMIR PEREIRA DE ALMEIDA', problema: 'Próximo do bloqueio', tempo: '18h 40m', coordenacao: 'FOB MT2', supervisao: 'NOVA MUTUM MT', os: '10881', severidade: 'alerta' },
-  { id: 'ca4', funcionario: 'AGUINEL HENRIQUE DE MEIRA', problema: 'Bloqueado por documentação', tempo: '1d 02h', coordenacao: 'FOB MT1', supervisao: 'SINOP MT', os: '10866', severidade: 'critico' },
-  { id: 'ca5', funcionario: 'ALCIONE CORAZZA', problema: 'Intervalo entre cargas acima do limite', tempo: '04h 55m', coordenacao: 'FOB PR SUL', supervisao: 'CASCAVEL PR', os: '10890', severidade: 'info' },
+  { id: 'ca1', funcionario: 'Adelar Berton de Deus', problema: 'Informativo vencido', tempo: '2d 04h', coordenacao: 'FOB PR NORTE', supervisao: 'LONDRINA PR', os: '10842', severidade: 'critico' },
+  { id: 'ca2', funcionario: 'Aelson Bassao Silva', problema: 'Sem check-in na carga', tempo: '06h 12m', coordenacao: 'FOB MT2', supervisao: 'NOVA MUTUM MT', os: '10877', severidade: 'alerta' },
+  { id: 'ca3', funcionario: 'Ademir Pereira de Almeida', problema: 'Próximo do bloqueio', tempo: '18h 40m', coordenacao: 'FOB MT2', supervisao: 'NOVA MUTUM MT', os: '10881', severidade: 'alerta' },
+  { id: 'ca4', funcionario: 'Aguinel Henrique de Meira', problema: 'Bloqueado por documentação', tempo: '1d 02h', coordenacao: 'FOB MT1', supervisao: 'SINOP MT', os: '10866', severidade: 'critico' },
+  { id: 'ca5', funcionario: 'Alcione Corazza', problema: 'Intervalo entre cargas acima do limite', tempo: '04h 55m', coordenacao: 'FOB PR SUL', supervisao: 'CASCAVEL PR', os: '10890', severidade: 'info' },
 ];
 
 export const CHECKIN_DISTRIBUICAO: CheckinDistribuicaoItem[] = [
@@ -286,11 +286,11 @@ export const CHECKIN_DISTRIBUICAO: CheckinDistribuicaoItem[] = [
 ];
 
 export const RANKING_BLOQUEIOS: RankingBloqueioItem[] = [
-  { posicao: 1, colaborador: 'ADALBERTO MORAIS DA SILVA', coordenacao: 'FOB MT1', bloqueios: 7 },
-  { posicao: 2, colaborador: 'AGUINEL HENRIQUE DE MEIRA', coordenacao: 'FOB MT1', bloqueios: 5 },
-  { posicao: 3, colaborador: 'ADELAR BERTON DE DEUS', coordenacao: 'FOB PR NORTE', bloqueios: 4 },
-  { posicao: 4, colaborador: 'LILIANE DE SOUZA PAULA', coordenacao: 'FOB MT2', bloqueios: 3 },
-  { posicao: 5, colaborador: 'GUILHERME DOS SANTOS OLIVEIRA', coordenacao: 'FOB RS', bloqueios: 2 },
+  { posicao: 1, colaborador: 'Adalberto Morais da Silva', coordenacao: 'FOB MT1', bloqueios: 7 },
+  { posicao: 2, colaborador: 'Aguinel Henrique de Meira', coordenacao: 'FOB MT1', bloqueios: 5 },
+  { posicao: 3, colaborador: 'Adelar Berton de Deus', coordenacao: 'FOB PR NORTE', bloqueios: 4 },
+  { posicao: 4, colaborador: 'Liliane de Souza Paula', coordenacao: 'FOB MT2', bloqueios: 3 },
+  { posicao: 5, colaborador: 'Guilherme dos Santos Oliveira', coordenacao: 'FOB RS', bloqueios: 2 },
 ];
 
 export const SERIE_PROATIVIDADE = [62, 68, 71, 69, 74, 78, 81, 77, 83, 86, 84, 88];
@@ -411,11 +411,11 @@ export const CARGAS_POR_SUPERVISAO: RankingClienteItem[] = [
 ];
 
 export const ATENDENTES_INTEGRA: AtendenteIntegraRow[] = [
-  { id: 'ai1', atendente: 'SHARON FERREIRA DE FREITAS', classDocEnviado: '00h 31m', envioTroca: '01h 02m', vinculoAtendente: '00h 18m', vinculoAtendenteTroca: '00h 44m', tempoTroca: '01h 46m', locaisServico: 14, cargas: 218 },
-  { id: 'ai2', atendente: 'BRENDA MARIANO ESPINDOLA', classDocEnviado: '00h 38m', envioTroca: '01h 11m', vinculoAtendente: '00h 22m', vinculoAtendenteTroca: '00h 49m', tempoTroca: '01h 58m', locaisServico: 12, cargas: 196 },
-  { id: 'ai3', atendente: 'JOAO PEDRO PEREIRA BOTELHO', classDocEnviado: '00h 44m', envioTroca: '01h 21m', vinculoAtendente: '00h 26m', vinculoAtendenteTroca: '00h 54m', tempoTroca: '02h 11m', locaisServico: 11, cargas: 174 },
-  { id: 'ai4', atendente: 'ADRIANA MARTINS', classDocEnviado: '00h 49m', envioTroca: '01h 28m', vinculoAtendente: '00h 29m', vinculoAtendenteTroca: '01h 02m', tempoTroca: '02h 24m', locaisServico: 9, cargas: 143 },
-  { id: 'ai5', atendente: 'ADEMILSON CARVALHO DA SILVA', classDocEnviado: '00h 52m', envioTroca: '01h 34m', vinculoAtendente: '00h 31m', vinculoAtendenteTroca: '01h 08m', tempoTroca: '02h 39m', locaisServico: 8, cargas: 121 },
+  { id: 'ai1', atendente: 'Sharon Ferreira de Freitas', classDocEnviado: '00h 31m', envioTroca: '01h 02m', vinculoAtendente: '00h 18m', vinculoAtendenteTroca: '00h 44m', tempoTroca: '01h 46m', locaisServico: 14, cargas: 218 },
+  { id: 'ai2', atendente: 'Brenda Mariano Espindola', classDocEnviado: '00h 38m', envioTroca: '01h 11m', vinculoAtendente: '00h 22m', vinculoAtendenteTroca: '00h 49m', tempoTroca: '01h 58m', locaisServico: 12, cargas: 196 },
+  { id: 'ai3', atendente: 'Joao Pedro Pereira Botelho', classDocEnviado: '00h 44m', envioTroca: '01h 21m', vinculoAtendente: '00h 26m', vinculoAtendenteTroca: '00h 54m', tempoTroca: '02h 11m', locaisServico: 11, cargas: 174 },
+  { id: 'ai4', atendente: 'Adriana Martins', classDocEnviado: '00h 49m', envioTroca: '01h 28m', vinculoAtendente: '00h 29m', vinculoAtendenteTroca: '01h 02m', tempoTroca: '02h 24m', locaisServico: 9, cargas: 143 },
+  { id: 'ai5', atendente: 'Ademilson Carvalho da Silva', classDocEnviado: '00h 52m', envioTroca: '01h 34m', vinculoAtendente: '00h 31m', vinculoAtendenteTroca: '01h 08m', tempoTroca: '02h 39m', locaisServico: 8, cargas: 121 },
 ];
 
 /* ----------------------------- HELPERS ---------------------------- */

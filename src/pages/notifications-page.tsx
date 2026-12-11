@@ -28,7 +28,7 @@ export default function NotificationsPage() {
   }), [notifications, filter, search]);
 
   return <>
-    <PageHeading title={'Central de notifica\u00e7\u00f5es'} description={'As novidades do seu workspace, em um s\u00f3 lugar.'}
+    <PageHeading title={'Central de notifica\u00e7\u00f5es'} description={'Avisos do sistema e da sua equipe.'}
       action={<Button variant="secondary" size="sm" onClick={() => navigate('/configuracoes/notificacoes')}><Settings2 size={15} />Prefer&ecirc;ncias</Button>} />
     <div className="notification-page-toolbar"><Tabs<NotificationFilter> panelId={panelId} label="Filtrar notificacoes" value={filter} onChange={setFilter}
       items={[{ value: 'all', label: 'Todas', count: notifications.length }, { value: 'unread', label: 'N\u00e3o lidas', count: unreadCount }]} />

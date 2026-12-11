@@ -39,7 +39,7 @@ export default function HelpPage() {
   }).filter((item) => normalizeSearch(`${item.before} ${item.page.label} ${item.area.label} ${item.detail}`).includes(normalized));
 
   return <>
-    <PageHeading title="Central de ajuda" description={'Conhe\u00e7a sua nova plataforma. Sem complicar.'}
+    <PageHeading title="Central de ajuda" description={'Onde fica cada fun\u00e7\u00e3o, atalhos e respostas r\u00e1pidas.'}
       action={<Button variant="secondary" size="sm" onClick={openIntro}><Sparkles size={15} />Conhecer a plataforma</Button>} />
     <div className="help-intro"><span className="eyebrow">UM LUGAR CERTO PARA CADA TAREFA</span><h2>Mesmas fun&ccedil;&otilde;es. Caminhos mais claros.</h2><p>Procure pelo nome que voc&ecirc; j&aacute; conhece e veja onde a fun&ccedil;&atilde;o est&aacute; agora.</p>
       <div className="search-input guide-search"><Search size={18} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Ex.: tesouraria, financeiro base, Integra..." aria-label="Buscar no guia de navegacao" /></div>

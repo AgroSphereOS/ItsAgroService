@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { qtd } from '../../utils/plural';
 import { useSearchParams } from 'react-router-dom';
 import { usePersistentState } from '../../hooks/use-persistent-state';
 import { isClients } from '../../data/cadastros-validation';
@@ -181,7 +182,7 @@ export default function ClientesPage() {
     <>
       <PageHeading
         title="Controle de Clientes"
-        description="Gestão integrada de clientes nacionais, regionais e unidades de embarque."
+        meta={`${qtd(clientes.length, 'cliente')} · ${qtd(clientes.filter((c) => c.status === 'Inativo').length, 'inativo')}`}
         action={
           <Button onClick={() => setIsAddModalOpen(true)}>
             <Plus size={16} /> Novo cliente
@@ -218,7 +219,7 @@ export default function ClientesPage() {
         open={isAddModalOpen}
         onClose={() => setIsAddModalOpen(false)}
         title="Cadastrar Novo cliente"
-        description="Adicione uma holding, filial regional ou unidade final ao AgroSphere'OS."
+        description="Holding, filial regional ou unidade final."
         size="md"
         footer={
           <>

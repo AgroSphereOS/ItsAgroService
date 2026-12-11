@@ -107,7 +107,7 @@ export function MalhaOperacionalPanel() {
 
       <DualPanel
         leftTitle="Coordenações"
-        leftSubtitle="Topo da malha — gestão regional"
+        leftSubtitle="Clique em uma coordenação para filtrar as supervisões"
         leftBadge={<span className="badge-micro"><Network size={11} /> {coordenacoes.length}</span>}
         leftContent={
           <DataTable
@@ -159,7 +159,7 @@ export function MalhaOperacionalPanel() {
 
       <Modal open={isAddOpen} onClose={() => setIsAddOpen(false)}
         title={modoModal === 'vinculo' ? 'Novo vínculo cidade/supervisão' : modoModal === 'supervisao' ? 'Nova supervisão' : 'Nova coordenação'}
-        description="Monte a malha operacional do topo para a base."
+        description="Coordenação, supervisão e cidade."
         footer={<><Button variant="secondary" onClick={() => setIsAddOpen(false)}>Cancelar</Button><Button type="submit" form="malha-form">Salvar</Button></>}>
         <form id="malha-form" onSubmit={submitAdd} className="generic-form">
           <div className="form-group"><label htmlFor="mnome">{modoModal === 'vinculo' ? 'Cidade' : 'Nome'}</label>

@@ -7,6 +7,7 @@ import { useLiveMetrics } from '../../hooks/use-live-metrics';
 import { COR_REGIAO, estadosBrasil, type EstadoBrasil, type RegiaoBrasil } from '../../data/mapa-ufs';
 import { cn } from '../../utils/cn';
 import { useAcesso } from '../../providers/auth-provider';
+import { qtd } from '../../utils/plural';
 
 /* Projeção equiretangular calibrada nas malhas do IBGE. */
 const BOUNDS = { minLon: -74.2, maxLon: -33.4, minLat: -34.0, maxLat: 5.6 };
@@ -111,7 +112,7 @@ export function MapaEmbarquePanel() {
           title="Mapa de embarques"
           description={
             temFiltroMapa
-              ? `${locais.length} ponto(s) em ${estadoSel?.nome ?? regiaoSel} · clique no estado ou use “Limpar” para voltar`
+              ? `${qtd(locais.length, 'ponto')} em ${estadoSel?.nome ?? regiaoSel} · clique no estado ou use “Limpar” para voltar`
               : 'Clique em um estado para filtrar as ordens de serviço ou em um marcador para ver a O.S.'
           }
           className="mapa-card"
@@ -180,7 +181,7 @@ export function MapaEmbarquePanel() {
                       style={{ '--cor-uf': COR_REGIAO[estado.regiao] } as React.CSSProperties}
                       tabIndex={0}
                       role="button"
-                      aria-label={`${estado.nome}: ${porUf.get(estado.uf) ?? 0} ponto(s) de embarque`}
+                      aria-label={`${estado.nome}: ${qtd(porUf.get(estado.uf) ?? 0, 'ponto')} de embarque`}
                       onClick={() => { setUfSel(ativo ? null : estado.uf); setSelecionado(null); }}
                       onKeyDown={(event) => {
                         if (event.key === 'Enter' || event.key === ' ') {
@@ -189,7 +190,7 @@ export function MapaEmbarquePanel() {
                         }
                       }}
                     >
-                      <title>{`${estado.nome} · ${porUf.get(estado.uf) ?? 0} ponto(s) de embarque`}</title>
+                      <title>{`${estado.nome} · ${qtd(porUf.get(estado.uf) ?? 0, 'ponto')} de embarque`}</title>
                     </path>
                   );
                 })}

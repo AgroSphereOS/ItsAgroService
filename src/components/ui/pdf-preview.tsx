@@ -3,6 +3,7 @@ import { Button } from './button';
 import { Modal } from './modal';
 import type { PdfOrientacao } from '../../utils/pdf-report';
 import { cn } from '../../utils/cn';
+import { qtd } from '../../utils/plural';
 
 interface PdfPreviewProps {
   open: boolean;
@@ -32,7 +33,7 @@ export function PdfPreview({
       open={open}
       onClose={onClose}
       title="Pré-visualização do PDF"
-      description={`${titulo} \u00b7 ${paginas} p\u00e1gina(s) \u00b7 ${registros} registro(s)`}
+      description={`${titulo} \u00b7 ${qtd(paginas, 'página')} \u00b7 ${qtd(registros, 'registro')}`}
       variant="drawer"
       className="pdf-preview-drawer"
       footer={
@@ -47,8 +48,8 @@ export function PdfPreview({
       <div className="pdf-preview-toolbar">
         <div className="pdf-preview-meta">
           <span className="status-pill status-pill-accent"><FileText size={11} />Documento A4</span>
-          <span className="count-pill">{paginas} página(s)</span>
-          <span className="count-pill">{registros} registro(s)</span>
+          <span className="count-pill">{qtd(paginas, 'página')}</span>
+          <span className="count-pill">{qtd(registros, 'registro')}</span>
         </div>
         <div className="pdf-orientation" role="group" aria-label="Orientação da folha">
           <span className="pdf-orientation-label">Orienta&ccedil;&atilde;o</span>

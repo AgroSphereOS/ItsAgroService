@@ -18,6 +18,7 @@ import {
   type TagPedagioRecord
 } from '../../data/operacao-data';
 import type { ColumnDef, TableFilterConfig } from '../../types/data-grid';
+import { plural, qtd } from '../../utils/plural';
 
 /* ============================================================
  * SEMENTES RESTRITIVAS
@@ -153,7 +154,7 @@ export function SementesPanel() {
 
       <ConfirmDialog open={pendingDelete.length > 0} onClose={() => setPendingDelete([])}
         title="Excluir sementes selecionadas?"
-        description={`${pendingDelete.length} registro(s) sairão da lista de restrições.`}
+        description={`${qtd(pendingDelete.length, 'registro')} ${plural(pendingDelete.length, 'sairá', 'sairão')} da lista de restrições.`}
         confirmLabel="Excluir" destructive
         onConfirm={() => { removeSementes(pendingDelete); setPendingDelete([]); }} />
     </>
@@ -274,7 +275,7 @@ export function ServicosPanel() {
 
       <ConfirmDialog open={pendingDelete.length > 0} onClose={() => setPendingDelete([])}
         title="Excluir serviços selecionados?"
-        description={`${pendingDelete.length} serviço(s) deixarão de aparecer nos contratos.`}
+        description={`${qtd(pendingDelete.length, 'serviço')} ${plural(pendingDelete.length, 'deixará', 'deixarão')} de aparecer nos contratos.`}
         confirmLabel="Excluir" destructive
         onConfirm={() => { removeServicos(pendingDelete); setPendingDelete([]); }} />
     </>
@@ -421,7 +422,7 @@ export function TagsPedagioPanel() {
             {erro ? <span className="field-error" id="tnum-err" role="alert">{erro}</span>
               : <span className="field-hint" id="tnum-hint">
                 {numero.length > 0 && !isTagValida(numero)
-                  ? `Faltam ${11 - numero.length} dígito(s).`
+                  ? `Faltam ${qtd(11 - numero.length, 'dígito')}.`
                   : 'Formato 69006XXXXXX.'}
               </span>}
           </div>

@@ -12,6 +12,7 @@ import {
   type TipoLocalRecord, type TipoPendenciaIntegraRecord, type TipoProdutoRecord,
   type TransportadoraRecord, type VinculoRecord,
 } from '../data/operacao-data';
+import { qtd } from '../utils/plural';
 
 const isArr = <T,>(v: unknown): v is T[] => Array.isArray(v);
 
@@ -150,7 +151,7 @@ export function OperacaoProvider({ children }: { children: ReactNode }) {
 
   const removeSementes = useCallback((ids: string[]) => {
     setSementes((c) => c.filter((s) => !ids.includes(s.id)));
-    addLog({ acao: 'Sementes removidas', modulo: 'Sementes Restritivas', descricao: `${ids.length} registro(s) excluído(s).`, tipo: 'exclusao' });
+    addLog({ acao: 'Sementes removidas', modulo: 'Sementes Restritivas', descricao: `${qtd(ids.length, 'registro excluído')}.`, tipo: 'exclusao' });
   }, [addLog, setSementes]);
 
   const addServico = useCallback((item: Omit<ServicoRecord, 'id'>) => {
@@ -164,7 +165,7 @@ export function OperacaoProvider({ children }: { children: ReactNode }) {
 
   const removeServicos = useCallback((ids: string[]) => {
     setServicos((c) => c.filter((s) => !ids.includes(s.id)));
-    addLog({ acao: 'Serviços removidos', modulo: 'Serviços', descricao: `${ids.length} serviço(s) excluído(s).`, tipo: 'exclusao' });
+    addLog({ acao: 'Serviços removidos', modulo: 'Serviços', descricao: `${qtd(ids.length, 'serviço excluído')}.`, tipo: 'exclusao' });
   }, [addLog, setServicos]);
 
   const addTagPedagio = useCallback((numero: string) => {
@@ -178,7 +179,7 @@ export function OperacaoProvider({ children }: { children: ReactNode }) {
 
   const removeTags = useCallback((ids: string[]) => {
     setTagsPedagio((c) => c.filter((t) => !ids.includes(t.id)));
-    addLog({ acao: 'Tags removidas', modulo: 'Tags de Pedágio', descricao: `${ids.length} tag(ns) excluída(s).`, tipo: 'exclusao' });
+    addLog({ acao: 'Tags removidas', modulo: 'Tags de Pedágio', descricao: `${qtd(ids.length, 'tag excluída')}.`, tipo: 'exclusao' });
   }, [addLog, setTagsPedagio]);
 
   const toggleTagStatus = useCallback((id: string) => {

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { qtd } from '../../utils/plural';
 import { usePersistentState } from '../../hooks/use-persistent-state';
 import { isBanks, isSuppliers } from '../../data/cadastros-validation';
 import { findDuplicateDocument, formatDocument } from '../../utils/document-validation';
@@ -270,7 +271,9 @@ export default function FinanceiroCadastrosPage({ view = 'bancos' }: { view?: Fi
     <>
       <PageHeading
         title="Cadastros Financeiros Base"
-        description="Gestão de rede bancária, fornecedores homologados e parâmetros do caixa operacional."
+        meta={tab === 'fornecedores'
+          ? `${qtd(fornecedores.length, 'fornecedor', 'fornecedores')} · ${fornecedores.filter((f) => f.status === 'Em Análise').length} em análise`
+          : tab === 'bancos' ? qtd(bancos.length, 'instituição', 'instituições') : undefined}
         action={
           <div className="flex items-center gap-2">
             {tab === 'bancos' && (
@@ -401,7 +404,7 @@ export default function FinanceiroCadastrosPage({ view = 'bancos' }: { view?: Fi
         open={isAddBancoModal}
         onClose={() => setIsAddBancoModal(false)}
         title="Cadastrar instituição bancária"
-        description="Homologue um novo código bancário FEBRABAN para transações."
+        description="Código FEBRABAN e nome da instituição."
         size="md"
         footer={
           <>

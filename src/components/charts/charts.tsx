@@ -1,4 +1,4 @@
-import { useId, type ReactNode } from 'react';
+import { type ReactNode } from 'react';
 import { cn } from '../../utils/cn';
 
 /* ============================================================
@@ -47,7 +47,6 @@ interface AreaChartProps {
 }
 
 export function AreaChart({ labels, series, ariaLabel, altura = 220, formatValue }: AreaChartProps) {
-  const uid = useId().replace(/:/g, '');
   const W = 760;
   const H = altura;
   const padL = 56;
@@ -69,14 +68,6 @@ export function AreaChart({ labels, series, ariaLabel, altura = 220, formatValue
   return (
     <div className="chart-scroll">
       <svg viewBox={`0 0 ${W} ${H}`} className="chart-svg" role="img" aria-label={ariaLabel} preserveAspectRatio="xMidYMid meet">
-        <defs>
-          {series.map((s, i) => (
-            <linearGradient key={s.nome} id={`${uid}-grad-${i}`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={s.cor} stopOpacity="0.34" />
-              <stop offset="100%" stopColor={s.cor} stopOpacity="0.02" />
-            </linearGradient>
-          ))}
-        </defs>
 
         {/* grade horizontal */}
         {Array.from({ length: steps + 1 }).map((_, i) => {
@@ -92,13 +83,11 @@ export function AreaChart({ labels, series, ariaLabel, altura = 220, formatValue
           );
         })}
 
-        {series.map((s, si) => {
+        {series.map((s) => {
           const pts = s.valores.map((v, i) => pointAt(v, i, s.valores.length));
           const linha = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
-          const area = `${linha} L${pts[pts.length - 1].x.toFixed(1)},${padT + innerH} L${pts[0].x.toFixed(1)},${padT + innerH} Z`;
           return (
             <g key={s.nome}>
-              <path d={area} fill={`url(#${uid}-grad-${si})`} />
               <path d={linha} fill="none" stroke={s.cor} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
               {pts.map((p, i) => (
                 <circle key={i} cx={p.x} cy={p.y} r="2.6" fill={s.cor}>
@@ -305,7 +294,6 @@ interface SparklineProps {
 }
 
 export function Sparkline({ valores, cor = 'var(--accent)', ariaLabel, altura = 48 }: SparklineProps) {
-  const uid = useId().replace(/:/g, '');
   const W = 240;
   const H = altura;
   const max = Math.max(...valores, 1);
@@ -317,17 +305,9 @@ export function Sparkline({ valores, cor = 'var(--accent)', ariaLabel, altura = 
     y: H - 3 - ((v - min) / span) * (H - 8),
   }));
   const linha = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
-  const area = `${linha} L${W},${H} L0,${H} Z`;
 
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="sparkline-svg" role="img" aria-label={ariaLabel} preserveAspectRatio="none">
-      <defs>
-        <linearGradient id={`${uid}-spark`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor={cor} stopOpacity="0.28" />
-          <stop offset="100%" stopColor={cor} stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <path d={area} fill={`url(#${uid}-spark)`} />
       <path d={linha} fill="none" stroke={cor} strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
     </svg>
   );

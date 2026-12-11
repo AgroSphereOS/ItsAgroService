@@ -9,6 +9,7 @@ import { useToast } from '../../providers/toast-provider';
 import { formatBRL, type ContaBancariaRecord } from '../../data/administracao-data';
 import type { ColumnDef } from '../../types/data-grid';
 import { PdfExportButton, PdfExportModal, usePdfExport } from '../../components/ui/pdf-export';
+import { plural, qtd } from '../../utils/plural';
 
 const COLUNAS_PDF = [
   { chave: 'identificacao', header: 'Identificação' },
@@ -113,7 +114,7 @@ export function TesourariaPanel() {
           <div className="treasury-summary-body">
             <span className="treasury-summary-label">Saldo consolidado</span>
             <strong className={saldoConsolidado >= 0 ? 'balance-positive' : 'balance-negative'}>{formatBRL(saldoConsolidado)}</strong>
-            <small>{contasBancarias.length} conta(s) registrada(s)</small>
+            <small>{qtd(contasBancarias.length, 'conta registrada')}</small>
           </div>
         </div>
         <div className="treasury-summary-card">
@@ -168,17 +169,17 @@ export function TesourariaPanel() {
         dateFieldLabel="Data de cadastro"
         onRowsReady={setOrdenadas}
         emptyTitle="Nenhuma conta bancária"
-        emptyDescription="Cadastre a primeira conta para começar a consolidar a tesouraria."
+        emptyDescription="Nenhuma conta cadastrada."
         bulkActions={(ids) => (
           <Button variant="danger" size="sm" onClick={() => setPendingDelete(ids)}>
-            <Trash2 size={14} /> Excluir {ids.length} selecionada(s)
+            <Trash2 size={14} /> Excluir {qtd(ids.length, 'selecionada')}
           </Button>
         )}
       />
 
 
       <Modal open={isAddOpen} onClose={() => setIsAddOpen(false)} title="Cadastrar conta bancária"
-        description="Inclua uma conta para consolidar a tesouraria da IT'S AgroService."
+        description="A conta entra no saldo consolidado da tesouraria."
         footer={<><Button variant="secondary" onClick={() => setIsAddOpen(false)}>Cancelar</Button><Button type="submit" form="nova-conta-form">Salvar conta</Button></>}>
         <form id="nova-conta-form" onSubmit={handleAdd} className="generic-form">
           <div className="form-group"><label htmlFor="tid">Identificação da conta</label>
@@ -208,7 +209,7 @@ export function TesourariaPanel() {
         open={pendingDelete.length > 0}
         onClose={() => setPendingDelete([])}
         title="Excluir contas selecionadas?"
-        description={`As ${pendingDelete.length} conta(s) selecionada(s) sairão do cadastro local e do consolidado de tesouraria.`}
+        description={`${qtd(pendingDelete.length, 'conta selecionada')} ${plural(pendingDelete.length, 'sairá', 'sairão')} do cadastro e do consolidado da tesouraria.`}
         confirmLabel="Excluir contas"
         destructive
         onConfirm={() => { removeContasBancarias(pendingDelete); setPendingDelete([]); }}

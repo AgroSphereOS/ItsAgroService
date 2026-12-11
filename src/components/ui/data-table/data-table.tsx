@@ -34,6 +34,7 @@ import {
   type PeriodKey
 } from '../../../utils/date-filters';
 import { cn } from '../../../utils/cn';
+import { plural, qtd } from '../../../utils/plural';
 
 export interface DataTableProps<T extends { id: string }> {
   columns: ColumnDef<T>[];
@@ -783,7 +784,7 @@ export function DataTable<T extends { id: string }>({
         </div>
       </div>
       {onDelete && <ConfirmDialog open={confirmDelete} onClose={() => setConfirmDelete(false)} title="Excluir registros selecionados?"
-        description={`${selectedIds.length} registro(s) serao removidos deste cadastro local.`} confirmLabel="Excluir registros" destructive
+        description={`${qtd(selectedIds.length, 'registro')} ${plural(selectedIds.length, 'será removido', 'serão removidos')} deste cadastro.`} confirmLabel="Excluir registros" destructive
         onConfirm={() => { onDelete(selectedIds); clearSelection(); }} />}
     </div>
   );

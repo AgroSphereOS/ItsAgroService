@@ -312,3 +312,12 @@ h1, h2, h3, h4 { font-family: var(--font-heading); letter-spacing: -0.01em; }
 .hierarchy-node { font-size: 13.5px !important; }
 .dual-panel-header { padding: 10px 14px !important; }
 .ficha-resumo-item strong { font-size: 16px; }
+
+/* ---------------------------- Sem enfeite ---------------------------- */
+/* Ícone só onde ajuda a reconhecer: menu, ações e estado. Fora isso, texto. */
+.home-kpi-label > svg, .treasury-summary-icon, .desempenho-kpi-icon, .mapa-kpi > svg, .integra-volume-card > svg,
+.dual-panel-title-row > svg, .cockpit-section-head h2 > svg, .chart-card-head h3 > svg,
+.count-pill > svg, .badge-micro > svg, .status-pill > svg:not(.keep) {
+  display: none !important;
+}
+.page-heading-meta { margin: 2px 0 0; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }

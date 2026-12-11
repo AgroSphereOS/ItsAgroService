@@ -3,7 +3,12 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { findPage } from '../../config/navigation';
 import { useNavegacaoPermitida } from '../../providers/auth-provider';
 
-export function PageHeading({ title, description, action }: { title?: string; description?: string; action?: ReactNode }) {
+/**
+ * Cabeçalho de página. Sem frase de efeito: título e, quando houver, uma
+ * linha de dados (`meta`) — contagens, situação, última atualização.
+ * `description` fica só como dica ao passar o mouse no título.
+ */
+export function PageHeading({ title, description, action, meta }: { title?: string; description?: string; action?: ReactNode; meta?: ReactNode }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const { areaDe } = useNavegacaoPermitida();
@@ -12,7 +17,7 @@ export function PageHeading({ title, description, action }: { title?: string; de
   const area = page?.areaId ? areaDe(page) : undefined;
   return <div className="page-heading">
     <div className="page-heading-copy">
-      <h1>{page?.label ?? title}</h1><p>{page?.description ?? description}</p>
+      <h1 title={page?.description ?? description}>{page?.label ?? title}</h1>{meta && <p className="page-heading-meta">{meta}</p>}
     </div>
     <div className="page-heading-tools">
       {area && area.sections.flatMap((section) => section.pages).length > 1 && <select

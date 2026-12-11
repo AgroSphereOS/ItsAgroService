@@ -40,7 +40,7 @@ export default function PreferencesPage({ view = 'appearance' }: { view?: Prefer
   };
 
   return <>
-    <PageHeading title={'Prefer\u00eancias'} description={'Uma experi\u00eancia que funciona do seu jeito.'}
+    <PageHeading title={'Prefer\u00eancias'} description={'Tema, idioma e ajustes da interface.'}
       action={<span className="foundation-label"><ShieldCheck size={15} />Salvo neste navegador</span>} />
     <div className="preferences-content">
       {tab === 'appearance' && <>

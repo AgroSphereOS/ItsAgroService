@@ -2,9 +2,8 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown, CircleHelp, House, MessageCircle, X } from 'lucide-react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { findArea, PLATFORM_VERSION } from '../../config/navigation';
+import { findArea } from '../../config/navigation';
 import { useNavegacaoPermitida } from '../../providers/auth-provider';
-import { PoweredBy } from '../brand';
 import { ITSLogo } from '../its-logo';
 import { IconButton } from '../ui/button';
 import { Tooltip } from '../ui/tooltip';
@@ -86,13 +85,9 @@ export function Sidebar({ compact = false, mobile = false, onNavigate }: Sidebar
       <Tooltip content={'Guia de navega\u00e7\u00e3o'} side={compact ? 'right' : 'top'} className="nav-tooltip">
         <NavLink to="/ajuda" onClick={onNavigate} className={({ isActive }) => cn('nav-link help-link', isActive && 'nav-link-active')} aria-label="Central de ajuda">
           <CircleHelp size={19} strokeWidth={1.6} />
-          {!compact && <span>Onde encontro?</span>}
+          {!compact && <span>Ajuda</span>}
         </NavLink>
       </Tooltip>
-      <div className="sidebar-version">
-        {!compact ? <PoweredBy /> : <span className="status-dot" aria-label="Desenvolvido por AgroSphere'OS" />}
-        {!compact && <span className="version-number">v{PLATFORM_VERSION}</span>}
-      </div>
     </div>
   </div>;
 }

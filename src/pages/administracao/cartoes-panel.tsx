@@ -10,6 +10,7 @@ import { useAdministracao } from '../../providers/administracao-provider';
 import { useToast } from '../../providers/toast-provider';
 import { formatBRL, type CartaoDespesaRecord } from '../../data/administracao-data';
 import { cn } from '../../utils/cn';
+import { plural, qtd } from '../../utils/plural';
 
 export function CartoesPanel() {
   const { abrirFicha } = useFicha();
@@ -45,7 +46,7 @@ export function CartoesPanel() {
         <EmptyState
           icon={CreditCard}
           title="Nenhum cartão corporativo cadastrado"
-          description="Cartões de despesa centralizam gastos de viagens e compras rápidas das equipes. Cadastre o primeiro em poucos segundos."
+          description="Cadastre um cartão para controlar titular, limite mensal e vencimento."
           action={<Button onClick={() => setIsAddOpen(true)}><Plus size={16} /> Cadastrar primeiro cartão</Button>}
         />
         <div className="cards-tips">
@@ -113,7 +114,7 @@ export function CartoesPanel() {
         open={pendingDelete.length > 0}
         onClose={() => setPendingDelete([])}
         title="Remover cartões selecionados?"
-        description={`${pendingDelete.length} cartão(ões) serão removidos do cadastro local.`}
+        description={`${qtd(pendingDelete.length, 'cartão')} ${plural(pendingDelete.length, 'será removido', 'serão removidos')} do cadastro.`}
         confirmLabel="Remover cartões"
         destructive
         onConfirm={() => { removeCartoes(pendingDelete); setSelected([]); setPendingDelete([]); }}

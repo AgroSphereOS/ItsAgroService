@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { qtd } from '../../utils/plural';
 import { usePersistentState } from '../../hooks/use-persistent-state';
 import { isRoles, isEmployees } from '../../data/cadastros-validation';
 import {
@@ -275,7 +276,9 @@ export default function EquipePage({ view = 'funcionarios' }: { view?: EquipeTab
     <>
       <PageHeading
         title="Equipe & Estrutura Funcional"
-        description="Gestão de quadro de funcionários, contratos operacionais e matriz de cargos."
+        meta={tab === 'funcionarios'
+          ? `${qtd(funcionarios.filter((f) => f.situacao === 'Ativo').length, 'ativo')} · ${funcionarios.filter((f) => f.situacao === 'Férias').length} em férias · ${qtd(funcionarios.filter((f) => f.situacao === 'Desligado').length, 'desligado')}`
+          : qtd(cargos.length, 'cargo')}
         action={
           <Button
             onClick={() => {
@@ -328,7 +331,7 @@ export default function EquipePage({ view = 'funcionarios' }: { view?: EquipeTab
         open={isAddFuncionarioModal}
         onClose={() => setIsAddFuncionarioModal(false)}
         title="Admitir / Cadastrar Funcionário"
-        description="Inclua um novo colaborador à equipe do AgroSphere'OS."
+        description="Dados pessoais, cargo e vínculo."
         size="md"
         footer={
           <>
@@ -347,7 +350,7 @@ export default function EquipePage({ view = 'funcionarios' }: { view?: EquipeTab
             <input
               id="f-nome"
               data-autofocus
-              placeholder="Ex: MARCELO GALLO"
+              placeholder="Ex.: Marcelo Gallo"
               value={fNome}
               onChange={(e) => setFNome(e.target.value)}
               required

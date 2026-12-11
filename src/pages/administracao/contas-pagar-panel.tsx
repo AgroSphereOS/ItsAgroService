@@ -114,7 +114,7 @@ export function ContasPagarPanel() {
       />
 
       <Modal open={isAddOpen} onClose={() => setIsAddOpen(false)} title="Nova rubrica de contas a pagar"
-        description="Escolha o centro de custo correto para manter a contabilidade limpa."
+        description="Grupo do centro de custo e visibilidade no aplicativo."
         footer={<><Button variant="secondary" onClick={() => setIsAddOpen(false)}>Cancelar</Button><Button type="submit" form="nova-rubrica-form">Salvar rubrica</Button></>}>
         <form id="nova-rubrica-form" onSubmit={handleAdd} className="generic-form">
           <div className="form-group"><label htmlFor="rnome">Nome da rubrica</label>

@@ -23,6 +23,7 @@ import type { ColumnDef } from '../../types/data-grid';
 import { cn } from '../../utils/cn';
 import { useAcesso } from '../../providers/auth-provider';
 import { podeVerRelatorio } from '../../config/access';
+import { qtd } from '../../utils/plural';
 
 interface ExportacaoRegistro {
   id: string;
@@ -159,8 +160,8 @@ export default function RelatoriosPage() {
       id: crypto.randomUUID(), reportId: rel.id, titulo: rel.titulo, linhas: dados.length, dataHora: new Date().toISOString(),
     };
     setExportacoes((c) => [registro, ...c].slice(0, 12));
-    addLog({ acao: 'Relatório exportado', modulo: 'Relatórios', descricao: `${rel.titulo} — ${dados.length} linha(s) em CSV (${nomeArquivo}).`, tipo: 'exportacao' });
-    toast({ title: 'Relatório exportado', description: `${dados.length} linha(s) salvas em ${nomeArquivo}.` });
+    addLog({ acao: 'Relatório exportado', modulo: 'Relatórios', descricao: `${rel.titulo} — ${qtd(dados.length, 'linha')} em CSV (${nomeArquivo}).`, tipo: 'exportacao' });
+    toast({ title: 'Relatório exportado', description: `${qtd(dados.length, 'linha')} salvas em ${nomeArquivo}.` });
   };
 
   const exportarPdf = (direcao: PdfOrientacao = 'retrato') => {
@@ -210,10 +211,10 @@ export default function RelatoriosPage() {
     link.remove();
     addLog({
       acao: 'Relatório exportado em PDF', modulo: 'Relatórios',
-      descricao: `${relatorio.titulo} — ${pdfInfo.registros} linha(s), ${pdfInfo.paginas} página(s).`,
+      descricao: `${relatorio.titulo} — ${qtd(pdfInfo.registros, 'linha')}, ${qtd(pdfInfo.paginas, 'página')}.`,
       tipo: 'exportacao',
     });
-    toast({ title: 'PDF baixado', description: `${pdfInfo.paginas} página(s) com ${pdfInfo.registros} registro(s).` });
+    toast({ title: 'PDF baixado', description: `${qtd(pdfInfo.paginas, 'página')} com ${qtd(pdfInfo.registros, 'registro')}.` });
   };
 
   const contagemCategoria = (c: CategoriaRelatorio | 'Todos') =>
@@ -223,7 +224,7 @@ export default function RelatoriosPage() {
     <>
       <PageHeading
         title="Relatórios"
-        description="Escolha um relatório, confira os dados e exporte para planilha em um clique."
+        description="Escolha um relatório, confira os dados e exporte."
         action={<span className="foundation-label"><FileSpreadsheet size={15} />{catalogo.length} relatórios disponíveis</span>}
       />
 
@@ -283,7 +284,7 @@ export default function RelatoriosPage() {
             <div className="relatorio-preview-text">
               <div className="relatorio-badges">
                 <span className="status-pill status-pill-accent">{relatorio.categoria}</span>
-                <span className="count-pill">{linhas.length} registro(s)</span>
+                <span className="count-pill">{qtd(linhas.length, 'registro')}</span>
               </div>
               <h2 id="relatorio-titulo">{relatorio.titulo}</h2>
               <p>{relatorio.descricao}</p>
@@ -329,7 +330,7 @@ export default function RelatoriosPage() {
                     <span className="relatorio-historico-icon"><FileSpreadsheet size={14} /></span>
                     <span className="relatorio-historico-body">
                       <strong>{e.titulo}</strong>
-                      <small>{new Date(e.dataHora).toLocaleString('pt-BR')} · {e.linhas} linha(s)</small>
+                      <small>{new Date(e.dataHora).toLocaleString('pt-BR')} · {qtd(e.linhas, 'linha')}</small>
                     </span>
                     <Button variant="ghost" size="sm" onClick={() => {
                       const rel = catalogo.find((r) => r.id === e.reportId);

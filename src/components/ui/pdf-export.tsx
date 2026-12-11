@@ -6,6 +6,7 @@ import { gerarPdf, nomeArquivoPdf, type PdfColuna, type PdfOrientacao } from '..
 import { useToast } from '../../providers/toast-provider';
 import { CLIENT_NAME, DEVELOPER_NAME } from '../../config/navigation';
 import { useWorkspace } from '../../providers/workspace-provider';
+import { qtd } from '../../utils/plural';
 
 export interface ExportacaoPdf<T> {
   titulo: string;
@@ -77,7 +78,7 @@ export function usePdfExport<T>() {
         link.click();
         link.remove();
         setTimeout(() => URL.revokeObjectURL(atual), 1500);
-        toast({ title: 'PDF baixado', description: `${paginas} página(s), ${fonte.length} registro(s), ${direcao}.` });
+        toast({ title: 'PDF baixado', description: `${qtd(paginas, 'página')}, ${qtd(fonte.length, 'registro')}, ${direcao}.` });
       },
     });
   }, [preferences.workspaceName, toast]);

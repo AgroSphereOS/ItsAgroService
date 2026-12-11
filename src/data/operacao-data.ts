@@ -147,31 +147,31 @@ export interface TagPedagioRecord {
 /* ----------------------- SEEDS ----------------------- */
 
 export const INITIAL_COORDENACOES: CoordenacaoRecord[] = [
-  { id: 'co1', nome: 'CIP', coordenador: 'WELLINGTON DONISETE DE SOUSA', telefone: '(66) 9214-9479', localizacao: 'MT - Sorriso', uf: 'MT' },
-  { id: 'co2', nome: 'CM', coordenador: 'MATEUS VICTOR ANTUNES GOMES DA SILVA', telefone: '(42) 9115-6468', localizacao: 'MT - Sorriso', uf: 'MT' },
-  { id: 'co3', nome: 'COMERCIAL', coordenador: 'ED CARLOS GERONIMO DE SOUZA', telefone: '(66) 9670-2300', localizacao: 'MT - Sorriso', uf: 'MT' },
-  { id: 'co4', nome: 'DIVERGENCIAS', coordenador: 'WELLINGTON DONISETE DE SOUSA', telefone: '(66) 9214-9479', localizacao: 'MT - Sorriso', uf: 'MT' },
-  { id: 'co5', nome: 'FOB MGO', coordenador: 'MARCELO GALLO', telefone: '(67) 9107-2222', localizacao: 'MG - Araguari', uf: 'MG' },
-  { id: 'co6', nome: 'FOB MS', coordenador: 'MARCELO GALLO', telefone: '(42) 8836-7897', localizacao: 'MT - Sorriso', uf: 'MT' },
-  { id: 'co7', nome: 'FOB MT1', coordenador: 'MARCOS ANTONIO OLIVEIRA SANTOS', telefone: '(66) 9932-9748', localizacao: 'MT - Sorriso', uf: 'MT' },
-  { id: 'co8', nome: 'FOB MT2', coordenador: 'MATEUS VICTOR ANTUNES GOMES DA SILVA', telefone: '(78) 8940-38', localizacao: 'MT - Sorriso', uf: 'MT' },
-  { id: 'co9', nome: 'FOB MT3', coordenador: 'DOUGLAS DA CUNHA MALVEIRA', telefone: '(66) 9916-3473', localizacao: 'MT - Sorriso', uf: 'MT' },
-  { id: 'co10', nome: 'FOB PR NORTE', coordenador: 'MARCELO GALLO', telefone: '(42) 8836-7897', localizacao: 'MT - Sorriso', uf: 'MT' },
+  { id: 'co1', nome: 'CIP', coordenador: 'Wellington Donisete de Sousa', telefone: '(66) 9214-9479', localizacao: 'MT - Sorriso', uf: 'MT' },
+  { id: 'co2', nome: 'CM', coordenador: 'Mateus Victor Antunes Gomes da Silva', telefone: '(42) 9115-6468', localizacao: 'MT - Sorriso', uf: 'MT' },
+  { id: 'co3', nome: 'COMERCIAL', coordenador: 'Ed Carlos Geronimo de Souza', telefone: '(66) 9670-2300', localizacao: 'MT - Sorriso', uf: 'MT' },
+  { id: 'co4', nome: 'DIVERGENCIAS', coordenador: 'Wellington Donisete de Sousa', telefone: '(66) 9214-9479', localizacao: 'MT - Sorriso', uf: 'MT' },
+  { id: 'co5', nome: 'FOB MGO', coordenador: 'Marcelo Gallo', telefone: '(67) 9107-2222', localizacao: 'MG - Araguari', uf: 'MG' },
+  { id: 'co6', nome: 'FOB MS', coordenador: 'Marcelo Gallo', telefone: '(42) 8836-7897', localizacao: 'MT - Sorriso', uf: 'MT' },
+  { id: 'co7', nome: 'FOB MT1', coordenador: 'Marcos Antonio Oliveira Santos', telefone: '(66) 9932-9748', localizacao: 'MT - Sorriso', uf: 'MT' },
+  { id: 'co8', nome: 'FOB MT2', coordenador: 'Mateus Victor Antunes Gomes da Silva', telefone: '(78) 8940-38', localizacao: 'MT - Sorriso', uf: 'MT' },
+  { id: 'co9', nome: 'FOB MT3', coordenador: 'Douglas da Cunha Malveira', telefone: '(66) 9916-3473', localizacao: 'MT - Sorriso', uf: 'MT' },
+  { id: 'co10', nome: 'FOB PR NORTE', coordenador: 'Marcelo Gallo', telefone: '(42) 8836-7897', localizacao: 'MT - Sorriso', uf: 'MT' },
 ];
 
 export const INITIAL_SUPERVISOES: SupervisaoRecord[] = [
-  { id: 'su1', nome: 'AGUA BOA MT', supervisor: 'MATEUS VICTOR ANTUNES GOMES DA SILVA', coordenacaoId: 'co7', coordenacaoNome: 'FOB MT3', totalLocais: 12 },
-  { id: 'su2', nome: 'ALTA FLORESTA MT', supervisor: 'MARCOS ANTONIO OLIVEIRA SANTOS', coordenacaoId: 'co7', coordenacaoNome: 'FOB MT1', totalLocais: 8 },
-  { id: 'su3', nome: 'CAMPO NOVO DO PARECIS MT', supervisor: 'DOUGLAS DA CUNHA MALVEIRA', coordenacaoId: 'co8', coordenacaoNome: 'FOB MT2', totalLocais: 15 },
-  { id: 'su4', nome: 'CAMPOS DE JULIO MT', supervisor: 'DOUGLAS DA CUNHA MALVEIRA', coordenacaoId: 'co8', coordenacaoNome: 'FOB MT2', totalLocais: 6 },
-  { id: 'su5', nome: 'CANOAS RS', supervisor: 'MARCELO GALLO', coordenacaoId: 'co10', coordenacaoNome: 'FOB RS', totalLocais: 4 },
-  { id: 'su6', nome: 'CASCAVEL PR', supervisor: 'CARLOS NEY BRINKMANN JUNIOR', coordenacaoId: 'co10', coordenacaoNome: 'FOB PR SUL', totalLocais: 11 },
-  { id: 'su7', nome: 'CIP', supervisor: 'WELLINGTON DONISETE DE SOUSA', coordenacaoId: 'co1', coordenacaoNome: 'CIP', totalLocais: 3 },
-  { id: 'su8', nome: 'CM - DOURADOS', supervisor: 'PETRUCCIO CORONEL BORCA', coordenacaoId: 'co2', coordenacaoNome: 'CM', totalLocais: 5 },
-  { id: 'su9', nome: 'CM - NOVA MUTUM', supervisor: 'MATEUS VICTOR ANTUNES GOMES DA SILVA', coordenacaoId: 'co2', coordenacaoNome: 'CM', totalLocais: 9 },
-  { id: 'su10', nome: 'CM - RIO VERDE', supervisor: 'MATEUS VICTOR ANTUNES GOMES DA SILVA', coordenacaoId: 'co2', coordenacaoNome: 'CM', totalLocais: 7 },
-  { id: 'su11', nome: 'RIO VERDE GO', supervisor: 'MATEUS VICTOR ANTUNES GOMES DA SILVA', coordenacaoId: 'co5', coordenacaoNome: 'FOB MGO', totalLocais: 22 },
-  { id: 'su12', nome: 'SAO GABRIEL DO OESTE MS', supervisor: 'MARCELO GALLO', coordenacaoId: 'co6', coordenacaoNome: 'FOB MS', totalLocais: 6 },
+  { id: 'su1', nome: 'AGUA BOA MT', supervisor: 'Mateus Victor Antunes Gomes da Silva', coordenacaoId: 'co7', coordenacaoNome: 'FOB MT3', totalLocais: 12 },
+  { id: 'su2', nome: 'ALTA FLORESTA MT', supervisor: 'Marcos Antonio Oliveira Santos', coordenacaoId: 'co7', coordenacaoNome: 'FOB MT1', totalLocais: 8 },
+  { id: 'su3', nome: 'CAMPO NOVO DO PARECIS MT', supervisor: 'Douglas da Cunha Malveira', coordenacaoId: 'co8', coordenacaoNome: 'FOB MT2', totalLocais: 15 },
+  { id: 'su4', nome: 'CAMPOS DE JULIO MT', supervisor: 'Douglas da Cunha Malveira', coordenacaoId: 'co8', coordenacaoNome: 'FOB MT2', totalLocais: 6 },
+  { id: 'su5', nome: 'CANOAS RS', supervisor: 'Marcelo Gallo', coordenacaoId: 'co10', coordenacaoNome: 'FOB RS', totalLocais: 4 },
+  { id: 'su6', nome: 'CASCAVEL PR', supervisor: 'Carlos Ney Brinkmann Junior', coordenacaoId: 'co10', coordenacaoNome: 'FOB PR SUL', totalLocais: 11 },
+  { id: 'su7', nome: 'CIP', supervisor: 'Wellington Donisete de Sousa', coordenacaoId: 'co1', coordenacaoNome: 'CIP', totalLocais: 3 },
+  { id: 'su8', nome: 'CM - DOURADOS', supervisor: 'Petruccio Coronel Borca', coordenacaoId: 'co2', coordenacaoNome: 'CM', totalLocais: 5 },
+  { id: 'su9', nome: 'CM - NOVA MUTUM', supervisor: 'Mateus Victor Antunes Gomes da Silva', coordenacaoId: 'co2', coordenacaoNome: 'CM', totalLocais: 9 },
+  { id: 'su10', nome: 'CM - RIO VERDE', supervisor: 'Mateus Victor Antunes Gomes da Silva', coordenacaoId: 'co2', coordenacaoNome: 'CM', totalLocais: 7 },
+  { id: 'su11', nome: 'RIO VERDE GO', supervisor: 'Mateus Victor Antunes Gomes da Silva', coordenacaoId: 'co5', coordenacaoNome: 'FOB MGO', totalLocais: 22 },
+  { id: 'su12', nome: 'SAO GABRIEL DO OESTE MS', supervisor: 'Marcelo Gallo', coordenacaoId: 'co6', coordenacaoNome: 'FOB MS', totalLocais: 6 },
 ];
 
 export const INITIAL_VINCULOS: VinculoRecord[] = [

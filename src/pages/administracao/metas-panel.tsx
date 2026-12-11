@@ -7,6 +7,7 @@ import { useAdministracao } from '../../providers/administracao-provider';
 import { useToast } from '../../providers/toast-provider';
 import { formatToneladas, MESES_ABREVIADOS, MESES_COMPLETOS } from '../../data/administracao-data';
 import { cn } from '../../utils/cn';
+import { qtd } from '../../utils/plural';
 
 const DIAS_POR_MES: Record<number, number> = { 1: 31, 2: 28, 3: 31, 4: 30, 5: 31, 6: 30, 7: 31, 8: 31, 9: 30, 10: 31, 11: 30, 12: 31 };
 
@@ -113,7 +114,7 @@ export function MetasPanel() {
         confirmLabel="Aplicar média"
         onConfirm={() => {
           const criadas = fillMetasComMedia(ano);
-          toast({ title: 'Metas preenchidas', description: criadas ? `${criadas} mês(es) completados com a média do ano.` : 'Nenhuma meta definida para calcular a média.' });
+          toast({ title: 'Metas preenchidas', description: criadas ? `${qtd(criadas, 'mês completado', 'meses completados')} com a média do ano.` : 'Nenhuma meta definida para calcular a média.' });
         }} />
 
       <ConfirmDialog open={confirmClear} onClose={() => setConfirmClear(false)}

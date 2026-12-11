@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type Dispatch, type SetStateA
 import { publicarAlteracao } from './use-live-status';
 import { registrarAuditoria, type EntradaAuditoria } from '../services/audit-logger';
 import { obterAuditoria } from '../config/audit-map';
+import { qtd } from '../utils/plural';
 
 type Validador<T> = (value: unknown) => value is T;
 type Ouvinte = (value: unknown) => void;
@@ -174,8 +175,8 @@ function descreverMudanca(
     const removidos = idsAnteriores.filter((id) => !conjuntoNovo.has(id)).length;
     if (adicionados > 0 || removidos > 0) {
       const partes: string[] = [];
-      if (adicionados) partes.push(`${adicionados} adicionado(s)`);
-      if (removidos) partes.push(`${removidos} removido(s)`);
+      if (adicionados) partes.push(`${qtd(adicionados, 'adicionado')}`);
+      if (removidos) partes.push(`${qtd(removidos, 'removido')}`);
       return {
         ...meta,
         descricao: `${meta.descricao}: ${partes.join(' e ')}.`,
@@ -183,7 +184,7 @@ function descreverMudanca(
       };
     }
     if (JSON.stringify(anterior) !== JSON.stringify(proximo)) {
-      return { ...meta, descricao: `${meta.descricao}: ${idsNovos.length} registro(s) atualizado(s).`, tipo: 'edicao' };
+      return { ...meta, descricao: `${meta.descricao}: ${qtd(idsNovos.length, 'registro atualizado')}.`, tipo: 'edicao' };
     }
     return null;
   }

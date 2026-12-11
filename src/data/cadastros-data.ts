@@ -113,40 +113,40 @@ export interface TipoDespesaCaixaRecord {
 
 export const INITIAL_USUARIOS: UsuarioRecord[] = [
   { id: '1', code: '823', nome: 'Ademilson Carvalho da Silva', email: 'ademilson@itsagroservice.com.br', tipo: 'Administrativo', vinculo: 'RIO VERDE GO', status: 'Ativo', ultimoAcesso: 'Hoje às 09:14' },
-  { id: '2', code: '761', nome: 'ADRIANA MARTINS', email: 'adrianamartinslucio@gmail.com', tipo: 'Administrativo', vinculo: 'PASSO FUNDO RS', status: 'Ativo', ultimoAcesso: 'Hoje às 08:30' },
+  { id: '2', code: '761', nome: 'Adriana Martins', email: 'adrianamartinslucio@gmail.com', tipo: 'Administrativo', vinculo: 'PASSO FUNDO RS', status: 'Ativo', ultimoAcesso: 'Hoje às 08:30' },
   { id: '3', code: '108', nome: 'Adriano Faria', email: 'adriano.faria@inpasa.com.br', tipo: 'Cliente', vinculo: 'INPASA AGROINDUSTRIAL S/A - SIDROLANDIA', status: 'Ativo', ultimoAcesso: 'Ontem às 17:42' },
-  { id: '4', code: '90', nome: 'ADRIANO RENATO VIEIRA', email: 'adrianorenato.vieira@adm.com', tipo: 'Cliente', vinculo: 'ADM DO BRASIL LTDA - SANTA MARIA', status: 'Ativo', ultimoAcesso: '06/10/2026' },
+  { id: '4', code: '90', nome: 'Adriano Renato Vieira', email: 'adrianorenato.vieira@adm.com', tipo: 'Cliente', vinculo: 'ADM DO BRASIL LTDA - SANTA MARIA', status: 'Ativo', ultimoAcesso: '06/10/2026' },
   { id: '5', code: '211', nome: 'Aelton Ronny Lima Pereira - BUNGE', email: 'aelton.pereira@bunge.com', tipo: 'Cliente', vinculo: 'BUNGE ALIMENTOS S/A - MT (MT1)', status: 'Ativo', ultimoAcesso: '05/10/2026' },
-  { id: '6', code: '335', nome: 'ALAN EDUARDO AVELINO HOCHMANN - ADM', email: 'alan.hochmann@adm.com', tipo: 'Cliente', vinculo: 'ADM DO BRASIL LTDA-MT', status: 'Ativo', ultimoAcesso: '04/10/2026' },
+  { id: '6', code: '335', nome: 'Alan Eduardo Avelino Hochmann - Adm', email: 'alan.hochmann@adm.com', tipo: 'Cliente', vinculo: 'ADM DO BRASIL LTDA-MT', status: 'Ativo', ultimoAcesso: '04/10/2026' },
   { id: '7', code: '220', nome: 'Alana Jussara da Costa Mendonça - BUNGE', email: 'alana.mendonca@bunge.com', tipo: 'Cliente', vinculo: 'BUNGE ALIMENTOS S/A - MT (MT1)', status: 'Ativo', ultimoAcesso: '03/10/2026' },
-  { id: '8', code: '116', nome: 'ALEXANDRE AKIRA', email: 'AlexandreAkira.Taso@adm.com', tipo: 'Cliente', vinculo: 'ADM DO BRASIL LTDA - MS', status: 'Ativo', ultimoAcesso: '02/10/2026' },
-  { id: '9', code: '422', nome: 'ALEXANDRE GUIMARAES DA SILVA', email: 'alexandre.silva@bunge.com', tipo: 'Cliente', vinculo: 'BUNGE ALIMENTOS S/A - MS', status: 'Ativo', ultimoAcesso: '01/10/2026' },
-  { id: '10', code: '229', nome: 'ALEXIA THAYNA RODRIGUES BARBOSA', email: 'alexiathayna_rodriguesbarbosa@cargill.com', tipo: 'Cliente', vinculo: 'CARGILL AGRICOLA S A - PONTA GROSSA', status: 'Ativo', ultimoAcesso: '28/09/2026' },
+  { id: '8', code: '116', nome: 'Alexandre Akira', email: 'alexandreakira.taso@adm.com', tipo: 'Cliente', vinculo: 'ADM DO BRASIL LTDA - MS', status: 'Ativo', ultimoAcesso: '02/10/2026' },
+  { id: '9', code: '422', nome: 'Alexandre Guimaraes da Silva', email: 'alexandre.silva@bunge.com', tipo: 'Cliente', vinculo: 'BUNGE ALIMENTOS S/A - MS', status: 'Ativo', ultimoAcesso: '01/10/2026' },
+  { id: '10', code: '229', nome: 'Alexia Thayna Rodrigues Barbosa', email: 'alexiathayna_rodriguesbarbosa@cargill.com', tipo: 'Cliente', vinculo: 'CARGILL AGRICOLA S A - PONTA GROSSA', status: 'Ativo', ultimoAcesso: '28/09/2026' },
   { id: '11', code: '504', nome: 'Carlos Eduardo Cipriano', email: 'ccipriano097@gmail.com', tipo: 'Administrativo', vinculo: 'MATRIZ - SORRISO MT', status: 'Ativo', ultimoAcesso: 'Agora mesmo' },
   { id: '12', code: '618', nome: 'Lucas Henrique Silveira', email: 'lucas.silveira@itsagroservice.com.br', tipo: 'Operacional', vinculo: 'FOB MT1 - SORRISO', status: 'Ativo', ultimoAcesso: 'Hoje às 11:05' }
 ];
 
 export const INITIAL_CLIENTES: ClienteRecord[] = [
   // Nacionais
-  { id: 'c1', code: '48', razaoSocial: 'ADM DO BRASIL LTDA', nomeFantasia: 'ADM Agro Matriz', nivel: 'Nacional', cnpj: '02.003.402/0009-22', email: 'FISCALIZACOES@ADM.COM', telefone: '(11) 5185-3649', uf: 'MS', cidade: 'CAMPO GRANDE', status: 'Ativo' },
+  { id: 'c1', code: '48', razaoSocial: 'ADM DO BRASIL LTDA', nomeFantasia: 'ADM Agro Matriz', nivel: 'Nacional', cnpj: '02.003.402/0009-22', email: 'fiscalizacoes@adm.com', telefone: '(11) 5185-3649', uf: 'MS', cidade: 'CAMPO GRANDE', status: 'Ativo' },
   { id: 'c2', code: '280', razaoSocial: 'AGRICOLA ALVORADA S.A - SORRISO 1029', nomeFantasia: 'Alvorada Sorriso', nivel: 'Nacional', cnpj: '04.854.422/9929-86', email: 'contato@agricolaalvorada.com.br', telefone: '(66) 9996-3574', uf: 'MT', cidade: 'SORRISO', status: 'Ativo' },
   { id: 'c3', code: '303', razaoSocial: 'AGRO PAMPA COMMODITIES LTDA', nomeFantasia: 'Agro Pampa', nivel: 'Nacional', cnpj: '18.099.303/0004-11', email: 'agropampacommodities@outlook.com', telefone: '(44) 9981-4203', uf: 'PR', cidade: 'CASCAVEL', status: 'Ativo' },
   { id: 'c4', code: '294', razaoSocial: 'AGROBASSI INDUSTRIA E COMERCIO DE CEREAIS LTDA', nomeFantasia: 'Agro Bassi', nivel: 'Nacional', cnpj: '39.231.284/0001-62', email: 'acfassessoriacontabilwb@gmail.com', telefone: '(43) 9920-2010', uf: 'PR', cidade: 'WENCESLAU BRAZ', status: 'Ativo' },
   { id: 'c5', code: '306', razaoSocial: 'AGROFIDE TRADING AND FINANCE LTDA', nomeFantasia: 'Agrofide Trading', nivel: 'Nacional', cnpj: '65.434.981/0004-73', email: 'augusto.araujo@agrofide.com.br', telefone: '(11) 9158-8172', uf: 'PA', cidade: 'PARAGOMINAS', status: 'Ativo' },
   { id: 'c6', code: '349', razaoSocial: 'AGROGRÃO PALOTINA LTDA', nomeFantasia: 'Agrogrão Sul', nivel: 'Nacional', cnpj: '60.070.428/0001-20', email: 'fiscal@agrograo.com.br', telefone: '(44) 9 9989-4284', uf: 'PR', cidade: 'PALOTINA', status: 'Ativo' },
   { id: 'c7', code: '227', razaoSocial: 'AGROPECUARIA MAGGI LTDA-CUIABA', nomeFantasia: 'Grupo Amaggi', nivel: 'Nacional', cnpj: '00.315.457/0001-95', email: 'juridicotributario@amaggi.com.br', telefone: '(65) 3645-5000', uf: 'MT', cidade: 'CUIABÁ', status: 'Ativo' },
-  { id: 'c8', code: '283', razaoSocial: 'ALD BIOENERGIA DECIOLANDIA SA', nomeFantasia: 'ALD Bioenergia', nivel: 'Nacional', cnpj: '23.887.964/0001-07', email: 'FERNANDO.MARQUES@ALDBIO.COM.BR', telefone: '(65) 3329-1281', uf: 'MT', cidade: 'NOVA MARILÂNDIA', status: 'Ativo' },
+  { id: 'c8', code: '283', razaoSocial: 'ALD BIOENERGIA DECIOLANDIA SA', nomeFantasia: 'ALD Bioenergia', nivel: 'Nacional', cnpj: '23.887.964/0001-07', email: 'fernando.marques@aldbio.com.br', telefone: '(65) 3329-1281', uf: 'MT', cidade: 'NOVA MARILÂNDIA', status: 'Ativo' },
   
   // Regionais
   { id: 'c9', code: '332', razaoSocial: 'ADM DO BRASIL LTDA - GO', nomeFantasia: 'ADM Regional Goiás', nivel: 'Regional', cnpj: '02.003.402/0045-96', email: 'fiscalizacoes@adm.com', telefone: '(11) 5185-3649', uf: 'GO', cidade: 'RIO VERDE', status: 'Ativo', holdingPai: 'ADM DO BRASIL LTDA' },
   { id: 'c10', code: '346', razaoSocial: 'ADM DO BRASIL LTDA - MG', nomeFantasia: 'ADM Regional Triângulo', nivel: 'Regional', cnpj: '02.003.402/0054-87', email: 'fiscalizacoes@adm.com', telefone: '(11) 5185-3463', uf: 'MG', cidade: 'PATROCÍNIO', status: 'Ativo', holdingPai: 'ADM DO BRASIL LTDA' },
-  { id: 'c11', code: '55', razaoSocial: 'ADM DO BRASIL LTDA - MS', nomeFantasia: 'ADM Regional Sul-Mato-Grossense', nivel: 'Regional', cnpj: '02.003.402/0009-22', email: 'FISCALIZACOES@ADM.COM', telefone: '(11) 5185-3649', uf: 'MS', cidade: 'CAMPO GRANDE', status: 'Ativo', holdingPai: 'ADM DO BRASIL LTDA' },
+  { id: 'c11', code: '55', razaoSocial: 'ADM DO BRASIL LTDA - MS', nomeFantasia: 'ADM Regional Sul-Mato-Grossense', nivel: 'Regional', cnpj: '02.003.402/0009-22', email: 'fiscalizacoes@adm.com', telefone: '(11) 5185-3649', uf: 'MS', cidade: 'CAMPO GRANDE', status: 'Ativo', holdingPai: 'ADM DO BRASIL LTDA' },
   { id: 'c12', code: '303', razaoSocial: 'ADM DO BRASIL LTDA - RO', nomeFantasia: 'ADM Regional Rondônia', nivel: 'Regional', cnpj: '02.003.402/0113-71', email: 'thecani@terra.com.br', telefone: '(27) 3324-8690', uf: 'RO', cidade: 'VILHENA', status: 'Ativo', holdingPai: 'ADM DO BRASIL LTDA' },
-  { id: 'c13', code: '60', razaoSocial: 'ADM DO BRASIL LTDA - SC', nomeFantasia: 'ADM Regional Catarinense', nivel: 'Regional', cnpj: '02.003.402/0046-77', email: 'FISCALIZACOES@ADM.COM', telefone: '(11) 5185-3500', uf: 'SC', cidade: 'JOAÇABA', status: 'Ativo', holdingPai: 'ADM DO BRASIL LTDA' },
+  { id: 'c13', code: '60', razaoSocial: 'ADM DO BRASIL LTDA - SC', nomeFantasia: 'ADM Regional Catarinense', nivel: 'Regional', cnpj: '02.003.402/0046-77', email: 'fiscalizacoes@adm.com', telefone: '(11) 5185-3500', uf: 'SC', cidade: 'JOAÇABA', status: 'Ativo', holdingPai: 'ADM DO BRASIL LTDA' },
   { id: 'c14', code: '57', razaoSocial: 'ADM DO BRASIL LTDA PR', nomeFantasia: 'ADM Regional Paraná', nivel: 'Regional', cnpj: '02.003.402/0072-69', email: 'fiscalizacoes@adm.com', telefone: '(27) 2123-0077', uf: 'PR', cidade: 'MARINGÁ', status: 'Ativo', holdingPai: 'ADM DO BRASIL LTDA' },
   
   // Finais / Unidades Operacionais
-  { id: 'c15', code: '54', razaoSocial: 'ADM DO BRASIL LTDA - CAARAPÓ', nomeFantasia: 'ADM Armazém Caarapó', nivel: 'Final', cnpj: '02.003.402/0012-28', email: 'FISCALIZACOES@ADM.COM', telefone: '(11) 5185-3649', uf: 'MS', cidade: 'CAARAPÓ', status: 'Ativo', holdingPai: 'ADM DO BRASIL LTDA - MS' },
+  { id: 'c15', code: '54', razaoSocial: 'ADM DO BRASIL LTDA - CAARAPÓ', nomeFantasia: 'ADM Armazém Caarapó', nivel: 'Final', cnpj: '02.003.402/0012-28', email: 'fiscalizacoes@adm.com', telefone: '(11) 5185-3649', uf: 'MS', cidade: 'CAARAPÓ', status: 'Ativo', holdingPai: 'ADM DO BRASIL LTDA - MS' },
   { id: 'c16', code: '598', razaoSocial: 'ADM DO BRASIL LTDA - CAMPO VERDE', nomeFantasia: 'ADM Terminal Campo Verde', nivel: 'Final', cnpj: '02.003.402/0020-38', email: 'fiscalizacoes@adm.com', telefone: '(11) 5185-3649', uf: 'MT', cidade: 'CAMPO VERDE', status: 'Ativo', holdingPai: 'ADM DO BRASIL LTDA-MT' },
   { id: 'c17', code: '601', razaoSocial: 'ADM DO BRASIL LTDA - CARAZINHO (1361)', nomeFantasia: 'ADM Silos Carazinho', nivel: 'Final', cnpj: '02.003.402/0063-78', email: 'fiscalizacoes@adm.com', telefone: '(54) 3329-8800', uf: 'MT', cidade: 'PRIMAVERA DO LESTE', status: 'Ativo', holdingPai: 'ADM DO BRASIL LTDA-MT' },
   { id: 'c18', code: '56', razaoSocial: 'ADM DO BRASIL LTDA - CH. DO SUL', nomeFantasia: 'ADM Chapadão', nivel: 'Final', cnpj: '02.003.402/0015-70', email: 'fiscalizacoes@adm.com', telefone: '(11) 5185-3500', uf: 'MS', cidade: 'CHAPADÃO DO SUL', status: 'Ativo', holdingPai: 'ADM DO BRASIL LTDA - MS' },
@@ -168,16 +168,16 @@ export const INITIAL_CARGOS: CargoRecord[] = [
 ];
 
 export const INITIAL_FUNCIONARIOS: FuncionarioRecord[] = [
-  { id: 'f1', code: '1533', nome: 'ADALBERTO MORAIS DA SILVA', cpf: '062.992.632-88', cargo: 'CLASSIFICADOR I', supervisao: 'SINOP MT', admissao: '06/10/2026', tipoContrato: 'Diarista', situacao: 'Ativo' },
-  { id: 'f2', code: '1040', nome: 'ADELAR BERTON DE DEUS', cpf: '032.423.469-47', cargo: 'CLASSIFICADOR I', supervisao: 'LONDRINA PR', admissao: '15/05/2026', tipoContrato: 'Intermitente', situacao: 'Ativo' },
-  { id: 'f3', code: '1509', nome: 'ADEMILSON CARVALHO DA SILVA', cpf: '054.939.401-08', cargo: 'GERENTE OPERACIONAL', supervisao: 'RIO VERDE GO', admissao: '28/09/2026', tipoContrato: 'Efetivo', situacao: 'Ativo' },
-  { id: 'f4', code: '1400', nome: 'ADEMIR PEREIRA DE ALMEIDA', cpf: '054.593.411-75', cargo: 'CLASSIFICADOR I', supervisao: 'NOVA MUTUM MT', admissao: '03/08/2026', tipoContrato: 'Intermitente', situacao: 'Ativo' },
-  { id: 'f5', code: '751', nome: 'ADRIANA MARTINS', cpf: '393.189.988-80', cargo: 'CLASSIFICADOR I', supervisao: 'PASSO FUNDO RS', admissao: '06/04/2026', tipoContrato: 'Intermitente', situacao: 'Ativo' },
-  { id: 'f6', code: '995', nome: 'AELSON BASSAO SILVA', cpf: '015.781.991-40', cargo: 'AUDITOR', supervisao: 'NOVA MUTUM MT', admissao: '04/05/2026', tipoContrato: 'Intermitente', situacao: 'Ativo' },
-  { id: 'f7', code: '1162', nome: 'AGENOR JUNIOR COMEL', cpf: '459.194.371-20', cargo: 'COORDENADOR OPERACIONAL', supervisao: 'NOVA MUTUM MT', admissao: '04/05/2026', tipoContrato: 'Intermitente', situacao: 'Ativo' },
-  { id: 'f8', code: '1221', nome: 'AGUINEL HENRIQUE DE MEIRA', cpf: '996.038.612-00', cargo: 'CLASSIFICADOR I', supervisao: 'SINOP MT', admissao: '22/06/2026', tipoContrato: 'Diarista', situacao: 'Ativo' },
-  { id: 'f9', code: '369', nome: 'ALAILSON SANTOS DA SILVA', cpf: '632.631.483-62', cargo: 'CLASSIFICADOR I', supervisao: 'SORRISO MT', admissao: '10/02/2026', tipoContrato: 'Efetivo', situacao: 'Ativo' },
-  { id: 'f10', code: '706', nome: 'ALCIONE CORAZZA', cpf: '918.878.879-20', cargo: 'CLASSIFICADOR I', supervisao: 'CASCAVEL PR', admissao: '19/03/2026', tipoContrato: 'Efetivo', situacao: 'Ativo' }
+  { id: 'f1', code: '1533', nome: 'Adalberto Morais da Silva', cpf: '062.992.632-88', cargo: 'CLASSIFICADOR I', supervisao: 'SINOP MT', admissao: '06/10/2026', tipoContrato: 'Diarista', situacao: 'Ativo' },
+  { id: 'f2', code: '1040', nome: 'Adelar Berton de Deus', cpf: '032.423.469-47', cargo: 'CLASSIFICADOR I', supervisao: 'LONDRINA PR', admissao: '15/05/2026', tipoContrato: 'Intermitente', situacao: 'Ativo' },
+  { id: 'f3', code: '1509', nome: 'Ademilson Carvalho da Silva', cpf: '054.939.401-08', cargo: 'GERENTE OPERACIONAL', supervisao: 'RIO VERDE GO', admissao: '28/09/2026', tipoContrato: 'Efetivo', situacao: 'Ativo' },
+  { id: 'f4', code: '1400', nome: 'Ademir Pereira de Almeida', cpf: '054.593.411-75', cargo: 'CLASSIFICADOR I', supervisao: 'NOVA MUTUM MT', admissao: '03/08/2026', tipoContrato: 'Intermitente', situacao: 'Ativo' },
+  { id: 'f5', code: '751', nome: 'Adriana Martins', cpf: '393.189.988-80', cargo: 'CLASSIFICADOR I', supervisao: 'PASSO FUNDO RS', admissao: '06/04/2026', tipoContrato: 'Intermitente', situacao: 'Ativo' },
+  { id: 'f6', code: '995', nome: 'Aelson Bassao Silva', cpf: '015.781.991-40', cargo: 'AUDITOR', supervisao: 'NOVA MUTUM MT', admissao: '04/05/2026', tipoContrato: 'Intermitente', situacao: 'Ativo' },
+  { id: 'f7', code: '1162', nome: 'Agenor Junior Comel', cpf: '459.194.371-20', cargo: 'COORDENADOR OPERACIONAL', supervisao: 'NOVA MUTUM MT', admissao: '04/05/2026', tipoContrato: 'Intermitente', situacao: 'Ativo' },
+  { id: 'f8', code: '1221', nome: 'Aguinel Henrique de Meira', cpf: '996.038.612-00', cargo: 'CLASSIFICADOR I', supervisao: 'SINOP MT', admissao: '22/06/2026', tipoContrato: 'Diarista', situacao: 'Ativo' },
+  { id: 'f9', code: '369', nome: 'Alailson Santos da Silva', cpf: '632.631.483-62', cargo: 'CLASSIFICADOR I', supervisao: 'SORRISO MT', admissao: '10/02/2026', tipoContrato: 'Efetivo', situacao: 'Ativo' },
+  { id: 'f10', code: '706', nome: 'Alcione Corazza', cpf: '918.878.879-20', cargo: 'CLASSIFICADOR I', supervisao: 'CASCAVEL PR', admissao: '19/03/2026', tipoContrato: 'Efetivo', situacao: 'Ativo' }
 ];
 
 export const INITIAL_CATEGORIAS_ATIVOS: CategoriaAtivoRecord[] = [

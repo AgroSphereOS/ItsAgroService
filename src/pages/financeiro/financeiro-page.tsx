@@ -12,6 +12,7 @@ import { COR_GRUPO_PAGAR } from '../../data/financeiro-hub-data';
 import { formatCompacto } from '../../data/gestao-data';
 import type { ColumnDef } from '../../types/data-grid';
 import { cn } from '../../utils/cn';
+import { plural, qtd } from '../../utils/plural';
 
 const GRUPOS: GrupoContaPagar[] = ['RH', 'Administrativo', 'Caixa Operacional', 'Jurídico', 'Adiantamentos'];
 
@@ -63,7 +64,7 @@ export default function FinanceiroPage() {
           <div className="treasury-summary-body">
             <span className="treasury-summary-label">Saldo consolidado</span>
             <strong className={saldoConsolidado >= 0 ? 'balance-positive' : 'balance-negative'}>{formatBRL(saldoConsolidado)}</strong>
-            <small>{contasBancarias.length} conta(s) na tesouraria</small>
+            <small>{qtd(contasBancarias.length, 'conta')} na tesouraria</small>
           </div>
         </div>
         <div className="treasury-summary-card">
@@ -71,7 +72,7 @@ export default function FinanceiroPage() {
           <div className="treasury-summary-body">
             <span className="treasury-summary-label">Disponível em contas positivas</span>
             <strong>{formatBRL(saldoPositivo)}</strong>
-            <small>{contasBancarias.filter((c) => c.saldo >= 0).length} conta(s)</small>
+            <small>{qtd(contasBancarias.filter((c) => c.saldo >= 0).length, 'conta')}</small>
           </div>
         </div>
         <div className="treasury-summary-card">
@@ -79,7 +80,7 @@ export default function FinanceiroPage() {
           <div className="treasury-summary-body">
             <span className="treasury-summary-label">Em contas negativas</span>
             <strong className={saldoNegativo < 0 ? 'balance-negative' : ''}>{formatBRL(saldoNegativo)}</strong>
-            <small>{contasBancarias.filter((c) => c.saldo < 0).length} conta(s) exigem atenção</small>
+            <small>{qtd(contasBancarias.filter((c) => c.saldo < 0).length, 'conta')} {plural(contasBancarias.filter((c) => c.saldo < 0).length, 'exige', 'exigem')} atenção</small>
           </div>
         </div>
         <div className="treasury-summary-card">
@@ -87,7 +88,7 @@ export default function FinanceiroPage() {
           <div className="treasury-summary-body">
             <span className="treasury-summary-label">Limite de cartões ativos</span>
             <strong>{formatBRL(limiteAtivo)}</strong>
-            <small>{cartoesAtivos.length} de {cartoes.length} cartão(ões)</small>
+            <small>{cartoesAtivos.length} de {qtd(cartoes.length, 'cartão')}</small>
           </div>
         </div>
       </div>

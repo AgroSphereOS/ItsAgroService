@@ -13,6 +13,7 @@ import {
   type RubricaContaPagarRecord,
   type TipoDocumentoPagarRecord,
 } from '../data/administracao-data';
+import { qtd } from '../utils/plural';
 
 type All =
   | ContaBancariaRecord[] | CartaoDespesaRecord[] | RubricaContaPagarRecord[]
@@ -66,7 +67,7 @@ export function AdministracaoProvider({ children }: { children: ReactNode }) {
 
   const removeContasBancarias = useCallback((ids: string[]) => {
     setContasBancarias((c) => c.filter((item) => !ids.includes(item.id)));
-    addLog({ acao: 'Contas bancárias removidas', modulo: 'Tesouraria', descricao: `${ids.length} conta(s) excluída(s) do cadastro local.`, tipo: 'exclusao' });
+    addLog({ acao: 'Contas bancárias removidas', modulo: 'Tesouraria', descricao: `${qtd(ids.length, 'conta excluída')} do cadastro local.`, tipo: 'exclusao' });
   }, [addLog, setContasBancarias]);
 
   const addCartao = useCallback((item: Omit<CartaoDespesaRecord, 'id' | 'criadoEm'>) => {
@@ -83,7 +84,7 @@ export function AdministracaoProvider({ children }: { children: ReactNode }) {
 
   const removeCartoes = useCallback((ids: string[]) => {
     setCartoes((c) => c.filter((item) => !ids.includes(item.id)));
-    addLog({ acao: 'Cartões removidos', modulo: 'Cartões', descricao: `${ids.length} cartão(ões) removido(s).`, tipo: 'exclusao' });
+    addLog({ acao: 'Cartões removidos', modulo: 'Cartões', descricao: `${qtd(ids.length, 'cartão removido')}.`, tipo: 'exclusao' });
   }, [addLog, setCartoes]);
 
   const addRubrica = useCallback((item: Omit<RubricaContaPagarRecord, 'id' | 'ativo'>) => {
@@ -116,7 +117,7 @@ export function AdministracaoProvider({ children }: { children: ReactNode }) {
       if (!definidas.some((m) => m.mes === mes)) criadas.push({ ano, mes, toneladas: media, atualizadaEm: new Date().toISOString() });
     }
     setMetas((c) => [...c.filter((m) => m.ano !== ano), ...definidas, ...criadas]);
-    addLog({ acao: 'Metas preenchidas em lote', modulo: 'Metas', descricao: `${criadas.length} mês(es) de ${ano} preenchidos com a média de ${media.toLocaleString('pt-BR')} t.`, tipo: 'edicao' });
+    addLog({ acao: 'Metas preenchidas em lote', modulo: 'Metas', descricao: `${qtd(criadas.length, 'mês')} de ${ano} preenchidos com a média de ${media.toLocaleString('pt-BR')} t.`, tipo: 'edicao' });
     return criadas.length;
   }, [addLog, metas, setMetas]);
 
