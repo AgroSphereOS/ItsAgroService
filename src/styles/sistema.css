@@ -353,3 +353,23 @@ h1, h2, h3, h4 { font-family: var(--font-heading); letter-spacing: -0.01em; }
 .visoes-rodape button { display: inline-flex; align-items: center; gap: 6px; padding: 5px 6px; border: 0; background: none; color: var(--muted); font-size: 12.5px; border-radius: var(--raio-ctl); }
 .visoes-rodape button:hover { color: var(--text); background: var(--surface-hover); }
 @media (max-width: 699px) { .visoes-menu { position: fixed; left: 12px; right: 12px; top: auto; bottom: 12px; width: auto; } }
+
+/* ---------------------------- Cabeçalho fixo ---------------------------- */
+/* A grade rola por dentro: o cabeçalho fica visível e a primeira coluna
+   acompanha a rolagem lateral. Só fora do modo cartão do celular. */
+@media (min-width: 700px) {
+  .data-table-scroll { max-height: calc(100dvh - 190px); overflow: auto; overscroll-behavior: contain; }
+  .data-table thead th { position: sticky; top: 0; z-index: 3; }
+  .data-row { background: var(--surface); }
+  .data-row:hover { background: var(--surface-hover); }
+  .data-row.row-selected { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+  .data-table tr > :first-child { position: sticky; left: 0; z-index: 2; background: inherit; }
+  .data-table thead tr > :first-child { z-index: 4; background: var(--bg); }
+  .data-table:has(.th-checkbox) tr > :nth-child(2) { position: sticky; left: 36px; z-index: 2; background: inherit; }
+  .data-table:has(.th-checkbox) thead tr > :nth-child(2) { z-index: 4; background: var(--bg); }
+  .data-table:has(.th-checkbox) tr > :nth-child(2)::after,
+  .data-table:not(:has(.th-checkbox)) tr > :first-child::after {
+    content: ''; position: absolute; top: 0; right: -1px; bottom: 0; width: 1px; background: var(--border); opacity: 0;
+  }
+  .data-table-scroll.rolou-lado tr > :nth-child(2)::after, .data-table-scroll.rolou-lado tr > :first-child::after { opacity: 1; }
+}

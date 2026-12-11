@@ -557,7 +557,7 @@ export function DataTable<T extends { id: string }>({
       )}
 
       {/* Table wrapper */}
-      <div className={cn('data-table-scroll', isDense && 'table-dense')}>
+      <div className={cn('data-table-scroll', isDense && 'table-dense')} onScroll={(e) => e.currentTarget.classList.toggle('rolou-lado', e.currentTarget.scrollLeft > 0)}>
         <table className="data-table" aria-label={title ?? searchPlaceholder}>
           <thead>
             <tr>
