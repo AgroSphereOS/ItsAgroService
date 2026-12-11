@@ -5,6 +5,7 @@ import "./styles/navigation.css";
 import "./styles/auth.css";
 import "./styles/home.css";
 import "./styles/assistente.css";
+import "./styles/ficha.css";
 import App from "./App";
 
 createRoot(document.getElementById("root")!).render(

@@ -171,6 +171,7 @@ export default function AtivosPage() {
         }
         leftContent={
           <DataTable<CategoriaAtivoRecord>
+            colecao="agrosphere.cadastros.categorias-ativos"
             columns={categoriaColumns}
             data={categorias}
             searchPlaceholder="Buscar categoria de ativo..."
@@ -200,6 +201,7 @@ export default function AtivosPage() {
         }
         rightContent={
           <DataTable<MarcaAtivoRecord>
+            colecao="agrosphere.cadastros.marcas"
             columns={marcaColumns}
             data={displayMarcas}
             searchPlaceholder="Buscar marca ou fabricante..."

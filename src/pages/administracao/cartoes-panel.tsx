@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { CheckCircle2, CircleSlash, CreditCard, Plus, ShieldCheck, Trash2, User } from 'lucide-react';
+import { PanelRightOpen } from 'lucide-react';
+import { useFicha } from '../../components/ficha/ficha-provider';
 import { Button } from '../../components/ui/button';
 import { EmptyState } from '../../components/ui/states';
 import { Modal } from '../../components/ui/modal';
@@ -10,6 +12,7 @@ import { formatBRL, type CartaoDespesaRecord } from '../../data/administracao-da
 import { cn } from '../../utils/cn';
 
 export function CartoesPanel() {
+  const { abrirFicha } = useFicha();
   const { cartoes, addCartao, toggleCartao, removeCartoes } = useAdministracao();
   const { toast } = useToast();
   const [isAddOpen, setIsAddOpen] = useState(false);
@@ -80,6 +83,10 @@ export function CartoesPanel() {
             <div className="corp-card-head">
               <CreditCard size={20} className="corp-card-brand-icon" />
               <span className="corp-card-flag">{card.bandeira}</span>
+              <button type="button" className="corp-card-ficha" aria-label={`Abrir ficha do cartão ${card.nome}`} title="Abrir ficha"
+                onClick={(e) => { e.preventDefault(); abrirFicha('agrosphere.admin.cartoes', card); }}>
+                <PanelRightOpen size={14} />
+              </button>
             </div>
             <div className="corp-card-number font-mono">•••• {card.finalQuatro}</div>
             <div className="corp-card-row">

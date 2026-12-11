@@ -85,6 +85,7 @@ export function ContasPagarPanel() {
               <Button size="sm" onClick={() => setIsAddOpen(true)}><Plus size={14} /> Nova rubrica</Button>
             </div>
             <DataTable<RubricaContaPagarRecord>
+              colecao="agrosphere.admin.rubricas"
               columns={rubricaColumns}
               data={rubricas}
               searchPlaceholder="Buscar rubrica ou grupo..."
@@ -100,6 +101,7 @@ export function ContasPagarPanel() {
         rightBadge={<span className="badge-micro"><FileText size={11} /> {tiposDocumento.length} tipos</span>}
         rightContent={
           <DataTable<TipoDocumentoPagarRecord>
+            colecao="agrosphere.admin.tipos-doc"
             columns={docColumns}
             data={tiposDocumento}
             searchPlaceholder="Buscar documento..."

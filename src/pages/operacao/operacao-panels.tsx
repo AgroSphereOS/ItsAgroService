@@ -111,6 +111,7 @@ export function MalhaOperacionalPanel() {
         leftBadge={<span className="badge-micro"><Network size={11} /> {coordenacoes.length}</span>}
         leftContent={
           <DataTable
+            colecao="agrosphere.op.coordenacoes"
             columns={coordColumns}
             data={coordenacoes}
             searchPlaceholder="Buscar coordenação ou responsável..."
@@ -125,6 +126,7 @@ export function MalhaOperacionalPanel() {
         rightBadge={<span className="badge-micro"><GitBranch size={11} /> {supervisoesFiltradas.length}</span>}
         rightContent={
           <DataTable
+            colecao="agrosphere.op.supervisoes"
             columns={supColumns}
             data={supervisoesFiltradas}
             searchPlaceholder="Buscar supervisão ou supervisor..."
@@ -145,6 +147,7 @@ export function MalhaOperacionalPanel() {
            <Button size="sm" onClick={() => setIsAddOpen(true)}><Plus size={15} />{modoModal === 'vinculo' ? 'Novo v\u00ednculo' : modoModal === 'supervisao' ? 'Nova supervis\u00e3o' : 'Nova coordena\u00e7\u00e3o'}</Button>
         </div>
         <DataTable
+          colecao="agrosphere.op.vinculos"
           columns={vinculoColumns}
           data={vinculosFiltrados}
           searchPlaceholder="Buscar cidade, UF ou tipo de local..."
@@ -262,6 +265,7 @@ export function LocaisServicoPanel() {
               <Button size="sm" onClick={abrirLocal}><Plus size={14} /> Novo local</Button>
             </div>
             <DataTable
+              colecao="agrosphere.op.locais"
               columns={localColumns}
               data={locaisFiltrados}
               searchPlaceholder="Buscar local, telefone ou localização..."
@@ -281,6 +285,7 @@ export function LocaisServicoPanel() {
               <Button size="sm" variant="secondary" onClick={() => setIsTipoOpen(true)}><Plus size={14} /> Novo tipo</Button>
             </div>
             <DataTable
+              colecao="agrosphere.op.tipos-local"
               columns={tipoColumns}
               data={tiposLocal}
               searchPlaceholder="Buscar tipo..."
@@ -423,7 +428,7 @@ export function IntegraPanel() {
             <div className="panel-inline-action">
               <Button size="sm" onClick={() => setIsArqOpen(true)}><Plus size={14} /> Novo tipo</Button>
             </div>
-            <DataTable columns={arqColumns} data={arqFiltrados} searchPlaceholder="Buscar tipo de arquivo..."
+            <DataTable colecao="agrosphere.op.tipos-arquivo" columns={arqColumns} data={arqFiltrados} searchPlaceholder="Buscar tipo de arquivo..."
               searchFields={['nome', 'quemPodeEnviar']} selectable={false} defaultPageSize={8} />
           </>
         }
@@ -441,7 +446,7 @@ export function IntegraPanel() {
             <div className="panel-inline-action">
               <Button size="sm" onClick={() => setIsPendOpen(true)}><Plus size={14} /> Nova pendência</Button>
             </div>
-            <DataTable columns={pendColumns} data={pendFiltradas} searchPlaceholder="Buscar pendência..."
+            <DataTable colecao="agrosphere.op.tipos-pendencia" columns={pendColumns} data={pendFiltradas} searchPlaceholder="Buscar pendência..."
               searchFields={['descricao', 'categoria']} selectable={false} defaultPageSize={8} />
           </>
         }
@@ -533,6 +538,7 @@ export function ProdutoresPanel() {
           <Button size="sm" onClick={() => setIsOpen(true)}><Plus size={15} /> Novo produtor</Button>
         </div>
         <DataTable
+          colecao="agrosphere.op.produtores"
           columns={columns}
           data={produtores}
           searchPlaceholder="Buscar por nome, CPF/CNPJ ou cidade..."
@@ -634,7 +640,7 @@ export function ProdutosPanel() {
             <div className="panel-inline-action">
               <Button size="sm" onClick={() => { setPTipo(tiposProduto[0]?.id ?? ''); setIsProdOpen(true); }}><Plus size={14} /> Novo produto</Button>
             </div>
-            <DataTable columns={prodColumns} data={produtosFiltrados} searchPlaceholder="Buscar produto..."
+            <DataTable colecao="agrosphere.op.produtos" columns={prodColumns} data={produtosFiltrados} searchPlaceholder="Buscar produto..."
               searchFields={['nome']} selectable={false} defaultPageSize={8}
               onRowClick={(row) => setTipoSel(row.tipoId && row.tipoId === tipoSel ? null : row.tipoId)} />
           </>
@@ -647,7 +653,7 @@ export function ProdutosPanel() {
             <div className="panel-inline-action">
               <Button size="sm" variant="secondary" onClick={() => setIsTipoOpen(true)}><Plus size={14} /> Novo tipo</Button>
             </div>
-            <DataTable columns={tipoColumns} data={tiposProduto} searchPlaceholder="Buscar tipo..."
+            <DataTable colecao="agrosphere.op.tipos-produto" columns={tipoColumns} data={tiposProduto} searchPlaceholder="Buscar tipo..."
               searchFields={['nome', 'descricao']} selectable={false} defaultPageSize={8}
               onRowClick={(row) => setTipoSel(row.id === tipoSel ? null : row.id)} />
           </>
@@ -764,7 +770,7 @@ export function TransportadorasPanel() {
         <p className="produtores-note"><Users size={14} className="text-accent" /> CNPJ formatado automaticamente.</p>
         <Button size="sm" onClick={() => setIsOpen(true)}><Plus size={15} /> Nova transportadora</Button>
       </div>
-      <DataTable columns={columns} data={transportadoras} searchPlaceholder="Buscar transportadora, CNPJ ou região..."
+      <DataTable colecao="agrosphere.op.transportadoras" columns={columns} data={transportadoras} searchPlaceholder="Buscar transportadora, CNPJ ou região..."
         searchFields={['nome', 'cnpj', 'contato', 'regiao']} defaultPageSize={10} />
       {modal}
     </div>
@@ -817,7 +823,7 @@ export function ResultadosAuditoriaPanel() {
           Ative ou desative a exigência de valor direto na listagem.</p>
         <Button size="sm" onClick={() => setIsOpen(true)}><Plus size={15} /> Novo resultado</Button>
       </div>
-      <DataTable columns={columns} data={resultadosAuditoria} searchPlaceholder="Buscar resultado ou categoria..."
+      <DataTable colecao="agrosphere.op.resultados" columns={columns} data={resultadosAuditoria} searchPlaceholder="Buscar resultado ou categoria..."
         searchFields={['nome', 'categoria']} defaultPageSize={12} />
       <Modal open={isOpen} onClose={() => setIsOpen(false)} title="Novo resultado de auditoria" size="sm"
         footer={<><Button variant="secondary" onClick={() => setIsOpen(false)}>Cancelar</Button><Button type="submit" form="res-form">Salvar</Button></>}>

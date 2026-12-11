@@ -1,23 +1,17 @@
 import { useState, useMemo } from 'react';
+import { useFicha } from '../../components/ficha/ficha-provider';
 import { useSearchParams } from 'react-router-dom';
 import { usePersistentState } from '../../hooks/use-persistent-state';
 import { isClients } from '../../data/cadastros-validation';
 import {
-  Building2,
-  CheckCircle2,
   Eye,
-  FileText,
-  Mail,
-  MapPin,
   Network,
-  Phone,
   Plus
 } from 'lucide-react';
 import { PageHeading } from '../../components/ui/page-heading';
 import { Button } from '../../components/ui/button';
 import { Tabs, type TabItem } from '../../components/ui/tabs';
 import { DataTable } from '../../components/ui/data-table/data-table';
-import { DetailDrawer } from '../../components/ui/data-table/detail-drawer';
 import { Modal } from '../../components/ui/modal';
 import { useToast } from '../../providers/toast-provider';
 import { INITIAL_CLIENTES, type ClienteRecord } from '../../data/cadastros-data';
@@ -27,6 +21,7 @@ import type { ColumnDef, TableFilterConfig } from '../../types/data-grid';
 type NivelTab = 'Todos' | 'Nacional' | 'Regional' | 'Final';
 
 export default function ClientesPage() {
+  const { abrirFicha } = useFicha();
   const [clientes, setClientes] = usePersistentState<ClienteRecord[]>('agrosphere.cadastros.clientes', INITIAL_CLIENTES, isClients);
   const [params, setParams] = useSearchParams();
   const nivel = params.get('nivel');
@@ -36,7 +31,6 @@ export default function ClientesPage() {
     if (value === 'Todos') next.delete('nivel'); else next.set('nivel', value);
     setParams(next);
   };
-  const [selectedCliente, setSelectedCliente] = useState<ClienteRecord | null>(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const { toast } = useToast();
 
@@ -196,7 +190,7 @@ export default function ClientesPage() {
           className="table-action-btn"
           onClick={(e) => {
             e.stopPropagation();
-            setSelectedCliente(row);
+            abrirFicha('agrosphere.cadastros.clientes', row);
           }}
           aria-label={`Ver ficha de ${row.razaoSocial}`}
         >
@@ -228,59 +222,19 @@ export default function ClientesPage() {
       </div>
 
       <DataTable<ClienteRecord>
+        colecao="agrosphere.cadastros.clientes"
         columns={columns}
         data={filteredByTab}
         onDelete={(ids) => setClientes((current) => current.filter((row) => !ids.includes(row.id)))}
         searchPlaceholder="Buscar por razão social, CNPJ ou cidade..."
         searchFields={['razaoSocial', 'nomeFantasia', 'cnpj', 'email', 'cidade', 'code']}
         filters={filterConfigs}
-        onRowClick={(row) => setSelectedCliente(row)}
         onRefresh={() => {
           toast({ title: 'Lista atualizada', description: 'Cadastros de clientes recarregados.', kind: 'info' });
         }}
       />
 
       {/* Detail Drawer */}
-      <DetailDrawer
-        open={selectedCliente !== null}
-        onClose={() => setSelectedCliente(null)}
-        title={selectedCliente?.razaoSocial ?? ''}
-        subtitle={selectedCliente?.nomeFantasia ? `Nome Fantasia: ${selectedCliente.nomeFantasia}` : undefined}
-        badge={
-          selectedCliente && (
-            <span className="status-pill status-pill-accent">
-              <Network size={12} />
-              {selectedCliente.nivel}
-            </span>
-          )
-        }
-        sections={
-          selectedCliente
-            ? [
-                {
-                  title: 'Dados Fiscais & Cadastro',
-                  fields: [
-                    { label: 'Código Interno', value: `#${selectedCliente.code}`, icon: FileText, copyable: true },
-                    { label: 'CNPJ', value: selectedCliente.cnpj, icon: FileText, copyable: true },
-                    { label: 'Hierarquia', value: `Cliente ${selectedCliente.nivel}`, icon: Network },
-                    { label: 'Situação Cadastral', value: selectedCliente.status, icon: CheckCircle2 }
-                  ]
-                },
-                {
-                  title: 'Contatos & Localização',
-                  fields: [
-                    { label: 'E-mail Fiscal', value: selectedCliente.email, icon: Mail, copyable: true },
-                    { label: 'Telefone Principal', value: selectedCliente.telefone, icon: Phone, copyable: true },
-                    { label: 'Unidade Federativa', value: `${selectedCliente.cidade} - ${selectedCliente.uf}`, icon: MapPin },
-                    ...(selectedCliente.holdingPai
-                      ? [{ label: 'Vínculo com Holding', value: selectedCliente.holdingPai, icon: Building2 }]
-                      : [])
-                  ]
-                }
-              ]
-            : []
-        }
-      />
 
       {/* Modal Novo cliente */}
       <Modal

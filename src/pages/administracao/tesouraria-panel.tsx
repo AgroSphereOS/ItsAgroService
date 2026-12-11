@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from 'react';
-import { Banknote, Building, Check, Copy, CreditCard, Eye, Hash, Landmark, Plus, Trash2, TrendingDown, TrendingUp, Wallet } from 'lucide-react';
+import { useFicha } from '../../components/ficha/ficha-provider';
+import { Check, Copy, Eye, Landmark, Plus, Trash2, TrendingDown, TrendingUp, Wallet } from 'lucide-react';
 import { Button } from '../../components/ui/button';
 import { DataTable } from '../../components/ui/data-table/data-table';
-import { DetailDrawer } from '../../components/ui/data-table/detail-drawer';
 import { Modal } from '../../components/ui/modal';
 import { ConfirmDialog } from '../../components/ui/confirm-dialog';
 import { useAdministracao } from '../../providers/administracao-provider';
@@ -21,11 +21,11 @@ const COLUNAS_PDF = [
 ];
 
 export function TesourariaPanel() {
+  const { abrirFicha } = useFicha();
   const { contasBancarias, saldoConsolidado, addContaBancaria, removeContasBancarias } = useAdministracao();
   const { toast } = useToast();
   const pdf = usePdfExport<ContaBancariaRecord>();
   const [ordenadas, setOrdenadas] = useState<ContaBancariaRecord[]>([]);
-  const [detalhe, setDetalhe] = useState<ContaBancariaRecord | null>(null);
   const [isAddOpen, setIsAddOpen] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [pendingDelete, setPendingDelete] = useState<string[]>([]);
@@ -86,7 +86,7 @@ export function TesourariaPanel() {
             {copiedId === r.id ? <Check size={14} className="text-accent" /> : <Copy size={14} />}
           </button>
           <button type="button" className="table-action-btn" aria-label={`Detalhes da conta ${r.identificacao}`}
-            onClick={(e) => { e.stopPropagation(); setDetalhe(r); }}>
+            onClick={(e) => { e.stopPropagation(); abrirFicha('agrosphere.admin.contas', r); }}>
             <Eye size={14} />
           </button>
         </div>
@@ -165,6 +165,7 @@ export function TesourariaPanel() {
       </div>
 
       <DataTable<ContaBancariaRecord>
+        colecao="agrosphere.admin.contas"
         columns={consultaCampos}
         data={contasBancarias}
         searchPlaceholder="Buscar identificação, banco, agência ou conta..."
@@ -172,7 +173,6 @@ export function TesourariaPanel() {
         dateField="criadaEm"
         dateFieldLabel="Data de cadastro"
         onRowsReady={setOrdenadas}
-        onRowClick={(row) => setDetalhe(row)}
         emptyTitle="Nenhuma conta bancária"
         emptyDescription="Cadastre a primeira conta para começar a consolidar a tesouraria."
         bulkActions={(ids) => (
@@ -182,33 +182,6 @@ export function TesourariaPanel() {
         )}
       />
 
-      <DetailDrawer
-        open={detalhe !== null}
-        onClose={() => setDetalhe(null)}
-        title={detalhe?.identificacao ?? ''}
-        subtitle={detalhe?.bancoNome}
-        badge={<span className={`status-pill ${detalhe && detalhe.saldo >= 0 ? 'status-pill-accent' : 'status-pill-amber'}`}><Banknote size={12} />{detalhe && detalhe.saldo >= 0 ? 'Disponível' : 'Atenção: saldo negativo'}</span>}
-        sections={detalhe ? [
-          {
-            title: 'Dados Bancários',
-            fields: [
-              { label: 'Banco', value: detalhe.bancoNome, icon: Landmark },
-              { label: 'Código FEBRABAN', value: detalhe.bancoCodigo, icon: Hash, copyable: true },
-              { label: 'Agência', value: detalhe.agencia, icon: Building, copyable: true },
-              { label: 'Conta', value: detalhe.conta, icon: CreditCard, copyable: true },
-            ],
-          },
-          {
-            title: 'Posição Financeira',
-            fields: [
-              { label: 'Tipo de Conta', value: detalhe.tipo, icon: Wallet },
-              { label: 'Saldo Atual', value: formatBRL(detalhe.saldo), icon: Banknote },
-              { label: 'Moeda', value: 'Real (BRL)', icon: CreditCard },
-            ],
-          },
-        ] : []}
-        actions={<Button variant="secondary" size="sm" onClick={() => detalhe && copyDados(detalhe)}><Copy size={14} /> Copiar dados da conta</Button>}
-      />
 
       <Modal open={isAddOpen} onClose={() => setIsAddOpen(false)} title="Cadastrar conta bancária"
         description="Inclua uma conta para consolidar a tesouraria da IT'S AgroService."

@@ -1,3 +1,4 @@
+import { FichaProvider } from './components/ficha/ficha-provider';
 import { useCallback } from 'react';
 import { BrowserRouter, HashRouter, Route, Routes } from 'react-router-dom';
 import { ThemeProvider } from './providers/theme-provider';
@@ -47,6 +48,7 @@ function AreaAutenticada() {
       <AdministracaoProvider>
         <OperacaoProvider>
           <NavigationProvider>
+            <FichaProvider>
             {AUTH_MODE === 'servidor' && <RealtimeSync perfil={usuario.perfil} aoPerderSessao={perderSessao} />}
             <Routes>
               <Route element={<CanonicalRoutes />}>
@@ -57,6 +59,7 @@ function AreaAutenticada() {
                 </Route>
               </Route>
             </Routes>
+            </FichaProvider>
           </NavigationProvider>
         </OperacaoProvider>
       </AdministracaoProvider>

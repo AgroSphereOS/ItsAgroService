@@ -210,8 +210,9 @@
 }
 
 /* Telas somente leitura: some com os botões de criar, editar e excluir.
-   A proteção real está na guarda de escrita e no servidor; isto é só interface. */
-[data-somente-leitura] :is(button, .button):has(> .lucide-plus, > .lucide-trash, > .lucide-pencil, > .lucide-square-pen) {
+   A proteção real está na guarda de escrita e no servidor; isto é só interface.
+   Tabelas de cadastros que o perfil pode alterar (data-permite-edicao) ficam de fora. */
+[data-somente-leitura] :is(button, .button):not([data-permite-edicao] *):has(> .lucide-plus, > .lucide-trash, > .lucide-pencil, > .lucide-square-pen) {
   display: none !important;
 }
 

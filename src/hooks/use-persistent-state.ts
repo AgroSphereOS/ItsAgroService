@@ -45,6 +45,53 @@ export function definirGuardaEscrita(guarda: ((chave: string) => boolean) | null
   aoBloquearEscrita = aoBloquear ?? null;
 }
 
+/**
+ * Editores registrados por chave: qualquer tela montada que exiba uma coleção
+ * oferece o seu "setter". Assim um registro pode ser editado de qualquer
+ * lugar onde aparece (ficha, painel, tabela), passando pela mesma guarda de
+ * permissão, auditoria e sincronização.
+ */
+const editores = new Map<string, Set<Dispatch<SetStateAction<unknown>>>>();
+
+function aplicarNaColecao(chave: string, transformar: (lista: Record<string, unknown>[]) => Record<string, unknown>[]): boolean {
+  const editor = editores.get(chave)?.values().next().value;
+  if (editor) {
+    editor((atual: unknown) => (Array.isArray(atual) ? transformar(atual as Record<string, unknown>[]) : atual));
+    return true;
+  }
+  // Nenhuma tela com a coleção aberta: grava direto, com a mesma guarda.
+  if (guardaEscrita && !guardaEscrita(chave)) {
+    aoBloquearEscrita?.(chave);
+    return false;
+  }
+  try {
+    const atual: unknown = JSON.parse(localStorage.getItem(chave) ?? 'null');
+    if (!Array.isArray(atual)) return false;
+    const proximo = transformar(atual as Record<string, unknown>[]);
+    localStorage.setItem(chave, JSON.stringify(proximo));
+    ouvintes.get(chave)?.forEach((ouvinte) => ouvinte(proximo));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Altera campos de um registro (pelo id) em qualquer coleção persistida. */
+export function editarNaColecao(chave: string, id: string, alteracao: Record<string, unknown>): boolean {
+  return aplicarNaColecao(chave, (lista) => lista.map((item) => (String(item.id) === id ? { ...item, ...alteracao } : item)));
+}
+
+/** Remove registros (pelos ids) de qualquer coleção persistida. */
+export function removerDaColecao(chave: string, ids: string[]): boolean {
+  const conjunto = new Set(ids);
+  return aplicarNaColecao(chave, (lista) => lista.filter((item) => !conjunto.has(String(item.id))));
+}
+
+/** O perfil logado pode alterar esta coleção agora? */
+export function podeAlterarColecao(chave: string): boolean {
+  return !guardaEscrita || guardaEscrita(chave);
+}
+
 function obterCanal(): BroadcastChannel | null {
   if (canal) return canal;
   if (typeof BroadcastChannel === 'undefined') return null;
@@ -208,6 +255,14 @@ export function usePersistentState<T>(
     obterCanal()?.postMessage({ chave: key, valor: proximo });
     publicarAlteracao();
   }, [key]);
+
+  useEffect(() => {
+    const conj = editores.get(key) ?? new Set<Dispatch<SetStateAction<unknown>>>();
+    editores.set(key, conj);
+    const editor = atualizar as Dispatch<SetStateAction<unknown>>;
+    conj.add(editor);
+    return () => { conj.delete(editor); };
+  }, [key, atualizar]);
 
   return [value, atualizar];
 }

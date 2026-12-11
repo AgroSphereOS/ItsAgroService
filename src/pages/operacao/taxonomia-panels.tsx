@@ -7,8 +7,15 @@ import { ConfirmDialog } from '../../components/ui/confirm-dialog';
 import { useOperacao } from '../../providers/operacao-provider';
 import { useToast } from '../../providers/toast-provider';
 import {
-  CLASSES_SEMENTE, FASES_SERVICO, RISCOS_SEMENTE, TIPOS_SERVICO, UNIDADES_COBRANCA,
-  isTagValida, type SementeRestritivaRecord, type ServicoRecord, type TagPedagioRecord,
+  CLASSES_SEMENTE,
+  FASES_SERVICO,
+  RISCOS_SEMENTE,
+  TIPOS_SERVICO,
+  UNIDADES_COBRANCA,
+  isTagValida,
+  type SementeRestritivaRecord,
+  type ServicoRecord,
+  type TagPedagioRecord
 } from '../../data/operacao-data';
 import type { ColumnDef, TableFilterConfig } from '../../types/data-grid';
 
@@ -107,6 +114,7 @@ export function SementesPanel() {
       </div>
 
       <DataTable<SementeRestritivaRecord>
+        colecao="agrosphere.op.sementes"
         columns={columns}
         data={sementes}
         searchPlaceholder="Buscar por nome, nome científico ou apelido..."
@@ -225,6 +233,7 @@ export function ServicosPanel() {
       </div>
 
       <DataTable<ServicoRecord>
+        colecao="agrosphere.op.servicos"
         columns={columns}
         data={servicos}
         searchPlaceholder="Buscar serviço, tipo ou fase..."
@@ -385,6 +394,7 @@ export function TagsPedagioPanel() {
       </div>
 
       <DataTable<TagPedagioRecord>
+        colecao="agrosphere.op.tags"
         columns={columns}
         data={tagsPedagio}
         searchPlaceholder="Buscar por número da tag, transportadora ou placa..."

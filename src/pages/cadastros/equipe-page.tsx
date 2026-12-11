@@ -1,23 +1,18 @@
 import { useState } from 'react';
+import { useFicha } from '../../components/ficha/ficha-provider';
 import { usePersistentState } from '../../hooks/use-persistent-state';
 import { isRoles, isEmployees } from '../../data/cadastros-validation';
 import {
   Briefcase,
-  Calendar,
-  CheckCircle2,
   Eye,
-  FileCheck2,
   IdCard,
   MapPin,
   Plus,
-  ShieldCheck,
-  User,
   Users
 } from 'lucide-react';
 import { PageHeading } from '../../components/ui/page-heading';
 import { Button } from '../../components/ui/button';
 import { DataTable } from '../../components/ui/data-table/data-table';
-import { DetailDrawer } from '../../components/ui/data-table/detail-drawer';
 import { Modal } from '../../components/ui/modal';
 import { useToast } from '../../providers/toast-provider';
 import {
@@ -31,11 +26,10 @@ import type { ColumnDef, TableFilterConfig } from '../../types/data-grid';
 type EquipeTab = 'funcionarios' | 'cargos';
 
 export default function EquipePage({ view = 'funcionarios' }: { view?: EquipeTab }) {
+  const { abrirFicha } = useFicha();
   const tab = view;
   const [funcionarios, setFuncionarios] = usePersistentState<FuncionarioRecord[]>('agrosphere.cadastros.funcionarios', INITIAL_FUNCIONARIOS, isEmployees);
   const [cargos, setCargos] = usePersistentState<CargoRecord[]>('agrosphere.cadastros.cargos', INITIAL_CARGOS, isRoles);
-  const [selectedFuncionario, setSelectedFuncionario] = useState<FuncionarioRecord | null>(null);
-  const [selectedCargo, setSelectedCargo] = useState<CargoRecord | null>(null);
 
   // Modals
   const [isAddFuncionarioModal, setIsAddFuncionarioModal] = useState(false);
@@ -235,7 +229,7 @@ export default function EquipePage({ view = 'funcionarios' }: { view?: EquipeTab
           className="table-action-btn"
           onClick={(e) => {
             e.stopPropagation();
-            setSelectedFuncionario(row);
+            abrirFicha('agrosphere.cadastros.funcionarios', row);
           }}
           aria-label={`Ver prontuário de ${row.nome}`}
         >
@@ -310,7 +304,7 @@ export default function EquipePage({ view = 'funcionarios' }: { view?: EquipeTab
           className="table-action-btn"
           onClick={(e) => {
             e.stopPropagation();
-            setSelectedCargo(row);
+            abrirFicha('agrosphere.cadastros.cargos', row);
           }}
           aria-label={`Ver cargo ${row.nome}`}
         >
@@ -340,6 +334,7 @@ export default function EquipePage({ view = 'funcionarios' }: { view?: EquipeTab
 
       {tab === 'funcionarios' ? (
         <DataTable<FuncionarioRecord>
+          colecao="agrosphere.cadastros.funcionarios"
           columns={funcionarioColumns}
           data={funcionarios}
           onDelete={(ids) => setFuncionarios((current) => current.filter((row) => !ids.includes(row.id)))}
@@ -348,20 +343,19 @@ export default function EquipePage({ view = 'funcionarios' }: { view?: EquipeTab
           filters={funcionarioFilters}
           dateField="admissao"
           dateFieldLabel="Data de admissão"
-          onRowClick={(row) => setSelectedFuncionario(row)}
           onRefresh={() => {
             toast({ title: 'Lista atualizada', description: 'Dados de colaboradores recarregados.', kind: 'info' });
           }}
         />
       ) : (
         <DataTable<CargoRecord>
+          colecao="agrosphere.cadastros.cargos"
           columns={cargoColumns}
           data={cargos}
           onDelete={(ids) => setCargos((current) => current.filter((row) => !ids.includes(row.id)))}
           searchPlaceholder="Buscar cargo por nome ou descrição..."
           searchFields={['nome', 'descricao', 'tipo']}
           filters={cargoFilters}
-          onRowClick={(row) => setSelectedCargo(row)}
           onRefresh={() => {
             toast({ title: 'Lista atualizada', description: 'Matriz de cargos recarregada.', kind: 'info' });
           }}
@@ -369,80 +363,8 @@ export default function EquipePage({ view = 'funcionarios' }: { view?: EquipeTab
       )}
 
       {/* Detail Drawer Funcionario */}
-      <DetailDrawer
-        open={selectedFuncionario !== null}
-        onClose={() => setSelectedFuncionario(null)}
-        title={selectedFuncionario?.nome ?? ''}
-        subtitle={`Cargo: ${selectedFuncionario?.cargo}`}
-        badge={
-          selectedFuncionario && (
-            <span className="status-pill status-pill-accent">
-              <IdCard size={12} />
-              {selectedFuncionario.tipoContrato}
-            </span>
-          )
-        }
-        sections={
-          selectedFuncionario
-            ? [
-                {
-                  title: 'Dados Profissionais',
-                  fields: [
-                    { label: 'Matrícula', value: `#${selectedFuncionario.code}`, icon: IdCard, copyable: true },
-                    { label: 'CPF', value: selectedFuncionario.cpf, icon: User, copyable: true },
-                    { label: 'Cargo Oficial', value: selectedFuncionario.cargo, icon: Briefcase },
-                    { label: 'Regime Contratual', value: selectedFuncionario.tipoContrato, icon: FileCheck2 }
-                  ]
-                },
-                {
-                  title: 'Alocação Operacional',
-                  fields: [
-                    { label: 'Polo de Supervisão', value: selectedFuncionario.supervisao, icon: MapPin },
-                    { label: 'Data de Admissão', value: selectedFuncionario.admissao, icon: Calendar },
-                    { label: 'Situação Atual', value: selectedFuncionario.situacao, icon: CheckCircle2 }
-                  ]
-                }
-              ]
-            : []
-        }
-      />
 
       {/* Detail Drawer Cargo */}
-      <DetailDrawer
-        open={selectedCargo !== null}
-        onClose={() => setSelectedCargo(null)}
-        title={selectedCargo?.nome ?? ''}
-        subtitle={`Área: ${selectedCargo?.tipo}`}
-        badge={
-          selectedCargo && (
-            <span className="status-pill status-pill-accent">
-              <Briefcase size={12} />
-              {selectedCargo.tipo}
-            </span>
-          )
-        }
-        sections={
-          selectedCargo
-            ? [
-                {
-                  title: 'Definição do Cargo',
-                  fields: [
-                    { label: 'Título Oficial', value: selectedCargo.nome, icon: Briefcase },
-                    { label: 'Descrição de Atividades', value: selectedCargo.descricao, icon: FileCheck2 },
-                    { label: 'Papel de Coordenação', value: selectedCargo.coordenador ? 'Sim (Liderança)' : 'Não', icon: ShieldCheck },
-                    { label: 'Papel de Supervisão', value: selectedCargo.supervisor ? 'Sim (Supervisor)' : 'Não', icon: ShieldCheck }
-                  ]
-                },
-                {
-                  title: 'Efetivo em Operação',
-                  fields: [
-                    { label: 'Colaboradores Ativos no Cargo', value: `${selectedCargo.totalFuncionarios} profissionais`, icon: Users }
-                  ]
-                }
-              ]
-            : []
-        }
-      />
 
       {/* Modal Novo Funcionário */}
       <Modal

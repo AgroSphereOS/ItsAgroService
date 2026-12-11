@@ -1,5 +1,6 @@
 import { useEffect, useId, useState, useMemo, type ReactNode } from 'react';
 import { useSomenteLeitura } from '../../../providers/auth-provider';
+import { useFicha } from '../../ficha/ficha-provider';
 import {
   ArrowDown,
   ArrowUp,
@@ -7,6 +8,7 @@ import {
   CalendarRange,
   Check,
   Pencil,
+  PanelRightOpen,
   ChevronLeft,
   ChevronRight,
   Download,
@@ -25,7 +27,11 @@ import { ConfirmDialog } from '../confirm-dialog';
 import type { ColumnDef, TableFilterConfig } from '../../../types/data-grid';
 import { normalizeSearch } from '../../../utils/search';
 import {
-  PERIOD_OPTIONS, isWithinPeriod, periodDescription, periodHasValue, type PeriodKey,
+  PERIOD_OPTIONS,
+  isWithinPeriod,
+  periodDescription,
+  periodHasValue,
+  type PeriodKey
 } from '../../../utils/date-filters';
 import { cn } from '../../../utils/cn';
 
@@ -48,6 +54,13 @@ export interface DataTableProps<T extends { id: string }> {
   /** Abre o editor do registro selecionado, sem excluir e recadastrar. */
   onEdit?: (row: T) => void;
   onRowClick?: (row: T) => void;
+  /**
+   * Chave da coleção exibida (ex.: 'agrosphere.cadastros.clientes'). Liga a
+   * ficha do registro (clique na linha ou no ícone) e a edição rápida, e faz
+   * a permissão do perfil sobre essa coleção decidir criar/editar/excluir,
+   * qualquer que seja a tela onde a tabela aparece.
+   */
+  colecao?: string;
   loading?: boolean;
   selectable?: boolean;
   selectedIds?: string[];
@@ -76,6 +89,7 @@ export function DataTable<T extends { id: string }>({
   onDelete,
   onEdit,
   onRowClick,
+  colecao,
   loading = false,
   selectable = true,
   selectedIds: controlledSelectedIds,
@@ -88,13 +102,23 @@ export function DataTable<T extends { id: string }>({
   dense: initialDense = false
 }: DataTableProps<T>) {
   // Telas somente leitura do perfil: sem criar, editar, excluir ou ações em massa.
-  if (useSomenteLeitura()) {
+  const telaSomenteLeitura = useSomenteLeitura();
+  const ficha = useFicha();
+  const comFicha = ficha.temFicha(colecao);
+  const podeAlterar = ficha.podeAlterar(colecao);
+  if (colecao ? !podeAlterar : telaSomenteLeitura) {
     primaryAction = undefined;
     onDelete = undefined;
     onEdit = undefined;
     bulkActions = undefined;
     selectable = false;
   }
+  const abrirFicha = colecao && comFicha ? (row: T) => ficha.abrirFicha(colecao, row) : undefined;
+  // Linha sem outra função abre a ficha; quando o clique já filtra/seleciona, a ficha fica no ícone.
+  const fichaNoIcone = Boolean(abrirFicha && onRowClick);
+  if (abrirFicha && !onRowClick) onRowClick = abrirFicha;
+  if (colecao && comFicha && podeAlterar && !onEdit) onEdit = (row: T) => ficha.abrirFicha(colecao, row, { editar: true });
+  const temAcoes = Boolean(onEdit || fichaNoIcone);
   const [internalSelectedIds, setInternalSelectedIds] = useState<string[]>([]);
   const [search, setSearch] = useState('');
   const [activeFilters, setActiveFilters] = useState<Record<string, string>>({});
@@ -235,7 +259,7 @@ export function DataTable<T extends { id: string }>({
   const clearSelection = () => setSelectedIds([]);
 
   return (
-    <div className={cn('data-table-container', className)}>
+    <div className={cn('data-table-container', className)} data-permite-edicao={colecao && podeAlterar ? '' : undefined}>
       {/* Top action & search bar */}
       <div className="data-table-toolbar">
         <div className="data-table-header-left">
@@ -535,12 +559,6 @@ export function DataTable<T extends { id: string }>({
                 </th>
               )}
 
-              {onEdit && (
-                <th className="th-actions" scope="col">
-                  <span className="sr-only">A&ccedil;&otilde;es do registro</span>
-                </th>
-              )}
-
               {columns.map((col) => {
                 const isSorted = sortKey === col.key;
                 return (
@@ -575,6 +593,11 @@ export function DataTable<T extends { id: string }>({
                   </th>
                 );
               })}
+              {temAcoes && (
+                <th className="th-actions" scope="col">
+                  <span className="sr-only">Ações do registro</span>
+                </th>
+              )}
             </tr>
           </thead>
 
@@ -647,9 +670,15 @@ export function DataTable<T extends { id: string }>({
                       </td>
                     ))}
 
-                    {onEdit && (
+                    {temAcoes && (
                       <td className="td-actions" onClick={(event) => event.stopPropagation()}>
-                        <button
+                        {fichaNoIcone && abrirFicha && (
+                          <button type="button" className="table-action-btn ficha-action" aria-label={`Abrir ficha do registro ${rIdx + 1}`}
+                            title="Abrir ficha" onClick={() => abrirFicha(row)}>
+                            <PanelRightOpen size={14} />
+                          </button>
+                        )}
+                        {onEdit && <button
                           type="button"
                           className="table-action-btn edit-action"
                           aria-label={`Editar registro ${rIdx + 1}`}
@@ -657,7 +686,7 @@ export function DataTable<T extends { id: string }>({
                           onClick={() => onEdit(row)}
                         >
                           <Pencil size={14} />
-                        </button>
+                        </button>}
                       </td>
                     )}
                   </tr>
@@ -666,7 +695,7 @@ export function DataTable<T extends { id: string }>({
             ) : (
               <tr>
                 <td
-                  colSpan={columns.length + (selectable ? 1 : 0)}
+                  colSpan={columns.length + (selectable ? 1 : 0) + (temAcoes ? 1 : 0)}
                   className="empty-cell"
                 >
                   <EmptyState

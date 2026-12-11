@@ -7,13 +7,8 @@ import {
   Building,
   CheckCircle2,
   CreditCard,
-  DollarSign,
   FileCheck,
   FileSpreadsheet,
-  FileText,
-  Mail,
-  MapPin,
-  Phone,
   Plus,
   Receipt,
   Scale,
@@ -25,7 +20,6 @@ import { PageHeading } from '../../components/ui/page-heading';
 import { Button } from '../../components/ui/button';
 import { DataTable } from '../../components/ui/data-table/data-table';
 import { DualPanel } from '../../components/ui/data-table/dual-panel';
-import { DetailDrawer } from '../../components/ui/data-table/detail-drawer';
 import { Modal } from '../../components/ui/modal';
 import { useToast } from '../../providers/toast-provider';
 import {
@@ -51,8 +45,6 @@ export default function FinanceiroCadastrosPage({ view = 'bancos' }: { view?: Fi
   const [categoriasDespesa] = useState<CategoriaDespesaRecord[]>(INITIAL_CATEGORIAS_DESPESA);
   const [tiposDoc] = useState<TipoDocumentoCaixaRecord[]>(INITIAL_TIPOS_DOCUMENTO_CAIXA);
   const [tiposDespesa] = useState<TipoDespesaCaixaRecord[]>(INITIAL_TIPOS_DESPESAS_CAIXA);
-
-  const [selectedFornecedor, setSelectedFornecedor] = useState<FornecedorRecord | null>(null);
 
   // Modals
   const [isAddBancoModal, setIsAddBancoModal] = useState(false);
@@ -311,6 +303,7 @@ export default function FinanceiroCadastrosPage({ view = 'bancos' }: { view?: Fi
 
       {tab === 'bancos' && (
         <DataTable<BancoRecord>
+          colecao="agrosphere.cadastros.bancos"
           columns={bancoColumns}
           data={bancos}
           onDelete={(ids) => setBancos((current) => current.filter((row) => !ids.includes(row.id)))}
@@ -333,13 +326,13 @@ export default function FinanceiroCadastrosPage({ view = 'bancos' }: { view?: Fi
           }
           leftContent={
             <DataTable<FornecedorRecord>
+              colecao="agrosphere.cadastros.fornecedores"
               columns={fornecedorColumns}
               data={fornecedores}
               searchPlaceholder="Buscar fornecedor por nome ou CNPJ..."
               searchFields={['nome', 'cnpj', 'categoria', 'cidade']}
               selectable={false}
               defaultPageSize={10}
-              onRowClick={(row) => setSelectedFornecedor(row)}
             />
           }
           rightTitle="Categorias de Fornecimento"
@@ -402,42 +395,6 @@ export default function FinanceiroCadastrosPage({ view = 'bancos' }: { view?: Fi
       )}
 
       {/* Detail Drawer Fornecedor */}
-      <DetailDrawer
-        open={selectedFornecedor !== null}
-        onClose={() => setSelectedFornecedor(null)}
-        title={selectedFornecedor?.nome ?? ''}
-        subtitle={`Categoria: ${selectedFornecedor?.categoria}`}
-        badge={
-          selectedFornecedor && (
-            <span className="status-pill status-pill-accent">
-              <CheckCircle2 size={12} />
-              {selectedFornecedor.status}
-            </span>
-          )
-        }
-        sections={
-          selectedFornecedor
-            ? [
-                {
-                  title: 'Dados Cadastrais',
-                  fields: [
-                    { label: 'Razão Social', value: selectedFornecedor.nome, icon: Building },
-                    { label: 'CNPJ', value: selectedFornecedor.cnpj, icon: FileText, copyable: true },
-                    { label: 'Segmento', value: selectedFornecedor.categoria, icon: DollarSign }
-                  ]
-                },
-                {
-                  title: 'Canais de Contato',
-                  fields: [
-                    { label: 'E-mail Comercial', value: selectedFornecedor.email, icon: Mail, copyable: true },
-                    { label: 'Telefone Principal', value: selectedFornecedor.telefone, icon: Phone, copyable: true },
-                    { label: 'Base Operacional', value: `${selectedFornecedor.cidade} - ${selectedFornecedor.uf}`, icon: MapPin }
-                  ]
-                }
-              ]
-            : []
-        }
-      />
 
       {/* Modal Novo banco */}
       <Modal

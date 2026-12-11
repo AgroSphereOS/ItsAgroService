@@ -127,6 +127,7 @@ export default function FinanceiroPage() {
 
         <ChartCard title="Contas cadastradas" description="Agência, conta e saldo de cada conta da tesouraria" className="fin-wide">
           <DataTable<ContaBancariaRecord>
+            colecao="agrosphere.admin.contas"
             columns={colunasContas}
             data={contasBancarias}
             searchPlaceholder="Buscar conta ou banco..."
