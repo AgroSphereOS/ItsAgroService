@@ -1,6 +1,7 @@
 import { useEffect, useId, useState, useMemo, type ReactNode } from 'react';
 import { useSomenteLeitura } from '../../../providers/auth-provider';
 import { useFicha } from '../../ficha/ficha-provider';
+import { MenuVisoes, useEstadoNoLink, type EstadoTabela } from './visoes';
 import {
   ArrowDown,
   ArrowUp,
@@ -62,6 +63,8 @@ export interface DataTableProps<T extends { id: string }> {
    * qualquer que seja a tela onde a tabela aparece.
    */
   colecao?: string;
+  /** Identificador da tabela no link e nas visões salvas. Padrão: o nome da coleção. */
+  visao?: string;
   loading?: boolean;
   selectable?: boolean;
   selectedIds?: string[];
@@ -91,6 +94,7 @@ export function DataTable<T extends { id: string }>({
   onEdit,
   onRowClick,
   colecao,
+  visao,
   loading = false,
   selectable = true,
   selectedIds: controlledSelectedIds,
@@ -134,6 +138,18 @@ export function DataTable<T extends { id: string }>({
   const [customStart, setCustomStart] = useState('');
   const [customEnd, setCustomEnd] = useState('');
   const pageSizeId = useId();
+
+  // Estado no link + visões salvas (só em tabelas identificadas).
+  const idVisao = visao ?? (colecao ? colecao.split('.').pop() : undefined);
+  const estadoTabela = useMemo<EstadoTabela>(() => ({
+    q: search, f: activeFilters, o: sortKey, d: sortDirection, p: period, de: customStart, ate: customEnd,
+  }), [search, activeFilters, sortKey, sortDirection, period, customStart, customEnd]);
+  const aplicarEstado = (e: EstadoTabela) => {
+    setSearch(e.q); setActiveFilters(e.f); setSortKey(e.o); setSortDirection(e.d);
+    setPeriod(e.p as PeriodKey); setCustomStart(e.de); setCustomEnd(e.ate); setCurrentPage(1);
+    if (Object.keys(e.f).length) setShowFilterBar(true);
+  };
+  useEstadoNoLink(idVisao, estadoTabela, aplicarEstado);
 
   const selectedIds = (controlledSelectedIds ?? internalSelectedIds).filter((id) => data.some((row) => row.id === id));
   const setSelectedIds = (ids: string[]) => {
@@ -316,6 +332,8 @@ export function DataTable<T extends { id: string }>({
               )}
             </button>
           )}
+
+          {idVisao && <MenuVisoes id={idVisao} estado={estadoTabela} aplicar={aplicarEstado} />}
 
           {/* Period filter — only when the records carry a date field */}
           {dateField && (

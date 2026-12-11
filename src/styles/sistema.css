@@ -321,3 +321,35 @@ h1, h2, h3, h4 { font-family: var(--font-heading); letter-spacing: -0.01em; }
   display: none !important;
 }
 .page-heading-meta { margin: 2px 0 0; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* ---------------------------- Visões salvas ---------------------------- */
+.visoes { position: relative; }
+.visoes .table-filter-toggle-btn span { max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.visoes-menu {
+  position: absolute; top: calc(100% + 6px); right: 0; z-index: 40; width: 280px; padding: 6px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--raio);
+  box-shadow: 0 12px 32px var(--shadow);
+}
+.visoes-linha { display: flex; align-items: center; border-radius: var(--raio-ctl); }
+.visoes-linha:hover { background: var(--surface-hover); }
+.visoes-item {
+  display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; padding: 7px 8px; border: 0; border-radius: var(--raio-ctl);
+  background: none; color: var(--secondary); font-size: 13.5px; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.visoes-menu > .visoes-item:hover { background: var(--surface-hover); }
+.visoes-item.is-ativa, .visoes-linha.is-ativa .visoes-item { color: var(--accent); }
+.visoes-espaco { display: inline-block; width: 14px; flex-shrink: 0; }
+.visoes-excluir { display: grid; place-items: center; width: 28px; height: 28px; border: 0; background: none; color: var(--muted); border-radius: var(--raio-ctl); }
+.visoes-excluir:hover { color: var(--error); }
+.visoes-salvar { display: flex; gap: 6px; margin: 6px 0 0; padding-top: 6px; border-top: 1px solid var(--border); }
+.visoes-salvar input {
+  flex: 1; min-width: 0; height: 30px; padding: 0 8px; border: 1px solid var(--border); border-radius: var(--raio-ctl);
+  background: var(--bg); color: var(--text); font-size: 13px;
+}
+.visoes-salvar input:focus { outline: none; border-color: var(--accent); }
+.visoes-salvar button { height: 30px; padding: 0 10px; border: 0; border-radius: var(--raio-ctl); background: var(--accent); color: var(--accent-ink); font-size: 13px; font-weight: 600; }
+.visoes-salvar button:disabled, .visoes-salvar input:disabled { opacity: 0.5; }
+.visoes-rodape { display: flex; justify-content: space-between; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border); }
+.visoes-rodape button { display: inline-flex; align-items: center; gap: 6px; padding: 5px 6px; border: 0; background: none; color: var(--muted); font-size: 12.5px; border-radius: var(--raio-ctl); }
+.visoes-rodape button:hover { color: var(--text); background: var(--surface-hover); }
+@media (max-width: 699px) { .visoes-menu { position: fixed; left: 12px; right: 12px; top: auto; bottom: 12px; width: auto; } }
