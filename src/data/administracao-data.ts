@@ -60,6 +60,16 @@ export interface AuditLogRecord {
   descricao: string;
   dataHora: string;
   tipo: 'criacao' | 'edicao' | 'exclusao' | 'configuracao' | 'sessao' | 'exportacao';
+  /** Registro afetado (coleção e id), para o histórico da ficha. */
+  registro?: { chave: string; id: string };
+  /** O que mudou, campo a campo. */
+  alteracoes?: AlteracaoCampo[];
+}
+
+export interface AlteracaoCampo {
+  campo: string;
+  de: string;
+  para: string;
 }
 
 /* Seeds baseadas nas telas do sistema IT'S AgroService */

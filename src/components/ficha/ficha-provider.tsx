@@ -10,13 +10,16 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, Copy, Lock, Pencil, Trash2, X } from 'lucide-react';
+import { Check, Copy, History, Lock, Pencil, Trash2, X } from 'lucide-react';
 import { Button, IconButton } from '../ui/button';
 import { ConfirmDialog } from '../ui/confirm-dialog';
 import { FICHAS, UFS, exibirValor, lerEdicao, paraEdicao, type CampoFicha } from '../../config/fichas';
 import { editarNaColecao, lerColecaoAtual, removerDaColecao } from '../../hooks/use-persistent-state';
 import { podeAlterarChave, useAuth } from '../../providers/auth-provider';
 import { useToast } from '../../providers/toast-provider';
+import { aoMudarAuditoria, historicoDoRegistro, type EntradaAuditoria } from '../../services/audit-logger';
+import { obterAuditoria } from '../../config/audit-map';
+import type { AuditLogRecord } from '../../data/administracao-data';
 import { onlyDigits } from '../../utils/document-validation';
 
 type Registro = Record<string, unknown> & { id: string };
@@ -137,6 +140,9 @@ function FichaPainel({ chave, inicial, editarTudo, podeEditar, aoFechar }: Paine
   const [copiado, setCopiado] = useState<string | null>(null);
   const [confirmarExclusao, setConfirmarExclusao] = useState(false);
   const painelRef = useRef<HTMLElement>(null);
+  const [aba, setAba] = useState<'dados' | 'historico'>('dados');
+  const [historico, setHistorico] = useState<AuditLogRecord[]>(() => historicoDoRegistro(chave, inicial.id));
+  useEffect(() => aoMudarAuditoria(() => setHistorico(historicoDoRegistro(chave, inicial.id))), [chave, inicial.id]);
 
   const campos = useMemo(() => def.secoes.flatMap((s) => s.campos), [def]);
   const editaveis = useMemo(() => campos.filter((c) => c.editavel !== false), [campos]);
@@ -176,9 +182,22 @@ function FichaPainel({ chave, inicial, editarTudo, podeEditar, aoFechar }: Paine
     return outro ? `${campo.rotulo} já cadastrado em outro registro.` : null;
   };
 
+  const moduloAuditoria = obterAuditoria(chave)?.modulo ?? 'Cadastros';
+  const entradaEdicao = (alteracao: Record<string, unknown>): EntradaAuditoria => {
+    const alteracoes = Object.entries(alteracao).map(([k, novo]) => {
+      const campo = campos.find((c) => c.chave === k) ?? { chave: k, rotulo: k };
+      return { campo: campo.rotulo, de: exibirValor(campo, registro[k]), para: exibirValor(campo, novo) };
+    });
+    return {
+      acao: `Ficha do ${def.nome} alterada`, modulo: moduloAuditoria, tipo: 'edicao',
+      descricao: `${def.titulo({ ...registro, ...alteracao })}: ${alteracoes.map((a) => a.campo.toLowerCase()).join(', ')}.`,
+      registro: { chave, id: registro.id }, alteracoes,
+    };
+  };
+
   const gravar = (alteracao: Record<string, unknown>, mensagem: string) => {
     if (!Object.keys(alteracao).length) { cancelarEdicao(); return; }
-    if (!editarNaColecao(chave, registro.id, alteracao)) {
+    if (!editarNaColecao(chave, registro.id, alteracao, entradaEdicao(alteracao))) {
       toast({ title: 'Não foi possível salvar', description: 'Seu perfil não pode alterar este cadastro.', kind: 'error' });
       return;
     }
@@ -224,7 +243,10 @@ function FichaPainel({ chave, inicial, editarTudo, podeEditar, aoFechar }: Paine
   };
 
   const excluir = () => {
-    if (removerDaColecao(chave, [registro.id])) {
+    if (removerDaColecao(chave, [registro.id], {
+      acao: `Registro excluído`, modulo: moduloAuditoria, tipo: 'exclusao',
+      descricao: `${def.nome[0].toUpperCase()}${def.nome.slice(1)}: ${def.titulo(registro)}.`, registro: { chave, id: registro.id },
+    })) {
       toast({ title: `${def.nome[0].toUpperCase()}${def.nome.slice(1)} excluído`, description: def.titulo(registro) });
       aoFechar();
     } else {
@@ -262,7 +284,39 @@ function FichaPainel({ chave, inicial, editarTudo, podeEditar, aoFechar }: Paine
           <IconButton icon={X} label="Fechar ficha" onClick={aoFechar} />
         </div>
 
-        <div className="detail-drawer-body">
+        <div className="ficha-abas" role="tablist" aria-label="Seções da ficha">
+          <button type="button" role="tab" aria-selected={aba === 'dados'} className={aba === 'dados' ? 'is-ativa' : ''} onClick={() => setAba('dados')}>Dados</button>
+          <button type="button" role="tab" aria-selected={aba === 'historico'} className={aba === 'historico' ? 'is-ativa' : ''} onClick={() => { cancelarEdicao(); setAba('historico'); }}>
+            Histórico{historico.length > 0 && <span className="tab-count">{historico.length}</span>}
+          </button>
+        </div>
+
+        {aba === 'historico' ? (
+          <div className="detail-drawer-body" role="tabpanel" aria-label="Histórico">
+            {historico.length === 0 ? (
+              <p className="ficha-historico-vazio"><History size={15} /> Nenhuma alteração registrada neste registro.</p>
+            ) : (
+              <ol className="ficha-historico">
+                {historico.map((h) => (
+                  <li key={h.id}>
+                    <div className="ficha-historico-topo">
+                      <strong>{h.usuario}</strong>
+                      <time dateTime={h.dataHora}>{new Date(h.dataHora).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</time>
+                    </div>
+                    {h.alteracoes?.length ? (
+                      <ul>
+                        {h.alteracoes.map((a, i) => (
+                          <li key={i}><span className="ficha-historico-campo">{a.campo}</span> <del>{a.de}</del> <span aria-hidden="true">→</span> <ins>{a.para}</ins></li>
+                        ))}
+                      </ul>
+                    ) : <p>{h.acao}</p>}
+                  </li>
+                ))}
+              </ol>
+            )}
+          </div>
+        ) : (
+        <div className="detail-drawer-body" role="tabpanel" aria-label="Dados">
           {podeEditar ? (
             !editando && <p className="ficha-dica"><Pencil size={13} /> Clique no lápis ao lado de um campo para editar só ele.</p>
           ) : (
@@ -320,8 +374,10 @@ function FichaPainel({ chave, inicial, editarTudo, podeEditar, aoFechar }: Paine
           ))}
         </div>
 
+        )}
+
         <div className="detail-drawer-footer">
-          {podeEditar && def.excluivel && !editando && (
+          {podeEditar && def.excluivel && !editando && aba === 'dados' && (
             <Button variant="ghost" size="sm" className="ficha-excluir" onClick={() => setConfirmarExclusao(true)}>
               <Trash2 size={14} /> Excluir
             </Button>
@@ -332,7 +388,7 @@ function FichaPainel({ chave, inicial, editarTudo, podeEditar, aoFechar }: Paine
                 <Button variant="secondary" size="sm" onClick={cancelarEdicao}>Cancelar</Button>
                 <Button size="sm" onClick={salvarFicha}><Check size={14} /> Salvar alterações</Button>
               </>
-            ) : podeEditar ? (
+            ) : podeEditar && aba === 'dados' ? (
               <>
                 <Button variant="secondary" size="sm" onClick={aoFechar}>Fechar</Button>
                 <Button size="sm" onClick={iniciarFicha} disabled={campoAtivo !== null}><Pencil size={14} /> Editar ficha</Button>

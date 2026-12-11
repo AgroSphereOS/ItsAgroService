@@ -65,3 +65,26 @@ textarea.ficha-input { resize: vertical; }
 .corp-card-ficha:hover { color: var(--accent); border-color: var(--accent-border); }
 .corp-card-head:has(.corp-card-ficha) .corp-card-flag { margin-left: auto; }
 .th-actions { position: relative; }
+
+/* Abas da ficha: Dados | Histórico */
+.ficha-abas { display: flex; gap: 2px; padding: 0 18px; border-bottom: 1px solid var(--border); }
+.ficha-abas button {
+  position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 9px 10px; border: 0; background: none;
+  color: var(--muted); font-size: 13.5px; font-weight: 500;
+}
+.ficha-abas button:hover { color: var(--text); }
+.ficha-abas button.is-ativa { color: var(--text); }
+.ficha-abas button.is-ativa::after { content: ''; position: absolute; left: 8px; right: 8px; bottom: -1px; height: 2px; background: var(--accent); }
+
+.ficha-historico-vazio { display: flex; align-items: center; gap: 8px; margin: 4px 0; color: var(--muted); font-size: 13.5px; }
+.ficha-historico { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: 6px; }
+.ficha-historico > li { padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+.ficha-historico > li:last-child { border-bottom: 0; }
+.ficha-historico-topo { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+.ficha-historico-topo strong { font-weight: 600; }
+.ficha-historico-topo time { color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ficha-historico ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.ficha-historico p { margin: 0; color: var(--secondary); }
+.ficha-historico-campo { color: var(--muted); }
+.ficha-historico del { color: var(--muted); text-decoration: line-through; text-decoration-color: rgb(238 130 123 / 60%); }
+.ficha-historico ins { color: var(--text); text-decoration: none; font-weight: 500; }

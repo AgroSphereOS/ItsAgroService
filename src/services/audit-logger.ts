@@ -60,6 +60,8 @@ export interface EntradaAuditoria {
   modulo: string;
   descricao: string;
   tipo: AuditLogRecord['tipo'];
+  registro?: AuditLogRecord['registro'];
+  alteracoes?: AuditLogRecord['alteracoes'];
 }
 
 /** Registra uma ação na trilha, na própria ordem cronológica. */
@@ -72,6 +74,8 @@ export function registrarAuditoria(entrada: EntradaAuditoria): AuditLogRecord {
     modulo: entrada.modulo,
     descricao: entrada.descricao,
     tipo: entrada.tipo,
+    ...(entrada.registro ? { registro: entrada.registro } : {}),
+    ...(entrada.alteracoes?.length ? { alteracoes: entrada.alteracoes } : {}),
   };
   const atual = [registro, ...lerLogs()].slice(0, LIMITE);
   try {
@@ -83,4 +87,9 @@ export function registrarAuditoria(entrada: EntradaAuditoria): AuditLogRecord {
   notificarOutrasAbas(atual);
   ouvintes.forEach((ouvinte) => ouvinte());
   return registro;
+}
+
+/** Linha do tempo de um registro (mais recente primeiro). */
+export function historicoDoRegistro(chave: string, id: string): AuditLogRecord[] {
+  return lerLogs().filter((l) => l.registro?.chave === chave && l.registro.id === id);
 }

@@ -54,10 +54,19 @@ export function definirGuardaEscrita(guarda: ((chave: string) => boolean) | null
  */
 const editores = new Map<string, Set<Dispatch<SetStateAction<unknown>>>>();
 
-function aplicarNaColecao(chave: string, transformar: (lista: Record<string, unknown>[]) => Record<string, unknown>[]): boolean {
+/** Registro de auditoria detalhado que substitui o automático na próxima gravação da chave. */
+const auditoriaSubstituta = new Map<string, EntradaAuditoria>();
+
+function aplicarNaColecao(
+  chave: string,
+  transformar: (lista: Record<string, unknown>[]) => Record<string, unknown>[],
+  auditoria?: EntradaAuditoria,
+): boolean {
   const editor = editores.get(chave)?.values().next().value;
   if (editor) {
+    if (auditoria) auditoriaSubstituta.set(chave, auditoria);
     editor((atual: unknown) => (Array.isArray(atual) ? transformar(atual as Record<string, unknown>[]) : atual));
+    auditoriaSubstituta.delete(chave);
     return true;
   }
   // Nenhuma tela com a coleção aberta: grava direto, com a mesma guarda.
@@ -71,6 +80,7 @@ function aplicarNaColecao(chave: string, transformar: (lista: Record<string, unk
     const proximo = transformar(atual as Record<string, unknown>[]);
     localStorage.setItem(chave, JSON.stringify(proximo));
     ouvintes.get(chave)?.forEach((ouvinte) => ouvinte(proximo));
+    if (auditoria) registrarAuditoria(auditoria);
     return true;
   } catch {
     return false;
@@ -91,14 +101,14 @@ export function lerColecaoAtual(chave: string): Record<string, unknown>[] | null
 }
 
 /** Altera campos de um registro (pelo id) em qualquer coleção persistida. */
-export function editarNaColecao(chave: string, id: string, alteracao: Record<string, unknown>): boolean {
-  return aplicarNaColecao(chave, (lista) => lista.map((item) => (String(item.id) === id ? { ...item, ...alteracao } : item)));
+export function editarNaColecao(chave: string, id: string, alteracao: Record<string, unknown>, auditoria?: EntradaAuditoria): boolean {
+  return aplicarNaColecao(chave, (lista) => lista.map((item) => (String(item.id) === id ? { ...item, ...alteracao } : item)), auditoria);
 }
 
 /** Remove registros (pelos ids) de qualquer coleção persistida. */
-export function removerDaColecao(chave: string, ids: string[]): boolean {
+export function removerDaColecao(chave: string, ids: string[], auditoria?: EntradaAuditoria): boolean {
   const conjunto = new Set(ids);
-  return aplicarNaColecao(chave, (lista) => lista.filter((item) => !conjunto.has(String(item.id))));
+  return aplicarNaColecao(chave, (lista) => lista.filter((item) => !conjunto.has(String(item.id))), auditoria);
 }
 
 /** O perfil logado pode alterar esta coleção agora? */
@@ -255,7 +265,11 @@ export function usePersistentState<T>(
     }
 
     // Auditoria automática para esta chave (quando configurada no audit-map).
-    if (!aplicandoRemoto) {
+    const substituta = auditoriaSubstituta.get(key);
+    if (substituta) {
+      auditoriaSubstituta.delete(key);
+      if (!aplicandoRemoto) registrarAuditoria(substituta);
+    } else if (!aplicandoRemoto) {
       const definido = auditoriaRef.current ?? obterAuditoria(key);
       if (definido) {
         const entrada = typeof definido === 'function'
