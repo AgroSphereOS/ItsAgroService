@@ -43,6 +43,8 @@ const COMUNS: MapaTelas = {
   home: 'ver',
   notifications: 'ver',
   help: 'ver',
+  // Simulação do assistente: cada perfil conversa com as próprias permissões.
+  assistant: 'ver',
   // Preferências pessoais: ficam no navegador de cada pessoa.
   appearance: 'editar',
   'notification-settings': 'editar',

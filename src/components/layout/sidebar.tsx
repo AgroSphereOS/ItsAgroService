@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronDown, CircleHelp, House, Search, Sprout, X } from 'lucide-react';
+import { ChevronDown, CircleHelp, House, MessageCircle, Search, Sprout, X } from 'lucide-react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { findArea, PLATFORM_VERSION } from '../../config/navigation';
 import { useNavegacaoPermitida, useUsuario } from '../../providers/auth-provider';
@@ -92,6 +92,11 @@ export function Sidebar({ compact = false, mobile = false, onNavigate, onWorkspa
       <Tooltip content={'In\u00edcio'} side="right" className="nav-tooltip">
         <NavLink to="/" end onClick={onNavigate} aria-label="Inicio" className={({ isActive }) => cn('nav-link home-nav-link', isActive && 'nav-link-active')}>
           <House size={19} strokeWidth={1.65} />{!compact && <span>In&iacute;cio</span>}
+        </NavLink>
+      </Tooltip>
+      <Tooltip content="Assistente no WhatsApp" side="right" className="nav-tooltip">
+        <NavLink to="/assistente" onClick={onNavigate} aria-label="Assistente no WhatsApp" className={({ isActive }) => cn('nav-link home-nav-link', isActive && 'nav-link-active')}>
+          <MessageCircle size={19} strokeWidth={1.65} />{!compact && <span>Assistente WhatsApp</span>}
         </NavLink>
       </Tooltip>
       {!compact && <div className="work-area-heading">&Aacute;REAS DE TRABALHO</div>}

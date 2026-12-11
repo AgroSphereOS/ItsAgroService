@@ -17,7 +17,7 @@ test.beforeEach(async ({ page }) => {
 
 test('registry has one canonical destination for every screen', () => {
   expect(workAreas).toHaveLength(6);
-  expect(allRoutes).toHaveLength(37);
+  expect(allRoutes).toHaveLength(38);
   expect(new Set(allRoutes.map((page) => page.id)).size).toBe(allRoutes.length);
   expect(new Set(allRoutes.map((page) => page.path)).size).toBe(allRoutes.length);
   for (const [path, hub] of Object.entries(legacyHubs)) {

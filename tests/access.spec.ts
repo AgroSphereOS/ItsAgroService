@@ -24,7 +24,7 @@ test('funcionário não vê financeiro sensível, equipe, gestão nem usuários'
 
 test('cliente só vê embarques, serviços, relatórios e preferências pessoais', () => {
   const visiveis = allRoutes.filter((page) => nivelTela('cliente', page.id) !== null).map((page) => page.id).sort();
-  expect(visiveis).toEqual(['appearance', 'help', 'home', 'notification-settings', 'notifications', 'reports', 'services', 'shipments'].sort());
+  expect(visiveis).toEqual(['appearance', 'assistant', 'help', 'home', 'notification-settings', 'notifications', 'reports', 'services', 'shipments'].sort());
   expect(podeVerRelatorio('cliente', 'locais-embarque')).toBe(true);
   expect(podeVerRelatorio('cliente', 'contas-bancarias')).toBe(false);
 });
@@ -116,4 +116,39 @@ test('gerência cria usuário com senha provisória e e-mail duplicado é recusa
   await page.fill('#usuario-email', 'novo.func@itsagro.com.br');
   await page.getByRole('button', { name: 'Criar usuário' }).click();
   await expect(page.locator('.temp-password code')).toHaveText(/^[A-Za-z0-9]{10,}$/);
+});
+
+/* ------------------------- assistente (WhatsApp) ------------------------- */
+
+import { responder, extenso } from '../src/services/assistente';
+import { INITIAL_CONTAS_BANCARIAS } from '../src/data/administracao-data';
+
+function contexto(perfil: 'gerencia' | 'funcionario' | 'cliente', empresa: string | null = null) {
+  return {
+    nome: 'Teste', perfil, empresa, contas: INITIAL_CONTAS_BANCARIAS, cartoes: [], metas: [], produtores: [], transportadoras: [],
+    locais: [], clientes: [], ordens: LOCAIS_MAPA, producao: { realizado: 10, meta: 100, percentual: 10 },
+  };
+}
+
+test('assistente respeita o perfil: saldo só para a gerência', () => {
+  expect(responder('quanto temos de saldo hoje?', contexto('gerencia')).permitido).toBe(true);
+  for (const perfil of ['funcionario', 'cliente'] as const) {
+    const r = responder('quanto temos de saldo hoje?', contexto(perfil, 'BRF'));
+    expect(r.permitido).toBe(false);
+    expect(r.texto).not.toMatch(/R\$/);
+    expect(r.fala).not.toMatch(/reais/);
+  }
+});
+
+test('assistente nunca mostra ao cliente O.S. de outra empresa', () => {
+  const r = responder('e as cargas da Bunge?', contexto('cliente', 'BRF'));
+  expect(r.texto).not.toMatch(/BUNGE/);
+  expect(r.consulta).toContain('forçado pelo perfil');
+});
+
+test('assistente entende estado e situação no pedido falado', () => {
+  const r = responder('quais OS estão sem check-in em Mato Grosso?', contexto('funcionario'));
+  expect(r.consulta).toBe('ordens_servico(status: "Sem check-in", uf: "MT")');
+  expect(extenso(1532)).toBe('mil, quinhentos e trinta e dois');
+  expect(extenso(2000, true)).toBe('duas mil');
 });

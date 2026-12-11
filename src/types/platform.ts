@@ -32,7 +32,7 @@ export interface ToastMessage {
 export type WorkAreaId = 'gestao' | 'operacoes' | 'financeiro' | 'pessoas' | 'patrimonio' | 'relatorios' | 'configuracoes';
 
 export type ScreenId =
-  | 'home' | 'notifications' | 'help'
+  | 'home' | 'notifications' | 'help' | 'assistant'
   | 'cockpit' | 'dashboards' | 'goals'
   | 'shipments' | 'document-flow' | 'structure' | 'locations' | 'products' | 'services' | 'seeds' | 'inspection-results' | 'document-rules'
   | 'finance-overview' | 'bank-accounts' | 'expense-cards' | 'expense-categories' | 'petty-cash' | 'suppliers' | 'banks'

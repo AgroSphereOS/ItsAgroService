@@ -7,6 +7,7 @@ const Components = lazy(() => import('../pages/components-page'));
 const Preferences = lazy(() => import('../pages/preferences-page'));
 const Notifications = lazy(() => import('../pages/notifications-page'));
 const Help = lazy(() => import('../pages/help-page'));
+const Assistant = lazy(() => import('../pages/assistente-page'));
 const Users = lazy(() => import('../pages/cadastros/usuarios-page'));
 const Clients = lazy(() => import('../pages/cadastros/clientes-page'));
 const Team = lazy(() => import('../pages/cadastros/equipe-page'));
@@ -38,7 +39,7 @@ const Tags = lazy(() => import('../pages/operacao/taxonomia-panels').then((m) =>
 const section = (content: ReactNode) => <SectionPage>{content}</SectionPage>;
 
 export const screenElements: Record<ScreenId, ReactNode> = {
-  home: <OverviewPage />, notifications: <Notifications />, help: <Help />,
+  home: <OverviewPage />, notifications: <Notifications />, help: <Help />, assistant: <Assistant />,
   cockpit: section(<Cockpit />), dashboards: section(<Dashboards />), goals: section(<Goals />),
   shipments: section(<Shipments />), 'document-flow': section(<DocumentFlow />),
   structure: section(<Structure />), locations: section(<Locations />),

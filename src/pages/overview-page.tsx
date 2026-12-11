@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import {
-  AlertTriangle, ArrowRight, ArrowUpRight, Building2, CircleDot, Clock3, FileSpreadsheet, Landmark, MapPin,
+  AlertTriangle, ArrowRight, MessageCircle, ArrowUpRight, Building2, CircleDot, Clock3, FileSpreadsheet, Landmark, MapPin,
   Plus, Search, Ship, Sprout, Truck, UserRoundX, type LucideIcon,
 } from 'lucide-react';
 import { Link, useOutletContext } from 'react-router-dom';
@@ -158,6 +158,7 @@ function InicioGerencia() {
         { rotulo: 'Cadastrar usuário', para: '/configuracoes/usuarios', icone: Plus },
         { rotulo: 'Definir metas', para: '/gestao/metas', icone: Sprout },
         { rotulo: 'Central de relatórios', para: '/relatorios', icone: FileSpreadsheet },
+        { rotulo: 'Assistente no WhatsApp', para: '/assistente', icone: MessageCircle },
       ]} />
       </div>
       <div className="home-col">
@@ -199,6 +200,7 @@ function InicioFuncionario() {
         { rotulo: 'Novo produtor', para: '/pessoas/produtores', icone: Sprout },
         { rotulo: 'Nova transportadora', para: '/pessoas/transportadoras', icone: Truck },
         { rotulo: 'Relatórios', para: '/relatorios', icone: FileSpreadsheet },
+        { rotulo: 'Assistente no WhatsApp', para: '/assistente', icone: MessageCircle },
       ]} />
       <Recentes />
       </div>
@@ -230,6 +232,7 @@ function InicioCliente() {
         { rotulo: 'Ver no mapa', para: '/operacoes', icone: MapPin },
         { rotulo: 'Relatório de embarques', para: '/relatorios?relatorio=locais-embarque', icone: FileSpreadsheet },
         { rotulo: 'Serviços oferecidos', para: '/operacoes/servicos', icone: Building2 },
+        { rotulo: 'Perguntar pelo WhatsApp', para: '/assistente', icone: MessageCircle },
       ]} />
       </div>
     </div>
