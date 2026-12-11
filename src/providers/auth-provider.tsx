@@ -7,7 +7,7 @@ import { definirUsuarioAuditoria } from '../services/audit-logger';
 import { useToast } from './toast-provider';
 import { allAreas, findPage, settingsArea, utilityPages, workAreas } from '../config/navigation';
 import {
-  pertenceAoCliente, podeAcessarTela, podeEditarTela, podeEscreverEntidade, type Perfil,
+  definirPoliticaAcesso, pertenceAoCliente, podeAcessarTela, podeEditarTela, podeEscreverEntidade, type Perfil, type PoliticaAcesso,
 } from '../config/access';
 import type { NavigationPage, ScreenId, WorkArea } from '../types/platform';
 
@@ -22,6 +22,8 @@ interface AuthContextValue {
   sair: (aviso?: string) => Promise<void>;
   trocarSenha: (senhaAtual: string, novaSenha: string) => Promise<void>;
   recarregar: () => Promise<void>;
+  /** Grava a política de acessos (só Gerência) e já aplica em toda a interface. */
+  salvarPolitica: (politica: PoliticaAcesso | null) => Promise<PoliticaAcesso>;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -50,6 +52,15 @@ function prepararNavegador(usuario: UsuarioSessao) {
   try { localStorage.setItem(ULTIMO_USUARIO, usuario.id); } catch { /* sem armazenamento */ }
 }
 
+/** Busca a política de acessos em vigor; se falhar, fica a padrão. */
+async function carregarPolitica() {
+  try {
+    definirPoliticaAcesso(await authApi.obterPolitica());
+  } catch {
+    definirPoliticaAcesso(null);
+  }
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [estado, setEstado] = useState<EstadoAuth>({ status: 'carregando' });
   const { toast } = useToast();
@@ -60,6 +71,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const usuario = await authApi.sessaoAtual();
       if (usuario) {
         prepararNavegador(usuario);
+        if (!usuario.trocarSenha) await carregarPolitica();
         setEstado({ status: 'autenticado', usuario });
       } else {
         setEstado({ status: 'anonimo' });
@@ -74,6 +86,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const entrar = useCallback(async (email: string, senha: string) => {
     const usuario = await authApi.entrar(email, senha);
     prepararNavegador(usuario);
+    if (!usuario.trocarSenha) await carregarPolitica();
     setEstado({ status: 'autenticado', usuario });
     return usuario;
   }, []);
@@ -81,12 +94,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const sair = useCallback(async (aviso?: string) => {
     await authApi.sair();
     limparDadosLocais();
+    definirPoliticaAcesso(null);
     try { localStorage.removeItem(ULTIMO_USUARIO); } catch { /* nada a limpar */ }
     setEstado({ status: 'anonimo', aviso });
   }, []);
 
   const trocarSenha = useCallback(async (senhaAtual: string, novaSenha: string) => {
     const usuario = await authApi.trocarSenha(senhaAtual, novaSenha);
+    await carregarPolitica();
     setEstado({ status: 'autenticado', usuario });
   }, []);
 
@@ -108,7 +123,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     });
   }, [usuario, toast]);
 
-  const value = useMemo(() => ({ estado, entrar, sair, trocarSenha, recarregar }), [estado, entrar, sair, trocarSenha, recarregar]);
+  const salvarPolitica = useCallback(async (politica: PoliticaAcesso | null) => {
+    const nova = politica ? await authApi.salvarPolitica(politica) : await authApi.restaurarPolitica();
+    definirPoliticaAcesso(nova);
+    // Novo objeto de usuário: menus, rotas e permissões memorizadas recalculam.
+    setEstado((atual) => (atual.status === 'autenticado' ? { ...atual, usuario: { ...atual.usuario } } : atual));
+    return nova;
+  }, []);
+
+  const value = useMemo(() => ({ estado, entrar, sair, trocarSenha, recarregar, salvarPolitica }), [estado, entrar, sair, trocarSenha, recarregar, salvarPolitica]);
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
@@ -155,7 +178,8 @@ function filtrarArea(area: WorkArea, perfil: Perfil): WorkArea | null {
 
 /** Menu, busca e atalhos já filtrados pelo perfil logado. */
 export function useNavegacaoPermitida() {
-  const { perfil } = useUsuario();
+  const usuario = useUsuario();
+  const { perfil } = usuario;
   return useMemo(() => {
     const areas = workAreas.map((area) => filtrarArea(area, perfil)).filter((area): area is WorkArea => area !== null);
     const configuracoes = filtrarArea(settingsArea, perfil);
@@ -167,7 +191,7 @@ export function useNavegacaoPermitida() {
     const areaDe = (page: NavigationPage) => todasAreas.find((area) => area.id === page.areaId)
       ?? allAreas.find((area) => area.id === page.areaId);
     return { areas, configuracoes, todasAreas, rotas, areaDe };
-  }, [perfil]);
+  }, [perfil, usuario]); // eslint-disable-line react-hooks/exhaustive-deps
 }
 
 /** A tela atual é somente leitura para o perfil logado. */

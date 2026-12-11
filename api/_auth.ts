@@ -1,6 +1,6 @@
 import { createHash, randomBytes, scrypt as scryptCb, timingSafeEqual, type BinaryLike, type ScryptOptions } from 'node:crypto';
 import { getSql } from './_db';
-import { isPerfil, type Perfil } from '../src/config/access';
+import { POLITICA_PADRAO, TODAS_TELAS, definirPoliticaAcesso, isPerfil, normalizarPolitica, type Perfil } from '../src/config/access';
 
 /**
  * Autenticação do servidor.
@@ -216,5 +216,21 @@ export async function exigirUsuario(
     responder(res, 403, { ok: false, error: 'sem_permissao' });
     return null;
   }
+  await carregarPoliticaAcesso();
   return usuario;
+}
+
+/**
+ * Carrega a política de acessos do banco antes de qualquer checagem de
+ * permissão. Sem linha (ou antes da migração 0003) vale o padrão de fábrica.
+ * A política é global (não depende do usuário), então requisições
+ * simultâneas na mesma instância nunca veem a regra de outra pessoa.
+ */
+export async function carregarPoliticaAcesso() {
+  try {
+    const linhas = await getSql()`SELECT data FROM app_access_policy WHERE id = 1`;
+    definirPoliticaAcesso(linhas[0] ? normalizarPolitica(linhas[0].data, TODAS_TELAS) ?? POLITICA_PADRAO : POLITICA_PADRAO);
+  } catch {
+    definirPoliticaAcesso(POLITICA_PADRAO);
+  }
 }

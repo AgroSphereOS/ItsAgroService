@@ -1,4 +1,4 @@
-import { isPerfil, type Perfil } from '../config/access';
+import { POLITICA_PADRAO, TODAS_TELAS, isPerfil, normalizarPolitica, type Perfil, type PoliticaAcesso } from '../config/access';
 
 /**
  * Cliente da autenticação.
@@ -126,12 +126,25 @@ const servidor = {
   async alterarUsuario(dados: AlteracaoUsuario): Promise<ResultadoComSenha> {
     return requisitar('/api/users', { method: 'PATCH', body: JSON.stringify(dados) });
   },
+  async obterPolitica(): Promise<PoliticaAcesso> {
+    const corpo = await requisitar('/api/access-policy');
+    return normalizarPolitica(corpo?.politica, TODAS_TELAS) ?? POLITICA_PADRAO;
+  },
+  async salvarPolitica(politica: PoliticaAcesso): Promise<PoliticaAcesso> {
+    const corpo = await requisitar('/api/access-policy', { method: 'PUT', body: JSON.stringify({ politica }) });
+    return normalizarPolitica(corpo?.politica, TODAS_TELAS) ?? POLITICA_PADRAO;
+  },
+  async restaurarPolitica(): Promise<PoliticaAcesso> {
+    await requisitar('/api/access-policy', { method: 'DELETE' });
+    return POLITICA_PADRAO;
+  },
 };
 
 /* ============================== demo ============================== */
 
 const DEMO_USUARIOS = 'agrosphere.demo.usuarios';
 const DEMO_SESSAO = 'agrosphere.demo.sessao';
+const DEMO_POLITICA = 'agrosphere.demo.politica-acesso';
 export const DEMO_SENHA_PADRAO = 'demo1234';
 
 interface UsuarioDemo extends UsuarioGerenciado { senha: string }
@@ -257,6 +270,25 @@ const demo = {
     }
     gravarDemo(lista);
     return { user: semSenha(usuario), senhaProvisoria };
+  },
+  async obterPolitica(): Promise<PoliticaAcesso> {
+    try {
+      const bruta: unknown = JSON.parse(localStorage.getItem(DEMO_POLITICA) ?? 'null');
+      return normalizarPolitica(bruta, TODAS_TELAS) ?? POLITICA_PADRAO;
+    } catch {
+      return POLITICA_PADRAO;
+    }
+  },
+  async salvarPolitica(politica: PoliticaAcesso): Promise<PoliticaAcesso> {
+    if (usuarioLogadoDemo()?.perfil !== 'gerencia') throw new ErroAuth('Seu perfil não tem permissão para esta ação.', 403);
+    const limpa = normalizarPolitica(politica, TODAS_TELAS) ?? POLITICA_PADRAO;
+    try { localStorage.setItem(DEMO_POLITICA, JSON.stringify(limpa)); } catch { /* sem armazenamento */ }
+    return limpa;
+  },
+  async restaurarPolitica(): Promise<PoliticaAcesso> {
+    if (usuarioLogadoDemo()?.perfil !== 'gerencia') throw new ErroAuth('Seu perfil não tem permissão para esta ação.', 403);
+    try { localStorage.removeItem(DEMO_POLITICA); } catch { /* nada a limpar */ }
+    return POLITICA_PADRAO;
   },
 };
 

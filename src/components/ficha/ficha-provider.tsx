@@ -94,7 +94,7 @@ export function FichaProvider({ children }: { children: ReactNode }) {
   const perfil = estado.status === 'autenticado' ? estado.usuario.perfil : null;
   const [aberta, setAberta] = useState<{ chave: string; registro: Registro; editar: boolean; n: number } | null>(null);
 
-  const podeAlterar = useCallback((chave?: string) => Boolean(chave && perfil && podeAlterarChave(perfil, chave)), [perfil]);
+  const podeAlterar = useCallback((chave?: string) => Boolean(chave && perfil && podeAlterarChave(perfil, chave)), [perfil, estado]); // eslint-disable-line react-hooks/exhaustive-deps
   const temFicha = useCallback((chave?: string) => Boolean(chave && FICHAS[chave]), []);
   const abrirFicha = useCallback((chave: string, registro: { id: string }, opcoes?: OpcoesFicha) => {
     if (!FICHAS[chave]) return;

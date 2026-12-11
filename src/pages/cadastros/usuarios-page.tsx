@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
+import { EditorPermissoes } from './permissoes-editor';
 import { Check, Copy, KeyRound, Pencil, Plus, RotateCw, TriangleAlert, UserRound } from 'lucide-react';
 import { PageHeading } from '../../components/ui/page-heading';
 import { Button } from '../../components/ui/button';
@@ -8,18 +9,11 @@ import { useToast } from '../../providers/toast-provider';
 import { useUsuario } from '../../providers/auth-provider';
 import { authApi, ErroAuth, type UsuarioGerenciado } from '../../services/auth-api';
 import {
-  PERFIS, PERFIL_RESUMO, PERFIL_ROTULO, nivelTela, pertenceAoCliente, type Perfil,
+  PERFIS, PERFIL_RESUMO, PERFIL_ROTULO, pertenceAoCliente, type Perfil,
 } from '../../config/access';
-import { settingsArea, workAreas } from '../../config/navigation';
 import { LOCAIS_MAPA } from '../../data/gestao-data';
 
 const EMPRESAS_SUGERIDAS = [...new Set(LOCAIS_MAPA.map((l) => l.cliente))].sort();
-const RELATORIOS_LIMITADOS: Record<Perfil, string> = {
-  gerencia: 'Todos os 15 relatórios',
-  funcionario: '3 relatórios operacionais',
-  cliente: 'Embarques da própria empresa',
-};
-
 function formatarData(iso: string | null) {
   if (!iso) return 'Nunca acessou';
   return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' }).format(new Date(iso));
@@ -35,36 +29,6 @@ interface Formulario {
 }
 
 const VAZIO: Formulario = { nome: '', email: '', perfil: 'funcionario', empresa: '', ativo: true };
-
-/** Matriz gerada a partir de config/access.ts: sempre igual ao que o sistema aplica. */
-function MatrizAcesso() {
-  const areas = [...workAreas, settingsArea];
-  return <section className="access-matrix" aria-labelledby="matriz-titulo">
-    <h2 id="matriz-titulo">O que cada perfil acessa</h2>
-    <p>Lista gerada das mesmas regras que o sistema e o servidor aplicam. In&iacute;cio, notifica&ccedil;&otilde;es e ajuda est&atilde;o em todos os perfis.</p>
-    <div className="access-matrix-grid">
-      {PERFIS.map((perfil) => <article key={perfil} className="access-card">
-        <header>
-          <span className={`perfil-chip perfil-${perfil}`}>{PERFIL_ROTULO[perfil]}</span>
-          <p>{PERFIL_RESUMO[perfil]}</p>
-        </header>
-        {areas.map((area) => {
-          const paginas = area.sections.flatMap((s) => s.pages)
-            .map((page) => ({ page, nivel: nivelTela(perfil, page.id) }))
-            .filter((item) => item.nivel !== null);
-          if (!paginas.length) return null;
-          return <div key={area.id}>
-            <h3>{area.label}</h3>
-            <ul>{paginas.map(({ page, nivel }) => <li key={page.id}>
-              <span>{page.label}{page.id === 'reports' ? ` (${RELATORIOS_LIMITADOS[perfil]})` : ''}</span>
-              <small>{nivel === 'editar' ? 'edita' : 'consulta'}</small>
-            </li>)}</ul>
-          </div>;
-        })}
-      </article>)}
-    </div>
-  </section>;
-}
 
 export default function UsuariosPage() {
   const eu = useUsuario();
@@ -195,7 +159,7 @@ export default function UsuariosPage() {
       </table>
     </div>
 
-    <MatrizAcesso />
+    <EditorPermissoes />
 
     <Modal open={form !== null} onClose={() => setForm(null)} title={editando ? 'Editar usuário' : 'Novo usuário'}
       description={editando ? 'Mudar perfil, empresa ou situação encerra as sessões abertas deste usuário.' : 'O sistema gera uma senha provisória. No primeiro acesso, a pessoa cria a própria senha.'}
