@@ -733,7 +733,7 @@ export function DataTable<T extends { id: string }>({
                             setCustomEnd('');
                           }}
                         >
-                          Limpar Busca e Filtros
+                          Limpar busca e filtros
                         </Button>
                       ) : undefined
                     }

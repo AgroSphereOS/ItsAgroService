@@ -310,17 +310,17 @@ test('live metrics recalculate instantly when a bank account is added', async ({
   await page.getByRole('button', { name: 'Salvar conta', exact: true }).click();
   await expect(page.getByRole('cell', { name: 'CONTA TEMPO REAL', exact: true })).toBeVisible();
   await page.goto('/financeiro');
-  await expect(page.locator('.treasury-summary-body small').first()).toContainText('conta(s) na tesouraria');
+  await expect(page.locator('.treasury-summary-body small').first()).toContainText(/\d+ contas na tesouraria/);
   await expect(page.locator('.treasury-summary-card').first()).toBeVisible();
-  const after = await page.locator('.live-badge-copy strong').textContent();
-  expect(after).toBe('Dados atualizados');
+  await expect(page.getByRole('contentinfo', { name: 'Barra de status' })).toContainText('Última alteração');
   expect(before).not.toBe('Conta tempo real');
 });
 
-test('live badge shows sync context on finance screen', async ({ page }) => {
+test('status bar shows sync context on every screen', async ({ page }) => {
   await page.goto('/financeiro');
-  await expect(page.locator('.live-badge')).toHaveCount(1);
-  await expect(page.locator('.live-badge-copy small')).toContainText(/agora|h\u00e1/);
+  const barra = page.getByRole('contentinfo', { name: 'Barra de status' });
+  await expect(barra).toHaveCount(1);
+  await expect(barra).toContainText(/Última alteração (agora|h\u00e1)/);
 });
 
 test('two open tabs share bank account changes in real time', async ({ context, page }) => {
@@ -491,7 +491,7 @@ test('PDF orientation can be switched between portrait and landscape', async ({ 
 
 test('sync stays local when the API is unreachable', async ({ page }) => {
   await page.goto('/financeiro');
-  await expect(page.locator('.live-badge')).toBeVisible();
+  await expect(page.locator('.status-conexao')).toHaveText('Dados neste navegador');
   // No vite dev/preview não há /api: o selo de nuvem não deve aparecer.
   await expect(page.locator('.live-cloud')).toHaveCount(0);
   await expect(page.locator('main h1')).toHaveText('Resumo financeiro');
