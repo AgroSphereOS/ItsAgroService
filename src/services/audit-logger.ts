@@ -17,6 +17,11 @@ export const AUDIT_CHAVE = 'agrosphere.audit-logs';
 const LIMITE = 500;
 let usuarioAtual = 'Sistema';
 
+/** Quem está logado, para registros feitos fora do fluxo normal. */
+export function usuarioDaAuditoria() {
+  return usuarioAtual;
+}
+
 /** Nome gravado nos próximos registros (o usuário logado). O servidor confirma o autor. */
 export function definirUsuarioAuditoria(nome: string) {
   usuarioAtual = nome || 'Sistema';

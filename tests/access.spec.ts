@@ -76,7 +76,7 @@ test('senha errada é recusada', async ({ page }) => {
 });
 
 test('funcionário: menu reduzido, tela bloqueada e catálogo somente leitura', async ({ page }) => {
-  await entrarComo(page, /Ana Souza/);
+  await entrarComo(page, /Bruno Carvalho/);
   const nav = page.locator('.desktop-sidebar nav');
   await expect(nav.getByRole('link', { name: 'Gestão', exact: true })).toHaveCount(0);
   await expect(nav.getByRole('link', { name: 'Operações', exact: true })).toHaveCount(1);
@@ -106,11 +106,11 @@ test('cliente vê só as próprias ordens de serviço e sai limpando os dados', 
 });
 
 test('gerência cria usuário com senha provisória e e-mail duplicado é recusado', async ({ page }) => {
-  await entrarComo(page, /Carlos Eduardo/);
+  await entrarComo(page, /Rafael Monteiro/);
   await page.goto('/configuracoes/usuarios');
   await page.getByRole('button', { name: 'Novo usuário' }).click();
   await page.fill('#usuario-nome', 'Usuario Duplicado');
-  await page.fill('#usuario-email', 'ana.souza@itsagro.com.br');
+  await page.fill('#usuario-email', 'bruno.carvalho@itsagro.com.br');
   await page.getByRole('button', { name: 'Criar usuário' }).click();
   await expect(page.getByRole('alert')).toContainText('já tem um usuário');
   await page.fill('#usuario-email', 'novo.func@itsagro.com.br');

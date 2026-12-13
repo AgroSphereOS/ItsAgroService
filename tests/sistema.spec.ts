@@ -18,7 +18,7 @@ async function entrarComo(page: Page, nome: RegExp) {
 }
 
 test('busca e ordenação vão para o link e voltam ao abrir o link', async ({ page }) => {
-  await entrarComo(page, /Carlos Eduardo/);
+  await entrarComo(page, /Rafael Monteiro/);
   await page.goto('/pessoas/clientes');
   await page.getByPlaceholder('Buscar por razão social, CNPJ ou cidade...').fill('adm');
   await expect.poll(() => new URL(page.url()).searchParams.get('clientes.q')).toBe('adm');
@@ -30,7 +30,7 @@ test('busca e ordenação vão para o link e voltam ao abrir o link', async ({ p
 });
 
 test('visão salva volta com um clique e fica por usuário', async ({ page }) => {
-  await entrarComo(page, /Carlos Eduardo/);
+  await entrarComo(page, /Rafael Monteiro/);
   await page.goto('/pessoas/clientes');
   const busca = page.getByPlaceholder('Buscar por razão social, CNPJ ou cidade...');
   await busca.fill('sorriso');
@@ -47,7 +47,7 @@ test('visão salva volta com um clique e fica por usuário', async ({ page }) =>
 });
 
 test('histórico da ficha mostra campo, valor antigo e novo, com autor', async ({ page }) => {
-  await entrarComo(page, /Carlos Eduardo/);
+  await entrarComo(page, /Rafael Monteiro/);
   await page.goto('/pessoas/clientes');
   await page.locator('.data-row', { hasText: 'ADM DO BRASIL LTDA' }).first().click();
   const ficha = page.locator('.ficha-painel');
@@ -56,7 +56,7 @@ test('histórico da ficha mostra campo, valor antigo e novo, com autor', async (
   await page.keyboard.press('Enter');
   await ficha.getByRole('tab', { name: /Histórico/ }).click();
   const item = ficha.locator('.ficha-historico > li').first();
-  await expect(item).toContainText('Carlos Eduardo');
+  await expect(item).toContainText('Rafael Monteiro');
   await expect(item).toContainText('Telefone');
   await expect(item.locator('del')).toHaveText('(11) 5185-3649');
   await expect(item.locator('ins')).toHaveText('(65) 3333-4444');
@@ -68,10 +68,10 @@ test('histórico da ficha mostra campo, valor antigo e novo, com autor', async (
 });
 
 test('barra de status mostra conexão, sessão e versão; páginas sem frase de efeito', async ({ page }) => {
-  await entrarComo(page, /Ana Souza/);
+  await entrarComo(page, /Bruno Carvalho/);
   const barra = page.getByRole('contentinfo', { name: 'Barra de status' });
   await expect(barra).toContainText('Dados neste navegador');
-  await expect(barra).toContainText('Ana Souza · Funcionário');
+  await expect(barra).toContainText('Bruno Carvalho · Funcionário');
   await page.goto('/pessoas/produtores');
   await expect(page.locator('.page-heading p:not(.page-heading-meta)')).toHaveCount(0);
 });

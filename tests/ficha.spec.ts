@@ -58,7 +58,7 @@ async function sair(page: Page, nome: RegExp) {
 const ficha = (page: Page) => page.locator('.ficha-painel');
 
 test('gerência: clicar no cliente abre a ficha com resumo e edição rápida por campo', async ({ page }) => {
-  await entrarComo(page, /Carlos Eduardo/);
+  await entrarComo(page, /Rafael Monteiro/);
   await page.goto('/pessoas/clientes');
   await page.locator('.data-row', { hasText: 'ADM DO BRASIL LTDA' }).first().click();
   await expect(ficha(page).getByRole('heading', { name: 'ADM DO BRASIL LTDA' })).toBeVisible();
@@ -84,7 +84,7 @@ test('gerência: clicar no cliente abre a ficha com resumo e edição rápida po
 });
 
 test('gerência: lápis da tabela abre a ficha inteira em edição e valida antes de salvar', async ({ page }) => {
-  await entrarComo(page, /Carlos Eduardo/);
+  await entrarComo(page, /Rafael Monteiro/);
   await page.goto('/financeiro/fornecedores');
   await page.locator('.edit-action').first().click();
   await expect(page.locator('#ficha-nome')).toBeVisible();
@@ -105,7 +105,7 @@ test('gerência: lápis da tabela abre a ficha inteira em edição e valida ante
 });
 
 test('funcionário: ficha de cliente só consulta; ficha de produtor edita', async ({ page }) => {
-  await entrarComo(page, /Ana Souza/);
+  await entrarComo(page, /Bruno Carvalho/);
   await page.goto('/pessoas/clientes');
   await page.locator('.data-row').first().click();
   await expect(ficha(page).getByTestId('ficha-somente-leitura')).toBeVisible();
@@ -124,7 +124,7 @@ test('funcionário: ficha de cliente só consulta; ficha de produtor edita', asy
 });
 
 test('gerência altera as permissões e o funcionário passa a editar clientes e ver fornecedores', async ({ page }) => {
-  await entrarComo(page, /Carlos Eduardo/);
+  await entrarComo(page, /Rafael Monteiro/);
   await page.goto('/configuracoes/usuarios');
   const editor = page.locator('.perm-editor');
   await expect(editor.getByRole('tab', { name: 'Funcionário' })).toHaveAttribute('aria-selected', 'true');
@@ -135,9 +135,9 @@ test('gerência altera as permissões e o funcionário passa a editar clientes e
   await expect(editor.getByText('Alterações não salvas')).toBeVisible();
   await editor.getByRole('button', { name: 'Salvar permissões' }).click();
   await expect(editor.getByText('Tudo salvo')).toBeVisible();
-  await sair(page, /Conta de Carlos/);
+  await sair(page, /Conta de Rafael/);
 
-  await entrarComo(page, /Ana Souza/);
+  await entrarComo(page, /Bruno Carvalho/);
   await expect(page.locator('.desktop-sidebar nav').getByRole('link', { name: 'Financeiro', exact: true })).toHaveCount(1);
   await page.goto('/financeiro/fornecedores');
   await expect(page.locator('main h1')).not.toHaveText('Acesso restrito');
@@ -149,10 +149,10 @@ test('gerência altera as permissões e o funcionário passa a editar clientes e
   await page.keyboard.press('Enter');
   await expect(ficha(page).locator('[data-campo="cidade"]')).toContainText('RONDONOPOLIS');
   await page.keyboard.press('Escape');
-  await sair(page, /Conta de Ana/);
+  await sair(page, /Conta de Bruno/);
 
   // Restaurar padrão devolve o funcionário à consulta.
-  await entrarComo(page, /Carlos Eduardo/);
+  await entrarComo(page, /Rafael Monteiro/);
   await page.goto('/configuracoes/usuarios');
   await page.locator('.perm-editor').getByRole('button', { name: 'Restaurar padrão' }).click();
   await page.getByRole('alertdialog').getByRole('button', { name: 'Restaurar' }).click();

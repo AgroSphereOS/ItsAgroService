@@ -122,7 +122,7 @@ export const INITIAL_USUARIOS: UsuarioRecord[] = [
   { id: '8', code: '116', nome: 'Alexandre Akira', email: 'alexandreakira.taso@adm.com', tipo: 'Cliente', vinculo: 'ADM DO BRASIL LTDA - MS', status: 'Ativo', ultimoAcesso: '02/10/2026' },
   { id: '9', code: '422', nome: 'Alexandre Guimaraes da Silva', email: 'alexandre.silva@bunge.com', tipo: 'Cliente', vinculo: 'BUNGE ALIMENTOS S/A - MS', status: 'Ativo', ultimoAcesso: '01/10/2026' },
   { id: '10', code: '229', nome: 'Alexia Thayna Rodrigues Barbosa', email: 'alexiathayna_rodriguesbarbosa@cargill.com', tipo: 'Cliente', vinculo: 'CARGILL AGRICOLA S A - PONTA GROSSA', status: 'Ativo', ultimoAcesso: '28/09/2026' },
-  { id: '11', code: '504', nome: 'Carlos Eduardo Cipriano', email: 'ccipriano097@gmail.com', tipo: 'Administrativo', vinculo: 'MATRIZ - SORRISO MT', status: 'Ativo', ultimoAcesso: 'Agora mesmo' },
+  { id: '11', code: '504', nome: 'Rafael Monteiro', email: 'rafael.monteiro@itsagro.com.br', tipo: 'Administrativo', vinculo: 'MATRIZ - SORRISO MT', status: 'Ativo', ultimoAcesso: 'Agora mesmo' },
   { id: '12', code: '618', nome: 'Lucas Henrique Silveira', email: 'lucas.silveira@itsagroservice.com.br', tipo: 'Operacional', vinculo: 'FOB MT1 - SORRISO', status: 'Ativo', ultimoAcesso: 'Hoje às 11:05' }
 ];
 

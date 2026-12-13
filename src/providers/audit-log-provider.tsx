@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { usuarioDaAuditoria } from '../services/audit-logger';
 import { AUDIT_CHAVE, aoMudarAuditoria, registrarAuditoria } from '../services/audit-logger';
 import { aplicarValorExterno } from '../hooks/use-persistent-state';
 import type { AuditLogRecord } from '../data/administracao-data';
@@ -64,7 +65,7 @@ export function AuditLogProvider({ children }: { children: ReactNode }) {
     // sincroniza, então o histórico permanece consistente entre origens.
     const reset: AuditLogRecord = {
       id: crypto.randomUUID(),
-      usuario: 'Carlos Eduardo',
+      usuario: usuarioDaAuditoria(),
       dataHora: new Date().toISOString(),
       acao: 'Histórico limpo',
       modulo: 'Auditoria',

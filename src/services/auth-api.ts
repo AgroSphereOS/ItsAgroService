@@ -150,8 +150,8 @@ export const DEMO_SENHA_PADRAO = 'demo1234';
 interface UsuarioDemo extends UsuarioGerenciado { senha: string }
 
 const SEMENTES_DEMO: UsuarioDemo[] = [
-  { id: 'demo-gerencia', email: 'gerencia@itsagro.com.br', nome: 'Carlos Eduardo', perfil: 'gerencia', empresa: null },
-  { id: 'demo-funcionario', email: 'ana.souza@itsagro.com.br', nome: 'Ana Souza', perfil: 'funcionario', empresa: null },
+  { id: 'demo-gerencia', email: 'gerencia@itsagro.com.br', nome: 'Rafael Monteiro', perfil: 'gerencia', empresa: null },
+  { id: 'demo-funcionario', email: 'bruno.carvalho@itsagro.com.br', nome: 'Bruno Carvalho', perfil: 'funcionario', empresa: null },
   { id: 'demo-cliente', email: 'logistica@brf.com.br', nome: 'Marcos Lima', perfil: 'cliente', empresa: 'BRF' },
 ].map((u) => ({
   ...u, perfil: u.perfil as Perfil, trocarSenha: false, ativo: true, senha: DEMO_SENHA_PADRAO,
