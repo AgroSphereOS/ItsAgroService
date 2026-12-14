@@ -1,5 +1,28 @@
 import { createHash, randomBytes, scrypt as scryptCb, timingSafeEqual } from 'node:crypto';
-import pg from 'pg';
+
+async function sqlNeon(query: string): Promise<Record<string, unknown>[]> {
+  const url = process.env.DATABASE_URL;
+  if (!url) throw new Error('DATABASE_URL missing');
+  const host = new URL(url).hostname;
+  const endpoint = `https://api.${host.slice(host.indexOf('.') + 1)}/sql`;
+  const resposta = await fetch(endpoint, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Neon-Connection-String': url,
+    },
+    body: JSON.stringify({ query, params: [] }),
+  });
+  if (!resposta.ok) throw new Error(`Neon HTTP ${resposta.status}`);
+  const dados = await resposta.json() as {
+    fields?: { name: string }[];
+    rows?: unknown[][];
+  };
+  const campos = dados.fields ?? [];
+  return (dados.rows ?? []).map((linha) =>
+    Object.fromEntries(campos.map((campo, indice) => [campo.name, linha[indice]])),
+  );
+}
 
 function lerCorpo(req: any): any {
   if (req.body && typeof req.body === 'object') return req.body;
@@ -61,16 +84,11 @@ export default async function handler(req: any, res: any) {
       return;
     }
 
-    const client = new pg.Client({
-      connectionString: process.env.DATABASE_URL,
-      ssl: { rejectUnauthorized: false },
-    });
-    await client.connect();
-    const consulta = await client.query(
-      'SELECT id, email, nome, perfil, empresa, trocar_senha, senha_hash, ativo FROM app_users WHERE email = $1 LIMIT 1',
-      [email],
+    const emailSql = email.replace(/'/g, "''");
+    const consulta = await sqlNeon(
+      `SELECT id, email, nome, perfil, empresa, trocar_senha, senha_hash, ativo FROM app_users WHERE email = '${emailSql}' LIMIT 1`,
     );
-    const linha = consulta.rows[0];
+    const linha = consulta[0];
     const senhaConfere = linha?.senha_hash
       ? await conferirSenha(senha, String(linha.senha_hash))
       : false;
@@ -93,13 +111,13 @@ export default async function handler(req: any, res: any) {
     const token = randomBytes(32).toString('base64url');
     const tokenHash = createHash('sha256').update(token).digest('hex');
     const expira = new Date(Date.now() + 12 * 60 * 60 * 1000).toISOString();
-    await client.query(
-      'INSERT INTO app_sessions (token_hash, user_id, expira_em) VALUES ($1, $2, $3)',
-      [tokenHash, usuario.id, expira],
+    const userIdSql = String(usuario.id).replace(/'/g, "''");
+    const tokenSql = tokenHash.replace(/'/g, "''");
+    await sqlNeon(
+      `INSERT INTO app_sessions (token_hash, user_id, expira_em) VALUES ('${tokenSql}', '${userIdSql}', '${expira}')`,
     );
-    await client.query('DELETE FROM app_sessions WHERE expira_em < NOW()');
-    await client.query('UPDATE app_users SET ultimo_acesso = NOW() WHERE id = $1', [usuario.id]);
-    await client.end();
+    await sqlNeon('DELETE FROM app_sessions WHERE expira_em < NOW()');
+    await sqlNeon(`UPDATE app_users SET ultimo_acesso = NOW() WHERE id = '${userIdSql}'`);
     res.setHeader('Set-Cookie', `its_session=${token}; Path=/; HttpOnly; SameSite=Lax; Secure; Max-Age=43200`);
     responder(res, 200, { ok: true, user: usuario });
   } catch {
