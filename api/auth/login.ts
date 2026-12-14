@@ -49,8 +49,10 @@ export default async function handler(req: any, res: any) {
     responder(res, 403, { ok: false, error: 'origem_invalida' });
     return;
   }
+  let etapa = 'config';
   try {
     if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL missing');
+    etapa = 'import';
     const { neon } = await import('@neondatabase/serverless');
     const sql = neon(process.env.DATABASE_URL);
     const corpo = lerCorpo(req);
@@ -62,9 +64,11 @@ export default async function handler(req: any, res: any) {
       return;
     }
 
+    etapa = 'consulta';
     const [linha] = await sql`
       SELECT id, email, nome, perfil, empresa, trocar_senha, senha_hash, ativo
       FROM app_users WHERE email = ${email} LIMIT 1`;
+    etapa = 'senha';
     const senhaConfere = linha?.senha_hash
       ? await conferirSenha(senha, linha.senha_hash)
       : false;
@@ -84,6 +88,7 @@ export default async function handler(req: any, res: any) {
       return;
     }
 
+    etapa = 'sessao';
     const token = randomBytes(32).toString('base64url');
     const tokenHash = createHash('sha256').update(token).digest('hex');
     const expira = new Date(Date.now() + 12 * 60 * 60 * 1000).toISOString();
@@ -95,6 +100,6 @@ export default async function handler(req: any, res: any) {
     res.setHeader('Set-Cookie', `its_session=${token}; Path=/; HttpOnly; SameSite=Lax; Secure; Max-Age=43200`);
     responder(res, 200, { ok: true, user: usuario });
   } catch {
-    responder(res, 503, { ok: false, error: 'indisponivel', message: 'Servidor indisponível. Tente novamente.' });
+    responder(res, 503, { ok: false, error: 'indisponivel', etapa });
   }
 }
