@@ -1,5 +1,5 @@
 import { createHash, randomBytes, scrypt as scryptCb, timingSafeEqual } from 'node:crypto';
-import { Client } from 'pg';
+import { neon } from '@neondatabase/serverless';
 
 function lerCorpo(req: any): any {
   if (req.body && typeof req.body === 'object') return req.body;
@@ -53,12 +53,7 @@ export default async function handler(req: any, res: any) {
   let etapa = 'config';
   try {
     if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL missing');
-    const client = new Client({
-      connectionString: process.env.DATABASE_URL,
-      ssl: { rejectUnauthorized: false },
-    });
-    etapa = 'conexao';
-    await client.connect();
+    const sql = neon(process.env.DATABASE_URL);
     const corpo = lerCorpo(req);
     const email = normalizarEmail(corpo.email);
     const senha = typeof corpo.senha === 'string' ? corpo.senha : '';
@@ -69,12 +64,10 @@ export default async function handler(req: any, res: any) {
     }
 
     etapa = 'consulta';
-    const consulta = await client.query(
-      `SELECT id, email, nome, perfil, empresa, trocar_senha, senha_hash, ativo
-       FROM app_users WHERE email = $1 LIMIT 1`,
-      [email],
-    );
-    const linha = consulta.rows[0];
+    const consulta = await sql`
+      SELECT id, email, nome, perfil, empresa, trocar_senha, senha_hash, ativo
+      FROM app_users WHERE email = ${email} LIMIT 1`;
+    const linha = consulta[0];
     const senhaConfere = linha?.senha_hash
       ? await conferirSenha(senha, String(linha.senha_hash))
       : false;
@@ -97,13 +90,11 @@ export default async function handler(req: any, res: any) {
     const token = randomBytes(32).toString('base64url');
     const tokenHash = createHash('sha256').update(token).digest('hex');
     const expira = new Date(Date.now() + 12 * 60 * 60 * 1000).toISOString();
-    await client.query(
-      `INSERT INTO app_sessions (token_hash, user_id, expira_em) VALUES ($1, $2, $3)`,
-      [tokenHash, usuario.id, expira],
-    );
-    await client.query(`DELETE FROM app_sessions WHERE expira_em < NOW()`);
-    await client.query(`UPDATE app_users SET ultimo_acesso = NOW() WHERE id = $1`, [usuario.id]);
-    await client.end();
+    await sql`
+      INSERT INTO app_sessions (token_hash, user_id, expira_em)
+      VALUES (${tokenHash}, ${usuario.id}, ${expira})`;
+    await sql`DELETE FROM app_sessions WHERE expira_em < NOW()`;
+    await sql`UPDATE app_users SET ultimo_acesso = NOW() WHERE id = ${usuario.id}`;
     res.setHeader('Set-Cookie', `its_session=${token}; Path=/; HttpOnly; SameSite=Lax; Secure; Max-Age=43200`);
     responder(res, 200, { ok: true, user: usuario });
   } catch {
