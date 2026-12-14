@@ -1,4 +1,6 @@
-import { neon, type NeonQueryFunction } from '@neondatabase/serverless';
+import type { NeonQueryFunction } from '@neondatabase/serverless';
+
+const { neon } = await import('@neondatabase/serverless');
 
 /**
  * Conexão compartilhada com o Neon (serverless).
