@@ -1,6 +1,17 @@
-import { getSql, isEntity, ENTITIES } from './_db';
-import { exigirUsuario, lerCorpo, responder } from './_auth';
+import { exigirUsuario, lerCorpo, neonSql, responder } from './_auth';
 import { ehSoAcrescimo, podeAcrescentarEntidade, podeEscreverEntidade, podeLerEntidade } from '../src/config/access';
+
+const ENTITIES = [
+  'users','clients','employees','roles','suppliers','producers','carriers','banks','asset_categories','brands','toll_tags',
+  'bank_accounts','expense_cards','expense_categories','payable_categories','payable_doc_types','goals',
+  'coordinations','supervisions','branches','service_locations','service_location_types','file_types','pending_types',
+  'products','product_types','seeds','services','audit_results','notifications','report_exports','recent_pages','activity_log',
+  'workspace_settings','theme','onboarding_steps','dashboard_widgets',
+] as const;
+type EntityName = typeof ENTITIES[number];
+function isEntity(value: unknown): value is EntityName {
+  return typeof value === 'string' && (ENTITIES as readonly string[]).includes(value);
+}
 
 interface WriteRow {
   entity: string;
@@ -63,7 +74,7 @@ export default async function handler(req: any, res: any) {
   try {
     const usuario = await exigirUsuario(req, res);
     if (!usuario) return;
-    const sql = await getSql();
+    const sql = neonSql;
     const legiveis = ENTITIES.filter((entidade) => podeLerEntidade(usuario.perfil, entidade));
 
     if (req.method === 'GET') {

@@ -1,5 +1,4 @@
-import { getSql } from './_db';
-import { exigirUsuario, lerCorpo, responder } from './_auth';
+import { exigirUsuario, lerCorpo, neonSql, responder } from './_auth';
 import { POLITICA_PADRAO, TODAS_TELAS, definirPoliticaAcesso, normalizarPolitica, politicaAcesso } from '../src/config/access';
 
 /**
@@ -27,7 +26,7 @@ export default async function handler(req: any, res: any) {
       const corpo = lerCorpo(req);
       const politica = normalizarPolitica(corpo.politica, TODAS_TELAS);
       if (!politica) return responder(res, 400, { ok: false, error: 'politica_invalida', message: 'Política em formato inválido.' });
-      const sql = await getSql();
+      const sql = neonSql;
       await sql`
         INSERT INTO app_access_policy (id, data, updated_at, updated_by)
         VALUES (1, ${JSON.stringify(politica)}::jsonb, NOW(), ${usuario.id})
@@ -39,7 +38,7 @@ export default async function handler(req: any, res: any) {
     if (req.method === 'DELETE') {
       const usuario = await exigirUsuario(req, res, ['gerencia']);
       if (!usuario) return;
-      const sql = await getSql();
+      const sql = neonSql;
       await sql`DELETE FROM app_access_policy WHERE id = 1`;
       definirPoliticaAcesso(POLITICA_PADRAO);
       return responder(res, 200, { ok: true, politica: POLITICA_PADRAO });

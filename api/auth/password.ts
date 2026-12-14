@@ -1,6 +1,5 @@
-import { getSql } from '../_db';
 import {
-  conferirSenha, encerrarSessoesDoUsuario, exigirUsuario, gerarHashSenha, lerCorpo, responder,
+  conferirSenha, encerrarSessoesDoUsuario, exigirUsuario, gerarHashSenha, lerCorpo, neonSql, responder,
   tokenDaRequisicao, validarSenhaNova,
 } from '../_auth';
 
@@ -29,7 +28,7 @@ export default async function handler(req: any, res: any) {
       return;
     }
 
-    const sql = await getSql();
+    const sql = neonSql;
     const [linha] = await sql`SELECT senha_hash FROM app_users WHERE id = ${usuario.id}`;
     if (!linha || !(await conferirSenha(senhaAtual, linha.senha_hash))) {
       responder(res, 400, { ok: false, error: 'senha_atual_incorreta', message: 'A senha atual está incorreta.' });

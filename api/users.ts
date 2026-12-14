@@ -1,7 +1,6 @@
 import { randomBytes, randomUUID } from 'node:crypto';
-import { getSql } from './_db';
 import {
-  encerrarSessoesDoUsuario, exigirUsuario, gerarHashSenha, lerCorpo, normalizarEmail, responder,
+  encerrarSessoesDoUsuario, exigirUsuario, gerarHashSenha, lerCorpo, neonSql, normalizarEmail, responder,
 } from './_auth';
 import { isPerfil, type Perfil } from '../src/config/access';
 
@@ -64,7 +63,7 @@ export default async function handler(req: any, res: any) {
   try {
     const gerente = await exigirUsuario(req, res, ['gerencia']);
     if (!gerente) return;
-    const sql = await getSql();
+    const sql = neonSql;
 
     if (req.method === 'GET') {
       const linhas = await sql`

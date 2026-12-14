@@ -1,6 +1,49 @@
 import { createHash, randomBytes, scrypt as scryptCb, timingSafeEqual, type BinaryLike, type ScryptOptions } from 'node:crypto';
-import { getSql } from './_db';
 import { POLITICA_PADRAO, TODAS_TELAS, definirPoliticaAcesso, isPerfil, normalizarPolitica, type Perfil } from '../src/config/access';
+
+function neonEndpoint(url: string): string {
+  const host = new URL(url).hostname;
+  const indice = host.indexOf('.');
+  if (indice < 0) throw new Error('Host Neon inválido.');
+  return `https://api.${host.slice(indice + 1)}/sql`;
+}
+
+export async function neonSql(strings: TemplateStringsArray, ...inserts: unknown[]): Promise<Record<string, unknown>[]> {
+  const url = process.env.DATABASE_URL;
+  if (!url) throw new Error('DATABASE_URL não configurada.');
+  let query = '';
+  const params: unknown[] = [];
+  for (let i = 0; i < strings.length; i += 1) {
+    query += strings[i];
+    if (i < inserts.length) {
+      const valor = inserts[i];
+      if (Array.isArray(valor)) {
+        params.push(`{${valor.map((item) => `"${String(item).replace(/"/g, '\\"')}"`).join(',')}}`);
+      } else if (valor instanceof Date) {
+        params.push(valor.toISOString());
+      } else {
+        params.push(valor);
+      }
+      query += `$${params.length}`;
+    }
+  }
+  const resposta = await fetch(neonEndpoint(url), {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Neon-Connection-String': url,
+      'Neon-Raw-Text-Output': 'true',
+      'Neon-Array-Mode': 'true',
+    },
+    body: JSON.stringify({ query, params }),
+  });
+  if (!resposta.ok) throw new Error(`Neon HTTP ${resposta.status}`);
+  const dados = await resposta.json() as { fields?: { name: string }[]; rows?: unknown[][] };
+  const campos = dados.fields ?? [];
+  return (dados.rows ?? []).map((linha) =>
+    Object.fromEntries(campos.map((campo, indice) => [campo.name, linha[indice]])),
+  );
+}
 
 /**
  * Autenticação do servidor.
@@ -153,7 +196,7 @@ export function responder(res: any, status: number, corpo: unknown) {
 /* ---------------------------- sessões ---------------------------- */
 
 export async function criarSessao(req: any, res: any, userId: string) {
-  const sql = await getSql();
+  const sql = neonSql;
   const token = randomBytes(32).toString('base64url');
   const expira = new Date(Date.now() + DURACAO_SESSAO_MS);
   await sql`INSERT INTO app_sessions (token_hash, user_id, expira_em) VALUES (${hashToken(token)}, ${userId}, ${expira.toISOString()})`;
@@ -165,14 +208,14 @@ export async function criarSessao(req: any, res: any, userId: string) {
 export async function encerrarSessao(req: any, res: any) {
   const token = lerCookies(req)[COOKIE_SESSAO];
   if (token) {
-    const sql = await getSql();
+    const sql = neonSql;
     await sql`DELETE FROM app_sessions WHERE token_hash = ${hashToken(token)}`;
   }
   res.setHeader('Set-Cookie', montarCookie('', 0, req));
 }
 
 export async function encerrarSessoesDoUsuario(userId: string, exceto?: string) {
-  const sql = await getSql();
+  const sql = neonSql;
   if (exceto) await sql`DELETE FROM app_sessions WHERE user_id = ${userId} AND token_hash <> ${hashToken(exceto)}`;
   else await sql`DELETE FROM app_sessions WHERE user_id = ${userId}`;
 }
@@ -197,7 +240,7 @@ export function linhaParaUsuario(linha: any): UsuarioSessao | null {
 export async function usuarioDaSessao(req: any): Promise<UsuarioSessao | null> {
   const token = tokenDaRequisicao(req);
   if (!token || token.length > 200) return null;
-  const sql = await getSql();
+  const sql = neonSql;
   const linhas = await sql`
     SELECT u.id, u.email, u.nome, u.perfil, u.empresa, u.trocar_senha
     FROM app_sessions s JOIN app_users u ON u.id = s.user_id
@@ -246,7 +289,7 @@ export async function exigirUsuario(
  */
 export async function carregarPoliticaAcesso() {
   try {
-    const sql = await getSql();
+    const sql = neonSql;
     const linhas = await sql`SELECT data FROM app_access_policy WHERE id = 1`;
     definirPoliticaAcesso(linhas[0] ? normalizarPolitica(linhas[0].data, TODAS_TELAS) ?? POLITICA_PADRAO : POLITICA_PADRAO);
   } catch {
