@@ -72,10 +72,8 @@ export default async function handler(req: any, res: any) {
     responder(res, 403, { ok: false, error: 'origem_invalida' });
     return;
   }
-  let etapa = 'config';
   try {
     if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL missing');
-    etapa = 'consulta';
     const corpo = lerCorpo(req);
     const email = normalizarEmail(corpo.email);
     const senha = typeof corpo.senha === 'string' ? corpo.senha : '';
@@ -85,12 +83,12 @@ export default async function handler(req: any, res: any) {
       return;
     }
 
+    const emailSql = email.replace(/'/g, "''");
     const consulta = await sqlNeon(
-      'SELECT id, email, nome, perfil, empresa, trocar_senha, senha_hash, ativo FROM app_users WHERE email = $1 LIMIT 1',
-      [email],
+      `SELECT id, email, nome, perfil, empresa, trocar_senha, senha_hash, ativo FROM app_users WHERE email = '${emailSql}' LIMIT 1`,
+      [],
     );
     const linha = consulta[0];
-    etapa = 'senha';
     const senhaConfere = linha?.senha_hash
       ? await conferirSenha(senha, String(linha.senha_hash))
       : false;
@@ -110,19 +108,20 @@ export default async function handler(req: any, res: any) {
       return;
     }
 
-    etapa = 'sessao';
     const token = randomBytes(32).toString('base64url');
     const tokenHash = createHash('sha256').update(token).digest('hex');
     const expira = new Date(Date.now() + 12 * 60 * 60 * 1000).toISOString();
+    const userIdSql = String(usuario.id).replace(/'/g, "''");
+    const tokenSql = tokenHash.replace(/'/g, "''");
     await sqlNeon(
-      'INSERT INTO app_sessions (token_hash, user_id, expira_em) VALUES ($1, $2, $3)',
-      [tokenHash, usuario.id, expira],
+      `INSERT INTO app_sessions (token_hash, user_id, expira_em) VALUES ('${tokenSql}', '${userIdSql}', '${expira}')`,
+      [],
     );
     await sqlNeon('DELETE FROM app_sessions WHERE expira_em < NOW()', []);
-    await sqlNeon('UPDATE app_users SET ultimo_acesso = NOW() WHERE id = $1', [usuario.id]);
+    await sqlNeon(`UPDATE app_users SET ultimo_acesso = NOW() WHERE id = '${userIdSql}'`, []);
     res.setHeader('Set-Cookie', `its_session=${token}; Path=/; HttpOnly; SameSite=Lax; Secure; Max-Age=43200`);
     responder(res, 200, { ok: true, user: usuario });
   } catch {
-    responder(res, 503, { ok: false, error: 'indisponivel', etapa });
+    responder(res, 503, { ok: false, error: 'indisponivel', message: 'Servidor indisponível. Tente novamente.' });
   }
 }
