@@ -120,11 +120,12 @@ export default async function handler(req: any, res: any) {
     await sqlNeon(`UPDATE app_users SET ultimo_acesso = NOW() WHERE id = '${userIdSql}'`);
     res.setHeader('Set-Cookie', `its_session=${token}; Path=/; HttpOnly; SameSite=Lax; Secure; Max-Age=43200`);
     responder(res, 200, { ok: true, user: usuario });
-  } catch {
+  } catch (erro) {
     responder(res, 503, {
       ok: false,
       error: 'indisponivel',
       message: 'Servidor indisponível. Tente novamente.',
+      detalhe: erro instanceof Error ? erro.message : 'erro_desconhecido',
     });
   }
 }
