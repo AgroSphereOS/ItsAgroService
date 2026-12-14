@@ -53,6 +53,7 @@ export default async function handler(req: any, res: any) {
   let etapa = 'config';
   try {
     if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL missing');
+    etapa = 'import';
     const sql = neon(process.env.DATABASE_URL);
     const corpo = lerCorpo(req);
     const email = normalizarEmail(corpo.email);
