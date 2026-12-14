@@ -99,6 +99,6 @@ export default async function handler(req: any, res: any) {
     res.setHeader('Set-Cookie', `its_session=${token}; Path=/; HttpOnly; SameSite=Lax; Secure; Max-Age=43200`);
     responder(res, 200, { ok: true, user: usuario });
   } catch {
-    responder(res, 503, { ok: false, error: 'indisponivel', etapa });
+    responder(res, 503, { ok: false, error: 'indisponivel', message: 'Servidor indisponível. Tente novamente.' });
   }
 }
