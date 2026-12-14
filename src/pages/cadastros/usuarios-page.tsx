@@ -11,9 +11,8 @@ import { authApi, ErroAuth, type UsuarioGerenciado } from '../../services/auth-a
 import {
   PERFIS, PERFIL_RESUMO, PERFIL_ROTULO, pertenceAoCliente, type Perfil,
 } from '../../config/access';
-import { LOCAIS_MAPA } from '../../data/gestao-data';
+import { usePainel } from '../../dados/dados';
 
-const EMPRESAS_SUGERIDAS = [...new Set(LOCAIS_MAPA.map((l) => l.cliente))].sort();
 function formatarData(iso: string | null) {
   if (!iso) return 'Nunca acessou';
   return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' }).format(new Date(iso));
@@ -31,6 +30,8 @@ interface Formulario {
 const VAZIO: Formulario = { nome: '', email: '', perfil: 'funcionario', empresa: '', ativo: true };
 
 export default function UsuariosPage() {
+  const { LOCAIS_MAPA } = usePainel();
+  const EMPRESAS_SUGERIDAS = useMemo(() => [...new Set(LOCAIS_MAPA.map((l) => l.cliente))].sort(), [LOCAIS_MAPA]);
   const eu = useUsuario();
   const { toast } = useToast();
   const [usuarios, setUsuarios] = useState<UsuarioGerenciado[]>([]);

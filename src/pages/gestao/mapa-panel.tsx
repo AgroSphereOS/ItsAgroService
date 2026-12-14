@@ -2,12 +2,15 @@ import { useMemo, useState } from 'react';
 import { CircleDot, Flag, Layers, MapPin, MousePointerClick, Package, ShieldAlert, Ship, TriangleAlert, Truck } from 'lucide-react';
 import { ChartCard } from '../../components/charts/charts';
 import { Button } from '../../components/ui/button';
-import { LOCAIS_MAPA, formatTon, type LocalEmbarqueMapa } from '../../data/gestao-data';
+import {
+  formatTon, type LocalEmbarqueMapa,
+} from '../../data/gestao-data';
 import { useLiveMetrics } from '../../hooks/use-live-metrics';
 import { COR_REGIAO, estadosBrasil, type EstadoBrasil, type RegiaoBrasil } from '../../data/mapa-ufs';
 import { cn } from '../../utils/cn';
 import { useAcesso } from '../../providers/auth-provider';
 import { qtd } from '../../utils/plural';
+import { usePainel } from '../../dados/dados';
 
 /* Projeção equiretangular calibrada nas malhas do IBGE. */
 const BOUNDS = { minLon: -74.2, maxLon: -33.4, minLat: -34.0, maxLat: 5.6 };
@@ -41,6 +44,7 @@ const REGIOES: RegiaoBrasil[] = ['Norte', 'Nordeste', 'Centro-Oeste', 'Sudeste',
 type FiltroStatus = 'todos' | LocalEmbarqueMapa['status'];
 
 export function MapaEmbarquePanel() {
+  const { LOCAIS_MAPA } = usePainel();
   const live = useLiveMetrics();
   const { escopoCliente } = useAcesso();
   // Cliente enxerga só as próprias ordens de serviço; os demais perfis, todas.

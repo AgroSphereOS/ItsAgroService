@@ -2,11 +2,6 @@ import { createContext, useCallback, useContext, type ReactNode } from 'react';
 import { usePersistentState } from '../hooks/use-persistent-state';
 import { useAuditLog } from './audit-log-provider';
 import {
-  INITIAL_CARTOES_DESPESA,
-  INITIAL_CONTAS_BANCARIAS,
-  INITIAL_METAS,
-  INITIAL_RUBRICAS_CONTA_PAGAR,
-  INITIAL_TIPOS_DOC_PAGAR,
   type CartaoDespesaRecord,
   type ContaBancariaRecord,
   type MetaMensalRecord,
@@ -14,6 +9,7 @@ import {
   type TipoDocumentoPagarRecord,
 } from '../data/administracao-data';
 import { qtd } from '../utils/plural';
+import { colecaoInicial } from '../dados/dados';
 
 type All =
   | ContaBancariaRecord[] | CartaoDespesaRecord[] | RubricaContaPagarRecord[]
@@ -45,16 +41,11 @@ const AdministracaoContext = createContext<AdministracaoContextValue | null>(nul
 
 export function AdministracaoProvider({ children }: { children: ReactNode }) {
   const { addLog } = useAuditLog();
-  const [contasBancarias, setContasBancarias] = usePersistentState<ContaBancariaRecord[]>(
-    'agrosphere.admin.contas', () => INITIAL_CONTAS_BANCARIAS, isData as (v: unknown) => v is ContaBancariaRecord[]);
-  const [cartoes, setCartoes] = usePersistentState<CartaoDespesaRecord[]>(
-    'agrosphere.admin.cartoes', () => INITIAL_CARTOES_DESPESA, isData as (v: unknown) => v is CartaoDespesaRecord[]);
-  const [rubricas, setRubricas] = usePersistentState<RubricaContaPagarRecord[]>(
-    'agrosphere.admin.rubricas', () => INITIAL_RUBRICAS_CONTA_PAGAR, isData as (v: unknown) => v is RubricaContaPagarRecord[]);
-  const [tiposDocumento] = usePersistentState<TipoDocumentoPagarRecord[]>(
-    'agrosphere.admin.tipos-doc', () => INITIAL_TIPOS_DOC_PAGAR, isData as (v: unknown) => v is TipoDocumentoPagarRecord[]);
-  const [metas, setMetas] = usePersistentState<MetaMensalRecord[]>(
-    'agrosphere.admin.metas', () => INITIAL_METAS, isData as (v: unknown) => v is MetaMensalRecord[]);
+  const [contasBancarias, setContasBancarias] = usePersistentState<ContaBancariaRecord[]>('agrosphere.admin.contas', () => colecaoInicial<ContaBancariaRecord>('bank_accounts'), isData as (v: unknown) => v is ContaBancariaRecord[]);
+  const [cartoes, setCartoes] = usePersistentState<CartaoDespesaRecord[]>('agrosphere.admin.cartoes', () => colecaoInicial<CartaoDespesaRecord>('expense_cards'), isData as (v: unknown) => v is CartaoDespesaRecord[]);
+  const [rubricas, setRubricas] = usePersistentState<RubricaContaPagarRecord[]>('agrosphere.admin.rubricas', () => colecaoInicial<RubricaContaPagarRecord>('payable_categories'), isData as (v: unknown) => v is RubricaContaPagarRecord[]);
+  const [tiposDocumento] = usePersistentState<TipoDocumentoPagarRecord[]>('agrosphere.admin.tipos-doc', () => colecaoInicial<TipoDocumentoPagarRecord>('payable_doc_types'), isData as (v: unknown) => v is TipoDocumentoPagarRecord[]);
+  const [metas, setMetas] = usePersistentState<MetaMensalRecord[]>('agrosphere.admin.metas', () => colecaoInicial<MetaMensalRecord>('goals'), isData as (v: unknown) => v is MetaMensalRecord[]);
 
   const saldoConsolidado = contasBancarias.reduce((acc, c) => acc + c.saldo, 0);
 

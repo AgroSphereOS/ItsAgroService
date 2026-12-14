@@ -4,7 +4,7 @@ import {
   PERFIS, nivelTela, pertenceAoCliente, podeAcrescentarEntidade, podeEscreverEntidade, podeLerEntidade,
   podeVerRelatorio,
 } from '../src/config/access';
-import { LOCAIS_MAPA } from '../src/data/gestao-data';
+import { LOCAIS_MAPA } from './semente';
 
 /* ---------------------- regras (sem navegador) ---------------------- */
 
@@ -121,7 +121,7 @@ test('gerência cria usuário com senha provisória e e-mail duplicado é recusa
 /* ------------------------- assistente (WhatsApp) ------------------------- */
 
 import { responder, extenso } from '../src/services/assistente';
-import { INITIAL_CONTAS_BANCARIAS } from '../src/data/administracao-data';
+import { INITIAL_CONTAS_BANCARIAS } from './semente';
 
 function contexto(perfil: 'gerencia' | 'funcionario' | 'cliente', empresa: string | null = null) {
   return {

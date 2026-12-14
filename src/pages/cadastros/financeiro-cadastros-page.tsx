@@ -24,28 +24,25 @@ import { DualPanel } from '../../components/ui/data-table/dual-panel';
 import { Modal } from '../../components/ui/modal';
 import { useToast } from '../../providers/toast-provider';
 import {
-  INITIAL_BANCOS,
-  INITIAL_FORNECEDORES,
-  INITIAL_CATEGORIAS_DESPESA,
-  INITIAL_TIPOS_DOCUMENTO_CAIXA,
-  INITIAL_TIPOS_DESPESAS_CAIXA,
   type BancoRecord,
   type FornecedorRecord,
   type CategoriaDespesaRecord,
   type TipoDocumentoCaixaRecord,
-  type TipoDespesaCaixaRecord
+  type TipoDespesaCaixaRecord,
 } from '../../data/cadastros-data';
 import type { ColumnDef } from '../../types/data-grid';
+import { colecaoInicial, useAuxiliares } from '../../dados/dados';
 
 type FinanceiroTab = 'bancos' | 'fornecedores' | 'caixa';
 
 export default function FinanceiroCadastrosPage({ view = 'bancos' }: { view?: FinanceiroTab }) {
   const tab = view;
-  const [bancos, setBancos] = usePersistentState<BancoRecord[]>('agrosphere.cadastros.bancos', INITIAL_BANCOS, isBanks);
-  const [fornecedores, setFornecedores] = usePersistentState<FornecedorRecord[]>('agrosphere.cadastros.fornecedores', INITIAL_FORNECEDORES, isSuppliers);
-  const [categoriasDespesa] = useState<CategoriaDespesaRecord[]>(INITIAL_CATEGORIAS_DESPESA);
-  const [tiposDoc] = useState<TipoDocumentoCaixaRecord[]>(INITIAL_TIPOS_DOCUMENTO_CAIXA);
-  const [tiposDespesa] = useState<TipoDespesaCaixaRecord[]>(INITIAL_TIPOS_DESPESAS_CAIXA);
+  const [bancos, setBancos] = usePersistentState<BancoRecord[]>('agrosphere.cadastros.bancos', () => colecaoInicial<BancoRecord>('banks'), isBanks);
+  const [fornecedores, setFornecedores] = usePersistentState<FornecedorRecord[]>('agrosphere.cadastros.fornecedores', () => colecaoInicial<FornecedorRecord>('suppliers'), isSuppliers);
+  const auxiliares = useAuxiliares();
+  const [categoriasDespesa] = useState<CategoriaDespesaRecord[]>(() => auxiliares.expense_categories as unknown as CategoriaDespesaRecord[]);
+  const [tiposDoc] = useState<TipoDocumentoCaixaRecord[]>(() => auxiliares.cash_doc_types as unknown as TipoDocumentoCaixaRecord[]);
+  const [tiposDespesa] = useState<TipoDespesaCaixaRecord[]>(() => auxiliares.cash_expense_types as unknown as TipoDespesaCaixaRecord[]);
 
   // Modals
   const [isAddBancoModal, setIsAddBancoModal] = useState(false);

@@ -1,9 +1,7 @@
 import { useMemo } from 'react';
-import {
-  COMPOSICAO_EFETIVO, COORDENACOES_PRODUCAO, LANCAMENTOS_DIARIOS, LOCAIS_MAPA, PRODUCAO_META,
-} from '../data/gestao-data';
 import { useAdministracao } from '../providers/administracao-provider';
 import { useOperacao } from '../providers/operacao-provider';
+import { usePainel } from '../dados/dados';
 
 /**
  * Indicadores derivados dos dados reais do workspace.
@@ -39,6 +37,7 @@ export interface LiveMetrics {
 }
 
 export function useLiveMetrics(): LiveMetrics {
+  const { LOCAIS_MAPA, COMPOSICAO_EFETIVO, COORDENACOES_PRODUCAO, LANCAMENTOS_DIARIOS, PRODUCAO_META } = usePainel();
   const { contasBancarias, cartoes, rubricas, metas, saldoConsolidado } = useAdministracao();
   const { tagsPedagio, servicos, sementes } = useOperacao();
 

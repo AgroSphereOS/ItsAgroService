@@ -4,10 +4,10 @@ import { AreaChart, BarChartH, ChartCard } from '../../components/charts/charts'
 import { Button } from '../../components/ui/button';
 import { usePersistentState } from '../../hooks/use-persistent-state';
 import {
-  CONTAS_RESUMO, FATURAMENTO_INDICADORES, ORDEM_SERVICO_RESUMO, RANKING_PRODUCAO,
-  SERIE_ANUAL, formatCompacto, formatMoeda, formatTon,
+  formatCompacto, formatMoeda, formatTon,
 } from '../../data/gestao-data';
 import { cn } from '../../utils/cn';
+import { usePainel } from '../../dados/dados';
 
 type WidgetId = 'producao-anual' | 'faturamento' | 'contas' | 'ordem-servico' | 'ranking';
 
@@ -24,6 +24,7 @@ const isWidgetList = (v: unknown): v is WidgetId[] =>
   Array.isArray(v) && v.every((i) => typeof i === 'string' && TODOS.includes(i as WidgetId));
 
 export function DashboardsPanel() {
+  const { CONTAS_RESUMO, FATURAMENTO_INDICADORES, ORDEM_SERVICO_RESUMO, RANKING_PRODUCAO, SERIE_ANUAL } = usePainel();
   const [ativos, setAtivos] = usePersistentState<WidgetId[]>('agrosphere.gestao.widgets', () => TODOS, isWidgetList);
   const [menuAberto, setMenuAberto] = useState(false);
 

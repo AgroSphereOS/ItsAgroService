@@ -1,5 +1,5 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": { "lib": ["ES2022"], "types": ["node"] },
-  "include": ["api", "src/config/access.ts", "src/types/platform.ts"]
+  "include": ["api", "src/config/access.ts", "src/config/dados-acesso.ts", "src/types/platform.ts"]
 }

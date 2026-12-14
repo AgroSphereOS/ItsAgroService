@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import { useOperacao } from '../../providers/operacao-provider';
 import { qtd } from '../../utils/plural';
 import { usePersistentState } from '../../hooks/use-persistent-state';
 import { isRoles, isEmployees } from '../../data/cadastros-validation';
@@ -15,19 +16,18 @@ import { DataTable } from '../../components/ui/data-table/data-table';
 import { Modal } from '../../components/ui/modal';
 import { useToast } from '../../providers/toast-provider';
 import {
-  INITIAL_CARGOS,
-  INITIAL_FUNCIONARIOS,
   type CargoRecord,
-  type FuncionarioRecord
+  type FuncionarioRecord,
 } from '../../data/cadastros-data';
 import type { ColumnDef, TableFilterConfig } from '../../types/data-grid';
+import { colecaoInicial } from '../../dados/dados';
 
 type EquipeTab = 'funcionarios' | 'cargos';
 
 export default function EquipePage({ view = 'funcionarios' }: { view?: EquipeTab }) {
   const tab = view;
-  const [funcionarios, setFuncionarios] = usePersistentState<FuncionarioRecord[]>('agrosphere.cadastros.funcionarios', INITIAL_FUNCIONARIOS, isEmployees);
-  const [cargos, setCargos] = usePersistentState<CargoRecord[]>('agrosphere.cadastros.cargos', INITIAL_CARGOS, isRoles);
+  const [funcionarios, setFuncionarios] = usePersistentState<FuncionarioRecord[]>('agrosphere.cadastros.funcionarios', () => colecaoInicial<FuncionarioRecord>('employees'), isEmployees);
+  const [cargos, setCargos] = usePersistentState<CargoRecord[]>('agrosphere.cadastros.cargos', () => colecaoInicial<CargoRecord>('roles'), isRoles);
 
   // Modals
   const [isAddFuncionarioModal, setIsAddFuncionarioModal] = useState(false);
@@ -37,7 +37,12 @@ export default function EquipePage({ view = 'funcionarios' }: { view?: EquipeTab
   const [fNome, setFNome] = useState('');
   const [fCpf, setFCpf] = useState('');
   const [fCargo, setFCargo] = useState('CLASSIFICADOR I');
-  const [fSupervisao, setFSupervisao] = useState('SORRISO MT');
+  const { supervisoes } = useOperacao();
+  // Postos vêm das supervisões cadastradas (e dos já usados pela equipe), não do código.
+  const postos = useMemo(() => [...new Set([
+    ...supervisoes.map((s) => s.nome), ...funcionarios.map((f) => f.supervisao),
+  ].filter(Boolean))].sort(), [supervisoes, funcionarios]);
+  const [fSupervisao, setFSupervisao] = useState('');
   const [fTipo, setFTipo] = useState<'Efetivo' | 'Intermitente' | 'Diarista'>('Efetivo');
 
   // Cargo form
@@ -95,7 +100,7 @@ export default function EquipePage({ view = 'funcionarios' }: { view?: EquipeTab
       nome: fNome.trim().toUpperCase(),
       cpf: fCpf.trim(),
       cargo: fCargo,
-      supervisao: fSupervisao,
+      supervisao: fSupervisao || postos[0] || '',
       admissao: new Intl.DateTimeFormat('pt-BR').format(new Date()),
       tipoContrato: fTipo,
       situacao: 'Ativo'
@@ -350,7 +355,7 @@ export default function EquipePage({ view = 'funcionarios' }: { view?: EquipeTab
             <input
               id="f-nome"
               data-autofocus
-              placeholder="Ex.: Marcelo Gallo"
+              placeholder="Ex.: João da Silva"
               value={fNome}
               onChange={(e) => setFNome(e.target.value)}
               required
@@ -401,16 +406,10 @@ export default function EquipePage({ view = 'funcionarios' }: { view?: EquipeTab
               <label htmlFor="f-supervisao">Posto de Supervisão</label>
               <select
                 id="f-supervisao"
-                value={fSupervisao}
+                value={fSupervisao || postos[0] || ''}
                 onChange={(e) => setFSupervisao(e.target.value)}
               >
-                <option value="SORRISO MT">SORRISO MT</option>
-                <option value="SINOP MT">SINOP MT</option>
-                <option value="NOVA MUTUM MT">NOVA MUTUM MT</option>
-                <option value="RIO VERDE GO">RIO VERDE GO</option>
-                <option value="PASSO FUNDO RS">PASSO FUNDO RS</option>
-                <option value="CASCAVEL PR">CASCAVEL PR</option>
-                <option value="LONDRINA PR">LONDRINA PR</option>
+                {postos.map((posto) => <option key={posto} value={posto}>{posto}</option>)}
               </select>
             </div>
           </div>

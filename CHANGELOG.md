@@ -10,6 +10,28 @@ O projeto segue [versionamento semântico](https://semver.org/lang/pt-BR/):
 
 A versão vem do `package.json` e aparece no rodapé do sistema e na tela de login.
 
+## [1.1.0] — 2026-12-14
+
+### Segurança
+- Os cadastros e os painéis saíram do código do site e passaram a morar no banco. Antes, qualquer
+  pessoa conseguia baixar pelo navegador os clientes, as ordens de serviço e os nomes de
+  colaboradores, mesmo sem login.
+- Nova rota `/api/dados`, que entrega os painéis já recortados no servidor:
+  - um conjunto só vai para quem pode abrir a tela que o usa;
+  - o Cliente recebe só as ordens da própria empresa.
+- Os usuários de demonstração e o arquivo de dados só entram no build com `VITE_AUTH_MODE=demo`.
+
+### Adicionado
+- Migração `0004_dados.sql`, com a tabela `app_dados`.
+- `npm run db:importar`, que carrega `db/dados/semente.json` no banco. Pode ser repetido sem
+  sobrescrever edições.
+- A lista de postos de supervisão da tela de Equipe agora vem das supervisões cadastradas.
+
+### Atualização (para quem já usa a 1.0.0)
+1. `npm run db:migrate`
+2. `npm run db:importar`
+3. Fazer o deploy.
+
 ## [1.0.0] — 2026-12-14
 
 Primeira versão pronta para produção.

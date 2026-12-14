@@ -1,4 +1,4 @@
-# Revisão de segurança — v1.0.0 (14/12/2026)
+# Revisão de segurança — v1.1.0 (14/12/2026)
 
 Escopo: código do site (`src/`), API (`api/`), scripts de banco (`db/`),
 configuração do Vercel, dependências e histórico git deste pacote.
@@ -10,8 +10,9 @@ configuração do Vercel, dependências e histórico git deste pacote.
 | Chaves e senhas no código | Nenhuma encontrada |
 | Chaves e senhas no histórico git | Nenhuma encontrada; o `.env` nunca foi versionado |
 | Banco exposto no navegador | Não. A `DATABASE_URL` só existe na API e não aparece no build |
+| Dados de clientes no JavaScript do site | Não. Vêm do banco, recortados por perfil |
 | Dependências (`npm audit`) | 0 vulnerabilidades (antes eram 4, sendo 3 altas) |
-| Testes da API | 61 passando (7 novos para as correções abaixo) |
+| Testes da API | 73 passando |
 | Testes do site | 99 passando |
 
 ## Corrigido nesta versão
@@ -40,18 +41,31 @@ configuração do Vercel, dependências e histórico git deste pacote.
 - A exportação CSV neutraliza fórmulas (`=`, `+`, `@`).
 - Não há `dangerouslySetInnerHTML`, `eval` nem `innerHTML` no código.
 
-## Pendente: precisa de decisão
+## v1.1.0: dados fora do código
 
-**Dados de exemplo dentro do JavaScript do site.** Os arquivos em `src/data/`
-(clientes com CNPJ, e-mail e telefone; ordens de serviço do mapa com o nome de
-cada cliente) vão junto no build. Qualquer pessoa que abra o site, mesmo sem
-login, consegue baixar esses dados pelo navegador. Isso também fura o escopo do
-perfil Cliente: a tela filtra as ordens, mas o arquivo tem todas.
+Antes, os cadastros (clientes com CNPJ, e-mail e telefone) e os painéis (ordens
+de serviço de todos os clientes, produção, desempenho, nomes de colaboradores)
+estavam escritos no JavaScript do site. Qualquer pessoa, mesmo sem login,
+conseguia baixá-los, e um cliente conseguia ver as ordens dos outros.
 
-- Se esses dados forem fictícios, não há risco.
-- Se forem reais, eles precisam sair do código e passar a vir do banco, pela
-  API, que já filtra por perfil. Isso envolve um script que importe os dados
-  atuais para o Neon e o build de produção sem esses arquivos.
+Agora:
+
+- **Banco.** Os dados moram no Neon: os cadastros na tabela `records`, os
+  painéis em `app_dados`. A importação é feita por `npm run db:importar`.
+- **`/api/dados`.** A rota exige login e recorta os dados no servidor:
+  - um conjunto só é entregue a quem pode abrir a tela que o usa;
+  - o Cliente recebe só as ordens da própria empresa;
+  - um conjunto novo, sem regra definida, nunca é entregue.
+- **Build de produção.** Não contém nenhum dado nem os usuários de
+  demonstração. Isso foi conferido texto a texto contra o arquivo de dados.
+- **Modo demo.** O arquivo de dados só entra no build quando
+  `VITE_AUTH_MODE=demo`, e esse build é bloqueado no deploy de produção.
+- **Testes.** Os testes da API cobrem o recorte por perfil. Também houve um
+  teste de ponta a ponta: um cliente BRF navegou no build de produção e
+  nenhuma resposta trouxe nome de outro cliente.
+
+**Atenção:** `db/dados/semente.json` contém os dados reais. Ele não vai para o
+site, mas está no repositório. Mantenha o repositório do GitHub **privado**.
 
 ## Recomendações para o deploy
 

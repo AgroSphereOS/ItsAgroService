@@ -11,6 +11,7 @@ import { OperacaoProvider } from './providers/operacao-provider';
 import { NavigationProvider } from './providers/navigation-provider';
 import { AuthProvider, useAuth } from './providers/auth-provider';
 import { RealtimeSync } from './services/realtime-sync';
+import { DadosProvider } from './dados/dados';
 import { AUTH_MODE } from './services/auth-api';
 import { AppShell } from './components/layout/app-shell';
 import { ErrorBoundary } from './components/error-boundary';
@@ -43,7 +44,8 @@ function AreaAutenticada() {
   if (usuario.trocarSenha) return <PrimeiroAcessoPage />;
 
   // `key` remonta os provedores ao trocar de usuário: nada da sessão anterior fica em memória.
-  return <NotificationProvider key={usuario.id}>
+  return <DadosProvider key={usuario.id} perfil={usuario.perfil} empresa={usuario.empresa} demo={AUTH_MODE === 'demo'}>
+  <NotificationProvider>
     <AuditLogProvider>
       <AdministracaoProvider>
         <OperacaoProvider>
@@ -64,7 +66,8 @@ function AreaAutenticada() {
         </OperacaoProvider>
       </AdministracaoProvider>
     </AuditLogProvider>
-  </NotificationProvider>;
+  </NotificationProvider>
+  </DadosProvider>;
 }
 
 export default function App() {

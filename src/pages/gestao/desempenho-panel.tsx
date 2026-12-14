@@ -2,12 +2,10 @@ import { CheckCircle2, Clock, Flag, Gauge, Lock, ShieldAlert, Timer, TriangleAle
 import { ChartCard, ColumnChart, DonutChart, Sparkline } from '../../components/charts/charts';
 import { DataTable } from '../../components/ui/data-table/data-table';
 import {
-  CHECKIN_DISTRIBUICAO, COLABORADORES_ATENCAO, DESEMPENHO_KPIS, INDICES_DESEMPENHO,
-  RANKING_BLOQUEIOS, SERIE_BLOQUEIOS_DIA, SERIE_CONFIABILIDADE, SERIE_PROATIVIDADE,
-  SERIE_REGULARIDADE, formatPercent,
-  type AtencaoColaboradorRow, type RankingBloqueioItem,
+  formatPercent, type AtencaoColaboradorRow, type RankingBloqueioItem,
 } from '../../data/gestao-data';
 import type { ColumnDef } from '../../types/data-grid';
+import { usePainel } from '../../dados/dados';
 
 const ICONES_KPI = {
   dk1: CheckCircle2, dk2: Clock, dk3: TriangleAlert,
@@ -17,6 +15,7 @@ const ICONES_KPI = {
 const MESES_CURTOS = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
 
 export function DesempenhoPanel() {
+  const { COLABORADORES_ATENCAO, CHECKIN_DISTRIBUICAO, DESEMPENHO_KPIS, INDICES_DESEMPENHO, RANKING_BLOQUEIOS, SERIE_BLOQUEIOS_DIA, SERIE_CONFIABILIDADE, SERIE_PROATIVIDADE, SERIE_REGULARIDADE } = usePainel();
   const colunasAtencao: ColumnDef<AtencaoColaboradorRow>[] = [
     {
       key: 'funcionario', header: 'Colaborador',

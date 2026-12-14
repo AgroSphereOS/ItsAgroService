@@ -2,12 +2,13 @@ import { Clock, FileCheck2, FileWarning, Layers, Link2, Package, RefreshCcw, Tim
 import { BarChartH, ChartCard, ColumnChart } from '../../components/charts/charts';
 import { DataTable } from '../../components/ui/data-table/data-table';
 import {
-  ATENDENTES_INTEGRA, CARGAS_POR_COORDENACAO, CARGAS_POR_HORA, CARGAS_POR_SUPERVISAO,
-  INTEGRA_RESUMO, formatTon, type AtendenteIntegraRow,
+  formatTon, type AtendenteIntegraRow,
 } from '../../data/gestao-data';
 import type { ColumnDef } from '../../types/data-grid';
+import { usePainel } from '../../dados/dados';
 
 export function IntegraGestaoPanel() {
+  const { ATENDENTES_INTEGRA, CARGAS_POR_COORDENACAO, CARGAS_POR_HORA, CARGAS_POR_SUPERVISAO, INTEGRA_RESUMO } = usePainel();
   const volumeKpis = [
     { rotulo: 'Tons classificadas', valor: `${formatTon(INTEGRA_RESUMO.tonsClassificadas)} t`, destaque: true },
     { rotulo: 'Total de cargas', valor: String(INTEGRA_RESUMO.totalCargas) },

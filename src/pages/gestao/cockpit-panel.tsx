@@ -8,16 +8,15 @@ import { Tooltip } from '../../components/ui/tooltip';
 import { useToast } from '../../providers/toast-provider';
 import { useLiveMetrics } from '../../hooks/use-live-metrics';
 import {
-  CARGOS_MATRIZ, COMPOSICAO_EFETIVO, COORDENACOES_PRODUCAO,
-  LANCAMENTOS_DIARIOS, MATRIZ_COLABORADORES, PRODUCAO_META,
-  TOTAL_LANCAMENTOS, formatPercent, formatTon,
-  type CoordenacaoProducaoRow, type LancamentoDiarioRow, type MatrizColaboradoresRow,
+  formatPercent, formatTon, type CoordenacaoProducaoRow, type LancamentoDiarioRow, type MatrizColaboradoresRow,
 } from '../../data/gestao-data';
 import type { ColumnDef } from '../../types/data-grid';
+import { usePainel } from '../../dados/dados';
 
 type VisaoMatriz = 'coordenacao' | 'supervisao';
 
 export function CockpitPanel() {
+  const { CARGOS_MATRIZ, COMPOSICAO_EFETIVO, COORDENACOES_PRODUCAO, LANCAMENTOS_DIARIOS, MATRIZ_COLABORADORES, PRODUCAO_META, TOTAL_LANCAMENTOS } = usePainel();
   const { toast } = useToast();
   const live = useLiveMetrics();
   const [visao, setVisao] = useState<VisaoMatriz>('coordenacao');

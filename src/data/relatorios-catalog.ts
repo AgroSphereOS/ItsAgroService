@@ -2,10 +2,7 @@ import {
   Banknote, ClipboardList, CreditCard, FileChartColumn, Gauge, History, MapPinned, Scale, Target, Tag, Truck, Users,
   type LucideIcon,
 } from 'lucide-react';
-import {
-  CARGOS_MATRIZ, COLABORADORES_ATENCAO, COORDENACOES_PRODUCAO, FATURAMENTO_INDICADORES,
-  LANCAMENTOS_DIARIOS, LOCAIS_MAPA, MATRIZ_COLABORADORES, RANKING_BLOQUEIOS, SERIE_ANUAL,
-} from './gestao-data';
+import type { Painel } from '../dados/dados';
 import type { AuditLogRecord, CartaoDespesaRecord, ContaBancariaRecord, MetaMensalRecord, RubricaContaPagarRecord } from './administracao-data';
 import type { LocalServicoRecord, TagPedagioRecord } from './operacao-data';
 
@@ -40,6 +37,8 @@ export interface FontesRelatorio {
   tags: TagPedagioRecord[];
   locais: LocalServicoRecord[];
   logs: AuditLogRecord[];
+  /** Dados dos painéis, já recortados para o perfil pelo servidor. */
+  painel: Painel;
 }
 
 /* ------------------------- FORMATAÇÃO ---------------------------- */
@@ -66,6 +65,10 @@ export function formatarValorCsv(valor: string | number): string {
 /* ------------------------- CATÁLOGO ------------------------------ */
 
 export function construirCatalogo(fontes: FontesRelatorio): RelatorioDef[] {
+  const {
+    CARGOS_MATRIZ, COLABORADORES_ATENCAO, COORDENACOES_PRODUCAO, FATURAMENTO_INDICADORES,
+    LANCAMENTOS_DIARIOS, LOCAIS_MAPA, MATRIZ_COLABORADORES, RANKING_BLOQUEIOS, SERIE_ANUAL,
+  } = fontes.painel;
   return [
     {
       id: 'producao-coordenacao',

@@ -12,9 +12,10 @@ import { useAdministracao } from '../providers/administracao-provider';
 import { useAuditLog } from '../providers/audit-log-provider';
 import { useLiveMetrics } from '../hooks/use-live-metrics';
 import {
-  COLABORADORES_ATENCAO, LOCAIS_MAPA, formatMoeda, formatPercent, formatTon, type LocalEmbarqueMapa,
+  formatMoeda, formatPercent, formatTon, type LocalEmbarqueMapa,
 } from '../data/gestao-data';
 import { cn } from '../utils/cn';
+import { usePainel } from '../dados/dados';
 
 /* ------------------------------ peças ------------------------------ */
 
@@ -121,6 +122,7 @@ function Atalhos({ acoes }: { acoes: Acao[] }) {
 /* ------------------------------ perfis ------------------------------ */
 
 function InicioGerencia() {
+  const { LOCAIS_MAPA, COLABORADORES_ATENCAO } = usePainel();
   const live = useLiveMetrics();
   const { contasBancarias } = useAdministracao();
   const { logs } = useAuditLog();
@@ -176,6 +178,7 @@ function InicioGerencia() {
 }
 
 function InicioFuncionario() {
+  const { LOCAIS_MAPA } = usePainel();
   const live = useLiveMetrics();
   const pendentes = LOCAIS_MAPA.filter((l) => l.status === 'Com alerta' || l.status === 'Sem check-in');
   return <>
@@ -207,6 +210,7 @@ function InicioFuncionario() {
 }
 
 function InicioCliente() {
+  const { LOCAIS_MAPA } = usePainel();
   const { escopoCliente, usuario } = useAcesso();
   const minhas = useMemo(() => (escopoCliente ? LOCAIS_MAPA.filter((l) => escopoCliente(l.cliente)) : []), [escopoCliente]);
   const conta = (status: LocalEmbarqueMapa['status']) => minhas.filter((l) => l.status === status).length;

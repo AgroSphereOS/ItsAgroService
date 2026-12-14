@@ -2,17 +2,24 @@ import { createContext, useCallback, useContext, type ReactNode } from 'react';
 import { usePersistentState } from '../hooks/use-persistent-state';
 import { useAuditLog } from './audit-log-provider';
 import {
-  INITIAL_COORDENACOES, INITIAL_LOCAIS_SERVICO, INITIAL_PRODUTORES, INITIAL_PRODUTOS,
-  INITIAL_RESULTADOS_AUDITORIA, INITIAL_SEMENTES_RESTRITIVAS, INITIAL_SERVICOS,
-  INITIAL_SUPERVISOES, INITIAL_TAGS_PEDAGIO, INITIAL_TIPOS_ARQUIVO, INITIAL_TIPOS_LOCAL,
-  INITIAL_TIPOS_PENDENCIA, INITIAL_TIPOS_PRODUTO, INITIAL_TRANSPORTADORAS, INITIAL_VINCULOS,
-  type CoordenacaoRecord, type LocalServicoRecord, type ProdutoRecord, type ProdutorRecord,
-  type ResultadoAuditoriaRecord, type SementeRestritivaRecord, type ServicoRecord,
-  type SupervisaoRecord, type TagPedagioRecord, type TipoArquivoIntegraRecord,
-  type TipoLocalRecord, type TipoPendenciaIntegraRecord, type TipoProdutoRecord,
-  type TransportadoraRecord, type VinculoRecord,
+  type CoordenacaoRecord,
+  type LocalServicoRecord,
+  type ProdutoRecord,
+  type ProdutorRecord,
+  type ResultadoAuditoriaRecord,
+  type SementeRestritivaRecord,
+  type ServicoRecord,
+  type SupervisaoRecord,
+  type TagPedagioRecord,
+  type TipoArquivoIntegraRecord,
+  type TipoLocalRecord,
+  type TipoPendenciaIntegraRecord,
+  type TipoProdutoRecord,
+  type TransportadoraRecord,
+  type VinculoRecord,
 } from '../data/operacao-data';
 import { qtd } from '../utils/plural';
+import { colecaoInicial } from '../dados/dados';
 
 const isArr = <T,>(v: unknown): v is T[] => Array.isArray(v);
 
@@ -61,21 +68,21 @@ const OperacaoContext = createContext<OperacaoContextValue | null>(null);
 
 export function OperacaoProvider({ children }: { children: ReactNode }) {
   const { addLog } = useAuditLog();
-  const [coordenacoes, setCoordenacoes] = usePersistentState<CoordenacaoRecord[]>('agrosphere.op.coordenacoes', () => INITIAL_COORDENACOES, isArr);
-  const [supervisoes, setSupervisoes] = usePersistentState<SupervisaoRecord[]>('agrosphere.op.supervisoes', () => INITIAL_SUPERVISOES, isArr);
-  const [vinculos, setVinculos] = usePersistentState<VinculoRecord[]>('agrosphere.op.vinculos', () => INITIAL_VINCULOS, isArr);
-  const [tiposLocal, setTiposLocal] = usePersistentState<TipoLocalRecord[]>('agrosphere.op.tipos-local', () => INITIAL_TIPOS_LOCAL, isArr);
-  const [locaisServico, setLocais] = usePersistentState<LocalServicoRecord[]>('agrosphere.op.locais', () => INITIAL_LOCAIS_SERVICO, isArr);
-  const [tiposArquivo, setTiposArquivo] = usePersistentState<TipoArquivoIntegraRecord[]>('agrosphere.op.tipos-arquivo', () => INITIAL_TIPOS_ARQUIVO, isArr);
-  const [tiposPendencia, setTiposPendencia] = usePersistentState<TipoPendenciaIntegraRecord[]>('agrosphere.op.tipos-pendencia', () => INITIAL_TIPOS_PENDENCIA, isArr);
-  const [produtores, setProdutores] = usePersistentState<ProdutorRecord[]>('agrosphere.op.produtores', () => INITIAL_PRODUTORES, isArr);
-  const [produtos, setProdutos] = usePersistentState<ProdutoRecord[]>('agrosphere.op.produtos', () => INITIAL_PRODUTOS, isArr);
-  const [tiposProduto, setTiposProduto] = usePersistentState<TipoProdutoRecord[]>('agrosphere.op.tipos-produto', () => INITIAL_TIPOS_PRODUTO, isArr);
-  const [transportadoras, setTransportadoras] = usePersistentState<TransportadoraRecord[]>('agrosphere.op.transportadoras', () => INITIAL_TRANSPORTADORAS, isArr);
-  const [resultadosAuditoria, setResultados] = usePersistentState<ResultadoAuditoriaRecord[]>('agrosphere.op.resultados', () => INITIAL_RESULTADOS_AUDITORIA, isArr);
-  const [sementes, setSementes] = usePersistentState<SementeRestritivaRecord[]>('agrosphere.op.sementes', () => INITIAL_SEMENTES_RESTRITIVAS, isArr);
-  const [servicos, setServicos] = usePersistentState<ServicoRecord[]>('agrosphere.op.servicos', () => INITIAL_SERVICOS, isArr);
-  const [tagsPedagio, setTagsPedagio] = usePersistentState<TagPedagioRecord[]>('agrosphere.op.tags', () => INITIAL_TAGS_PEDAGIO, isArr);
+  const [coordenacoes, setCoordenacoes] = usePersistentState<CoordenacaoRecord[]>('agrosphere.op.coordenacoes', () => colecaoInicial<CoordenacaoRecord>('coordinations'), isArr);
+  const [supervisoes, setSupervisoes] = usePersistentState<SupervisaoRecord[]>('agrosphere.op.supervisoes', () => colecaoInicial<SupervisaoRecord>('supervisions'), isArr);
+  const [vinculos, setVinculos] = usePersistentState<VinculoRecord[]>('agrosphere.op.vinculos', () => colecaoInicial<VinculoRecord>('branches'), isArr);
+  const [tiposLocal, setTiposLocal] = usePersistentState<TipoLocalRecord[]>('agrosphere.op.tipos-local', () => colecaoInicial<TipoLocalRecord>('service_location_types'), isArr);
+  const [locaisServico, setLocais] = usePersistentState<LocalServicoRecord[]>('agrosphere.op.locais', () => colecaoInicial<LocalServicoRecord>('service_locations'), isArr);
+  const [tiposArquivo, setTiposArquivo] = usePersistentState<TipoArquivoIntegraRecord[]>('agrosphere.op.tipos-arquivo', () => colecaoInicial<TipoArquivoIntegraRecord>('file_types'), isArr);
+  const [tiposPendencia, setTiposPendencia] = usePersistentState<TipoPendenciaIntegraRecord[]>('agrosphere.op.tipos-pendencia', () => colecaoInicial<TipoPendenciaIntegraRecord>('pending_types'), isArr);
+  const [produtores, setProdutores] = usePersistentState<ProdutorRecord[]>('agrosphere.op.produtores', () => colecaoInicial<ProdutorRecord>('producers'), isArr);
+  const [produtos, setProdutos] = usePersistentState<ProdutoRecord[]>('agrosphere.op.produtos', () => colecaoInicial<ProdutoRecord>('products'), isArr);
+  const [tiposProduto, setTiposProduto] = usePersistentState<TipoProdutoRecord[]>('agrosphere.op.tipos-produto', () => colecaoInicial<TipoProdutoRecord>('product_types'), isArr);
+  const [transportadoras, setTransportadoras] = usePersistentState<TransportadoraRecord[]>('agrosphere.op.transportadoras', () => colecaoInicial<TransportadoraRecord>('carriers'), isArr);
+  const [resultadosAuditoria, setResultados] = usePersistentState<ResultadoAuditoriaRecord[]>('agrosphere.op.resultados', () => colecaoInicial<ResultadoAuditoriaRecord>('audit_results'), isArr);
+  const [sementes, setSementes] = usePersistentState<SementeRestritivaRecord[]>('agrosphere.op.sementes', () => colecaoInicial<SementeRestritivaRecord>('seeds'), isArr);
+  const [servicos, setServicos] = usePersistentState<ServicoRecord[]>('agrosphere.op.servicos', () => colecaoInicial<ServicoRecord>('services'), isArr);
+  const [tagsPedagio, setTagsPedagio] = usePersistentState<TagPedagioRecord[]>('agrosphere.op.tags', () => colecaoInicial<TagPedagioRecord>('toll_tags'), isArr);
 
   const addLocalServico = useCallback((item: Omit<LocalServicoRecord, 'id'>) => {
     setLocais((c) => [{ ...item, id: crypto.randomUUID() }, ...c]);

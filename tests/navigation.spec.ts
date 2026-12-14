@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { allRoutes, workAreas, routeFor } from '../src/config/navigation';
 import { legacyHubs, resolveLegacyDestination } from '../src/config/legacy-routes';
 import { estadosBrasil } from '../src/data/mapa-ufs';
-import { LOCAIS_MAPA } from '../src/data/gestao-data';
+import { LOCAIS_MAPA } from './semente';
 
 // Os testes de navegação rodam como Gerência (acesso total) no modo demonstração.
 test.beforeEach(async ({ page }) => {

@@ -727,7 +727,7 @@ export function TransportadorasPanel() {
       footer={<><Button variant="secondary" onClick={() => setIsOpen(false)}>Cancelar</Button><Button type="submit" form="transp-form">Salvar</Button></>}>
       <form id="transp-form" onSubmit={submit} className="generic-form">
         <div className="form-group"><label htmlFor="tn">Razão social</label>
-          <input id="tn" data-autofocus value={nome} onChange={(e) => setNome(e.target.value)} placeholder="Ex: TRANSPORTES SORRISO LTDA" required /></div>
+          <input id="tn" data-autofocus value={nome} onChange={(e) => setNome(e.target.value)} placeholder="Ex: TRANSPORTADORA EXEMPLO LTDA" required /></div>
         <div className="form-group"><label htmlFor="tc">CNPJ</label>
           <input id="tc" value={cnpj} onChange={(e) => setCnpj(maskCnpj(e.target.value))} placeholder="00.000.000/0000-00" required /></div>
         <div className="form-row">

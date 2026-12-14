@@ -25,6 +25,8 @@ export default defineConfig(({ mode }) => {
 
   return {
     define: {
+      // Modo demo: só nele os dados de exemplo (db/dados/semente.json) entram no build.
+      __DEMO__: JSON.stringify(env.VITE_AUTH_MODE === "demo"),
       __APP_VERSION__: JSON.stringify(JSON.parse(readFileSync(path.join(__dirname, "package.json"), "utf8")).version),
     },
     plugins: [react(), tailwindcss(), ...(arquivoUnico ? [viteSingleFile()] : [])],

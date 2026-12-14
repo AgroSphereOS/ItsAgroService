@@ -9,8 +9,9 @@ import { useAdministracao } from '../providers/administracao-provider';
 import { useOperacao } from '../providers/operacao-provider';
 import { usePersistentState } from '../hooks/use-persistent-state';
 import { useLiveMetrics } from '../hooks/use-live-metrics';
-import { LOCAIS_MAPA } from '../data/gestao-data';
-import { INITIAL_CLIENTES, type ClienteRecord } from '../data/cadastros-data';
+import {
+  type ClienteRecord,
+} from '../data/cadastros-data';
 import { isClients } from '../data/cadastros-validation';
 import { PERFIL_ROTULO } from '../config/access';
 import { allRoutes } from '../config/navigation';
@@ -18,6 +19,8 @@ import {
   TELEFONES_DEMO, duracaoFala, exemplosDoPerfil, responder, type ContextoAssistente, type RespostaAssistente,
 } from '../services/assistente';
 import { cn } from '../utils/cn';
+import { usePainel } from '../dados/dados';
+import { colecaoInicial } from '../dados/dados';
 
 /* ------------------------------------------------------------------ */
 
@@ -104,10 +107,11 @@ function BolhaAudio({ mensagem, tocando, progresso, aoTocar }: {
 /* ------------------------------------------------------------------ */
 
 export default function AssistentePage() {
+  const { LOCAIS_MAPA } = usePainel();
   const usuario = useUsuario();
   const { contasBancarias, cartoes, metas } = useAdministracao();
   const { produtores, transportadoras, locaisServico } = useOperacao();
-  const [clientes] = usePersistentState<ClienteRecord[]>('agrosphere.cadastros.clientes', INITIAL_CLIENTES, isClients);
+  const [clientes] = usePersistentState<ClienteRecord[]>('agrosphere.cadastros.clientes', () => colecaoInicial<ClienteRecord>('clients'), isClients);
   const live = useLiveMetrics();
 
   const [mensagens, setMensagens] = useState<Mensagem[]>([]);

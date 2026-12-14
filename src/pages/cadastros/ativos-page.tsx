@@ -15,16 +15,15 @@ import { DataTable } from '../../components/ui/data-table/data-table';
 import { Modal } from '../../components/ui/modal';
 import { useToast } from '../../providers/toast-provider';
 import {
-  INITIAL_CATEGORIAS_ATIVOS,
-  INITIAL_MARCAS_ATIVOS,
   type CategoriaAtivoRecord,
-  type MarcaAtivoRecord
+  type MarcaAtivoRecord,
 } from '../../data/cadastros-data';
 import type { ColumnDef } from '../../types/data-grid';
+import { colecaoInicial } from '../../dados/dados';
 
 export default function AtivosPage() {
-  const [categorias, setCategorias] = usePersistentState<CategoriaAtivoRecord[]>('agrosphere.cadastros.categorias-ativos', INITIAL_CATEGORIAS_ATIVOS, isAssetCategories);
-  const [marcas, setMarcas] = usePersistentState<MarcaAtivoRecord[]>('agrosphere.cadastros.marcas', INITIAL_MARCAS_ATIVOS, isBrands);
+  const [categorias, setCategorias] = usePersistentState<CategoriaAtivoRecord[]>('agrosphere.cadastros.categorias-ativos', () => colecaoInicial<CategoriaAtivoRecord>('asset_categories'), isAssetCategories);
+  const [marcas, setMarcas] = usePersistentState<MarcaAtivoRecord[]>('agrosphere.cadastros.marcas', () => colecaoInicial<MarcaAtivoRecord>('brands'), isBrands);
   const [selectedCategoria, setSelectedCategoria] = useState<CategoriaAtivoRecord | null>(null);
 
   // Modals

@@ -57,6 +57,22 @@ Tabelas no banco: records
 Banco pronto.
 ```
 
+### 3.1 Importar os dados
+
+Os cadastros e os painéis (mapa de ordens, produção, desempenho) não ficam
+mais no código do site: moram no banco e cada perfil recebe só o que pode
+ver. Para carregar os dados iniciais de `db/dados/semente.json`:
+
+```bash
+npm run db:importar
+```
+
+- Pode rodar de novo sem medo: cadastros que já existem no banco não são
+  sobrescritos.
+- Para atualizar só os painéis depois de editar o JSON:
+  `npm run db:importar -- --so-painel`.
+- Depois crie o primeiro acesso: `npm run db:gerente -- seu@email.com "Seu Nome"`.
+
 ## 4. Rodar localmente
 
 Apenas o site (a sincronização fica em modo local, sem `/api`):

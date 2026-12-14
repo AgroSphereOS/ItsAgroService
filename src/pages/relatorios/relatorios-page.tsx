@@ -24,6 +24,7 @@ import { cn } from '../../utils/cn';
 import { useAcesso } from '../../providers/auth-provider';
 import { podeVerRelatorio } from '../../config/access';
 import { qtd } from '../../utils/plural';
+import { usePainel } from '../../dados/dados';
 
 interface ExportacaoRegistro {
   id: string;
@@ -110,6 +111,7 @@ export default function RelatoriosPage() {
   );
 
   const { perfil, escopoCliente } = useAcesso();
+  const painel = usePainel();
   const catalogoCompleto = useMemo(() => construirCatalogo({
     contas: admin.contasBancarias,
     cartoes: admin.cartoes,
@@ -118,7 +120,8 @@ export default function RelatoriosPage() {
     tags: operacao.tagsPedagio,
     locais: operacao.locaisServico,
     logs,
-  }), [admin.contasBancarias, admin.cartoes, admin.rubricas, admin.metas, operacao.tagsPedagio, operacao.locaisServico, logs]);
+    painel,
+  }), [painel, admin.contasBancarias, admin.cartoes, admin.rubricas, admin.metas, operacao.tagsPedagio, operacao.locaisServico, logs]);
 
   // Só os relatórios do perfil; para o cliente, só as linhas da própria empresa.
   const catalogo = useMemo(() => catalogoCompleto

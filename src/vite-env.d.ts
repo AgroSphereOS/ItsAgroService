@@ -16,3 +16,6 @@ interface ImportMeta {
 
 /** Versão do package.json, injetada pelo Vite. */
 declare const __APP_VERSION__: string;
+
+/** `true` só no build com VITE_AUTH_MODE=demo. */
+declare const __DEMO__: boolean;

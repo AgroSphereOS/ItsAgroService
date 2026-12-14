@@ -13,14 +13,17 @@ import { Tabs, type TabItem } from '../../components/ui/tabs';
 import { DataTable } from '../../components/ui/data-table/data-table';
 import { Modal } from '../../components/ui/modal';
 import { useToast } from '../../providers/toast-provider';
-import { INITIAL_CLIENTES, type ClienteRecord } from '../../data/cadastros-data';
+import {
+  type ClienteRecord,
+} from '../../data/cadastros-data';
 import { findDuplicateDocument, formatDocument } from '../../utils/document-validation';
 import type { ColumnDef, TableFilterConfig } from '../../types/data-grid';
+import { colecaoInicial } from '../../dados/dados';
 
 type NivelTab = 'Todos' | 'Nacional' | 'Regional' | 'Final';
 
 export default function ClientesPage() {
-  const [clientes, setClientes] = usePersistentState<ClienteRecord[]>('agrosphere.cadastros.clientes', INITIAL_CLIENTES, isClients);
+  const [clientes, setClientes] = usePersistentState<ClienteRecord[]>('agrosphere.cadastros.clientes', () => colecaoInicial<ClienteRecord>('clients'), isClients);
   const [params, setParams] = useSearchParams();
   const nivel = params.get('nivel');
   const activeTab: NivelTab = nivel === 'Nacional' || nivel === 'Regional' || nivel === 'Final' ? nivel : 'Todos';
