@@ -148,7 +148,7 @@ export default async function handler(req: any, res: any) {
         }
         const ids = spec.ids.filter(isValidId).slice(0, 2000);
         const [{ max }] = await sql`SELECT MAX(updated_at) AS max FROM records WHERE entity = ${spec.entity}`;
-        const serverMax = max ? new Date(max).getTime() : 0;
+        const serverMax = max ? new Date(String(max)).getTime() : 0;
         if (serverMax > new Date(spec.knownServerTime).getTime()) {
           skipped.push(spec.entity);
           continue;

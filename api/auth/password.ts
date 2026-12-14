@@ -30,7 +30,7 @@ export default async function handler(req: any, res: any) {
 
     const sql = neonSql;
     const [linha] = await sql`SELECT senha_hash FROM app_users WHERE id = ${usuario.id}`;
-    if (!linha || !(await conferirSenha(senhaAtual, linha.senha_hash))) {
+    if (!linha || !(await conferirSenha(senhaAtual, String(linha.senha_hash)))) {
       responder(res, 400, { ok: false, error: 'senha_atual_incorreta', message: 'A senha atual está incorreta.' });
       return;
     }

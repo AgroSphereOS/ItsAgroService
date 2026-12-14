@@ -132,7 +132,7 @@ export default async function handler(req: any, res: any) {
       const deixaDeSerGerente = atual.perfil === 'gerencia' && atual.ativo && (perfil !== 'gerencia' || !ativo);
       if (deixaDeSerGerente) {
         const [{ total }] = await sql`SELECT COUNT(*)::int AS total FROM app_users WHERE perfil = 'gerencia' AND ativo = TRUE`;
-        if (total <= 1) {
+        if (Number(total) <= 1) {
           responder(res, 400, { ok: false, error: 'ultimo_gerente', message: 'O sistema precisa de pelo menos uma Gerência ativa.' });
           return;
         }
