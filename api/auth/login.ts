@@ -50,12 +50,14 @@ export default async function handler(req: any, res: any) {
     responder(res, 403, { ok: false, error: 'origem_invalida' });
     return;
   }
+  let etapa = 'config';
   try {
     if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL missing');
     const client = new Client({
       connectionString: process.env.DATABASE_URL,
       ssl: { rejectUnauthorized: false },
     });
+    etapa = 'conexao';
     await client.connect();
     const corpo = lerCorpo(req);
     const email = normalizarEmail(corpo.email);
@@ -66,6 +68,7 @@ export default async function handler(req: any, res: any) {
       return;
     }
 
+    etapa = 'consulta';
     const consulta = await client.query(
       `SELECT id, email, nome, perfil, empresa, trocar_senha, senha_hash, ativo
        FROM app_users WHERE email = $1 LIMIT 1`,
@@ -104,6 +107,6 @@ export default async function handler(req: any, res: any) {
     res.setHeader('Set-Cookie', `its_session=${token}; Path=/; HttpOnly; SameSite=Lax; Secure; Max-Age=43200`);
     responder(res, 200, { ok: true, user: usuario });
   } catch {
-    responder(res, 503, { ok: false, error: 'indisponivel' });
+    responder(res, 503, { ok: false, error: 'indisponivel', etapa });
   }
 }
