@@ -1,4 +1,5 @@
 import { createHash, randomBytes, scrypt as scryptCb, timingSafeEqual } from 'node:crypto';
+import { getSql } from '../_db';
 
 function lerCorpo(req: any): any {
   if (req.body && typeof req.body === 'object') return req.body;
@@ -51,8 +52,7 @@ export default async function handler(req: any, res: any) {
   }
   try {
     if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL missing');
-    const { neon } = await import('@neondatabase/serverless');
-    const sql = neon(process.env.DATABASE_URL);
+    const sql = await getSql();
     const corpo = lerCorpo(req);
     const email = normalizarEmail(corpo.email);
     const senha = typeof corpo.senha === 'string' ? corpo.senha : '';
