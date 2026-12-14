@@ -50,10 +50,8 @@ export default async function handler(req: any, res: any) {
     responder(res, 403, { ok: false, error: 'origem_invalida' });
     return;
   }
-  let etapa = 'config';
   try {
     if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL missing');
-    etapa = 'import';
     const sql = neon(process.env.DATABASE_URL);
     const corpo = lerCorpo(req);
     const email = normalizarEmail(corpo.email);
@@ -64,7 +62,6 @@ export default async function handler(req: any, res: any) {
       return;
     }
 
-    etapa = 'consulta';
     const consulta = await sql`
       SELECT id, email, nome, perfil, empresa, trocar_senha, senha_hash, ativo
       FROM app_users WHERE email = ${email} LIMIT 1`;
