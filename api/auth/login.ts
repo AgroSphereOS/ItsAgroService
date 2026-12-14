@@ -137,7 +137,7 @@ export default async function handler(req: any, res: any) {
       ok: false,
       error: 'indisponivel',
       etapa,
-      detalhe: detalhe === 'Invalid JSON' ? 'Resposta do banco não é JSON' : detalhe,
+      detalhe,
     });
   }
 }
