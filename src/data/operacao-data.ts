@@ -343,10 +343,3 @@ export function maskPhone(v: string): string {
   return d.replace(/^(\d{2})(\d)/, '($1) $2').replace(/(\d{5})(\d{1,4})$/, '$1-$2');
 }
 
-export function detectDocType(v: string): 'CPF' | 'CNPJ' {
-  return v.replace(/\D/g, '').length > 11 ? 'CNPJ' : 'CPF';
-}
-
-export function normalizeDoc(v: string): string {
-  return v.replace(/\D/g, '');
-}

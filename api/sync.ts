@@ -26,7 +26,20 @@ function isValidId(id: unknown): id is string {
 }
 
 function isValidDate(value: unknown): value is string {
-  return typeof value === 'string' && !Number.isNaN(Date.parse(value));
+  return typeof value === 'string' && value.length <= 40 && !Number.isNaN(Date.parse(value));
+}
+
+/** Tamanho máximo de um registro (JSON), para ninguém encher o banco com uma linha só. */
+const MAX_BYTES_REGISTRO = 64 * 1024;
+
+/**
+ * Data de alteração enviada pelo cliente, limitada ao relógio do servidor.
+ * Sem isso, um registro datado no futuro venceria qualquer edição seguinte
+ * e travaria as exclusões daquela entidade.
+ */
+function dataLimitada(valor: string): string {
+  const agora = Date.now();
+  return new Date(Math.min(Date.parse(valor), agora)).toISOString();
 }
 
 /**
@@ -88,7 +101,9 @@ export default async function handler(req: any, res: any) {
 
       for (const w of writes.slice(0, 2000)) {
         if (!w || !isEntity(w.entity) || !isValidId(w.id) || !isValidDate(w.updatedAt)) continue;
-        if (!w.data || typeof w.data !== 'object') continue;
+        if (!w.data || typeof w.data !== 'object' || Array.isArray(w.data)) continue;
+        const json = JSON.stringify(w.data);
+        if (json.length > MAX_BYTES_REGISTRO) { denied += 1; continue; }
 
         if (ehSoAcrescimo(w.entity)) {
           if (!podeAcrescentarEntidade(usuario.perfil, w.entity)) { denied += 1; continue; }
@@ -104,7 +119,7 @@ export default async function handler(req: any, res: any) {
         if (!podeEscreverEntidade(usuario.perfil, w.entity)) { denied += 1; continue; }
         await sql`
           INSERT INTO records (entity, id, data, updated_at)
-          VALUES (${w.entity}, ${w.id}, ${JSON.stringify(w.data)}::jsonb, ${w.updatedAt})
+          VALUES (${w.entity}, ${w.id}, ${json}::jsonb, ${dataLimitada(w.updatedAt)})
           ON CONFLICT (entity, id) DO UPDATE SET
             data = CASE WHEN EXCLUDED.updated_at > records.updated_at THEN EXCLUDED.data ELSE records.data END,
             updated_at = GREATEST(records.updated_at, EXCLUDED.updated_at)`;
@@ -127,8 +142,8 @@ export default async function handler(req: any, res: any) {
           skipped.push(spec.entity);
           continue;
         }
-        const result = await sql`DELETE FROM records WHERE entity = ${spec.entity} AND NOT (id = ANY(${ids}))`;
-        deleted += Number(result.length ?? 0);
+        const result = await sql`DELETE FROM records WHERE entity = ${spec.entity} AND NOT (id = ANY(${ids})) RETURNING id`;
+        deleted += result.length;
       }
 
       responder(res, 200, { serverTime: new Date().toISOString(), applied, deleted, skipped, denied });

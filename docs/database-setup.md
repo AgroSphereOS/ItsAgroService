@@ -33,7 +33,7 @@ cp .env.example .env
 Edite o `.env` e confirme estas linhas:
 
 ```bash
-DATABASE_URL=postgresql://neondb_owner:SUA_SENHA@ep-bold-truth-b5gok9qx-pooler.c-7.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require
+DATABASE_URL=postgresql://USUARIO:SENHA@ep-SEU-PROJETO-pooler.REGIAO.aws.neon.tech/neondb?sslmode=require&channel_binding=require
 VITE_SYNC_ENABLED=true
 VITE_SYNC_INTERVAL_MS=5000
 ```

@@ -1,6 +1,6 @@
 import type {
   BancoRecord, CargoRecord, CategoriaAtivoRecord, ClienteRecord,
-  FornecedorRecord, FuncionarioRecord, MarcaAtivoRecord, UsuarioRecord,
+  FornecedorRecord, FuncionarioRecord, MarcaAtivoRecord,
 } from './cadastros-data';
 
 type Shape = Record<string, 'string' | 'number' | 'boolean'>;
@@ -35,11 +35,6 @@ export const isEmployees = collection<FuncionarioRecord>((item): item is Funcion
 export const isClients = collection<ClienteRecord>((item): item is ClienteRecord =>
   hasShape(item, { id: 'string', code: 'string', razaoSocial: 'string', cnpj: 'string', email: 'string', telefone: 'string', cidade: 'string', uf: 'string' })
   && ['Nacional', 'Regional', 'Final'].includes(String(item.nivel)) && ['Ativo', 'Inativo'].includes(String(item.status)));
-
-export const isUsers = collection<UsuarioRecord>((item): item is UsuarioRecord =>
-  hasShape(item, { id: 'string', code: 'string', nome: 'string', email: 'string', vinculo: 'string' })
-  && ['Administrativo', 'Cliente', 'Operacional'].includes(String(item.tipo))
-  && ['Ativo', 'Inativo', 'Pendente'].includes(String(item.status)));
 
 export const isAssetCategories = collection<CategoriaAtivoRecord>((item): item is CategoriaAtivoRecord =>
   hasShape(item, { id: 'string', nome: 'string', totalAtivos: 'number' })

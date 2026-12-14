@@ -111,11 +111,6 @@ export function removerDaColecao(chave: string, ids: string[], auditoria?: Entra
   return aplicarNaColecao(chave, (lista) => lista.filter((item) => !conjunto.has(String(item.id))), auditoria);
 }
 
-/** O perfil logado pode alterar esta coleção agora? */
-export function podeAlterarColecao(chave: string): boolean {
-  return !guardaEscrita || guardaEscrita(chave);
-}
-
 function obterCanal(): BroadcastChannel | null {
   if (canal) return canal;
   if (typeof BroadcastChannel === 'undefined') return null;

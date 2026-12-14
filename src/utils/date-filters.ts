@@ -77,11 +77,6 @@ export function shortDate(value: unknown): string {
   return data ? new Intl.DateTimeFormat('pt-BR').format(data) : '—';
 }
 
-export function longDateTime(value: unknown): string {
-  const data = parseRecordDate(value);
-  return data ? new Intl.DateTimeFormat('pt-BR', { dateStyle: 'medium', timeStyle: 'short' }).format(data) : '—';
-}
-
 export function periodHasValue(period: PeriodKey, start: string, end: string): boolean {
   return period !== 'all' && !(period === 'custom' && !start && !end);
 }

@@ -8,7 +8,6 @@ import { useEffect, useRef, useState } from 'react';
  * de sincronização, permitindo mostrar sempre a atualização mais recente.
  */
 
-const RELOGIO_CANAL = 'agrosphere.relogio';
 const DADOS_CANAL = 'agrosphere.dados';
 
 let canalDados: BroadcastChannel | null = null;
@@ -116,31 +115,3 @@ export function contextoTempo(agora: number, carimpo: number): string {
   return `h\u00e1 ${horas} h`;
 }
 
-/* -------------------- persistência reativa --------------------- */
-
-const cacheEstado = new Map<string, unknown>();
-const ouvintesEstado = new Map<string, Set<() => void>>();
-let canalEstado: BroadcastChannel | null = null;
-
-function obterCanalEstado(): BroadcastChannel | null {
-  if (canalEstado) return canalEstado;
-  if (typeof BroadcastChannel === 'undefined') return null;
-  try {
-    canalEstado = new BroadcastChannel(RELOGIO_CANAL);
-    return canalEstado;
-  } catch {
-    return null;
-  }
-}
-
-export function publicarEstado<T>(chave: string, valor: T) {
-  cacheEstado.set(chave, valor);
-  ouvintesEstado.get(chave)?.forEach((ouvinte) => ouvinte());
-  try {
-    localStorage.setItem(chave, JSON.stringify(valor));
-  } catch {
-    // O workspace continua utilizável sem armazenamento persistente.
-  }
-  obterCanalEstado()?.postMessage({ chave, valor });
-  publicarAlteracao();
-}

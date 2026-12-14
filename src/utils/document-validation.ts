@@ -64,11 +64,6 @@ export function isValidCnpj(value: string): boolean {
   return calc(12) === numbers[12] && calc(13) === numbers[13];
 }
 
-export function isValidDocument(value: string): boolean {
-  const digits = onlyDigits(value);
-  return digits.length === 11 ? isValidCpf(digits) : isValidCnpj(digits);
-}
-
 export interface DuplicateCheckInput<T> {
   /** Lista de registros existentes. */
   items: readonly T[];

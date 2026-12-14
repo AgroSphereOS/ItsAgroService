@@ -153,3 +153,11 @@ com resolução de conflitos (last-write-wins) e exclusões com concorrência
 otimista. Sem API acessível, opera 100% local. Tutorial completo de ponta
 a ponta (VS Code → Neon → GitHub → Vercel em `itsagroservice.vercel.app`):
 `docs/database-setup.md`.
+
+## Versões e segurança
+
+- Versão atual: veja `package.json`. O histórico de mudanças fica no `CHANGELOG.md`.
+- Revisão de segurança da versão atual: `docs/seguranca.md`.
+- Antes de cada deploy: `npm run check` (tipos, `npm audit` e build).
+- Para lançar uma versão nova: atualize o `CHANGELOG.md`, rode `npm version patch|minor|major`
+  e depois `git push --follow-tags`.

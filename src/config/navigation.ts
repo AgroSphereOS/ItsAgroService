@@ -7,7 +7,8 @@ import {
 import type { LucideIcon } from 'lucide-react';
 import type { NavigationPage, ScreenId, WorkArea, WorkAreaId } from '../types/platform';
 
-export const PLATFORM_VERSION = '0.5.0';
+/** Versão do sistema, lida do package.json no build. */
+export const PLATFORM_VERSION = typeof __APP_VERSION__ === 'string' ? __APP_VERSION__ : 'dev';
 export const CLIENT_NAME = "IT'S AgroService";
 export const CLIENT_TAGLINE = 'Gest\u00e3o de inspe\u00e7\u00f5es e opera\u00e7\u00f5es agroindustriais';
 export const DEVELOPER_NAME = "AgroSphere'OS";

@@ -88,7 +88,12 @@ function lerCookies(req: any): Record<string, string> {
   for (const parte of cabecalho.split(';')) {
     const indice = parte.indexOf('=');
     if (indice < 0) continue;
-    cookies[parte.slice(0, indice).trim()] = decodeURIComponent(parte.slice(indice + 1).trim());
+    const bruto = parte.slice(indice + 1).trim();
+    try {
+      cookies[parte.slice(0, indice).trim()] = decodeURIComponent(bruto);
+    } catch {
+      // Cookie malformado (ex.: "%" solto) é ignorado em vez de derrubar a requisição.
+    }
   }
   return cookies;
 }
@@ -98,9 +103,16 @@ function ehLocal(req: any): boolean {
   return /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(host);
 }
 
+/**
+ * IP do cliente para o limite de tentativas de login.
+ * No Vercel, `x-real-ip` é preenchido pela própria plataforma e não pode ser
+ * forjado pelo navegador; `x-forwarded-for` só entra como reserva.
+ */
 export function ipDaRequisicao(req: any): string {
+  const real = String(req.headers?.['x-real-ip'] ?? '').trim();
+  if (real) return real.slice(0, 64);
   const encaminhado = String(req.headers?.['x-forwarded-for'] ?? '').split(',')[0].trim();
-  return encaminhado || String(req.socket?.remoteAddress ?? 'desconhecido');
+  return (encaminhado || String(req.socket?.remoteAddress ?? 'desconhecido')).slice(0, 64);
 }
 
 function montarCookie(valor: string, maxAgeSegundos: number, req: any): string {
@@ -122,6 +134,8 @@ function montarCookie(valor: string, maxAgeSegundos: number, req: any): string {
 export function origemConfiavel(req: any): boolean {
   const metodo = String(req.method ?? 'GET').toUpperCase();
   if (metodo === 'GET' || metodo === 'HEAD') return true;
+  // Navegadores atuais dizem de onde veio a requisição; outro site é recusado direto.
+  if (String(req.headers?.['sec-fetch-site'] ?? '') === 'cross-site') return false;
   const origem = req.headers?.origin;
   if (!origem) return true;
   try {

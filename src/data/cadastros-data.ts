@@ -111,21 +111,6 @@ export interface TipoDespesaCaixaRecord {
  * SEED DATA: Base fiel aos prints do usuário, organizada e limpa
  * ------------------------------------------------------------- */
 
-export const INITIAL_USUARIOS: UsuarioRecord[] = [
-  { id: '1', code: '823', nome: 'Ademilson Carvalho da Silva', email: 'ademilson@itsagroservice.com.br', tipo: 'Administrativo', vinculo: 'RIO VERDE GO', status: 'Ativo', ultimoAcesso: 'Hoje às 09:14' },
-  { id: '2', code: '761', nome: 'Adriana Martins', email: 'adrianamartinslucio@gmail.com', tipo: 'Administrativo', vinculo: 'PASSO FUNDO RS', status: 'Ativo', ultimoAcesso: 'Hoje às 08:30' },
-  { id: '3', code: '108', nome: 'Adriano Faria', email: 'adriano.faria@inpasa.com.br', tipo: 'Cliente', vinculo: 'INPASA AGROINDUSTRIAL S/A - SIDROLANDIA', status: 'Ativo', ultimoAcesso: 'Ontem às 17:42' },
-  { id: '4', code: '90', nome: 'Adriano Renato Vieira', email: 'adrianorenato.vieira@adm.com', tipo: 'Cliente', vinculo: 'ADM DO BRASIL LTDA - SANTA MARIA', status: 'Ativo', ultimoAcesso: '06/10/2026' },
-  { id: '5', code: '211', nome: 'Aelton Ronny Lima Pereira - BUNGE', email: 'aelton.pereira@bunge.com', tipo: 'Cliente', vinculo: 'BUNGE ALIMENTOS S/A - MT (MT1)', status: 'Ativo', ultimoAcesso: '05/10/2026' },
-  { id: '6', code: '335', nome: 'Alan Eduardo Avelino Hochmann - Adm', email: 'alan.hochmann@adm.com', tipo: 'Cliente', vinculo: 'ADM DO BRASIL LTDA-MT', status: 'Ativo', ultimoAcesso: '04/10/2026' },
-  { id: '7', code: '220', nome: 'Alana Jussara da Costa Mendonça - BUNGE', email: 'alana.mendonca@bunge.com', tipo: 'Cliente', vinculo: 'BUNGE ALIMENTOS S/A - MT (MT1)', status: 'Ativo', ultimoAcesso: '03/10/2026' },
-  { id: '8', code: '116', nome: 'Alexandre Akira', email: 'alexandreakira.taso@adm.com', tipo: 'Cliente', vinculo: 'ADM DO BRASIL LTDA - MS', status: 'Ativo', ultimoAcesso: '02/10/2026' },
-  { id: '9', code: '422', nome: 'Alexandre Guimaraes da Silva', email: 'alexandre.silva@bunge.com', tipo: 'Cliente', vinculo: 'BUNGE ALIMENTOS S/A - MS', status: 'Ativo', ultimoAcesso: '01/10/2026' },
-  { id: '10', code: '229', nome: 'Alexia Thayna Rodrigues Barbosa', email: 'alexiathayna_rodriguesbarbosa@cargill.com', tipo: 'Cliente', vinculo: 'CARGILL AGRICOLA S A - PONTA GROSSA', status: 'Ativo', ultimoAcesso: '28/09/2026' },
-  { id: '11', code: '504', nome: 'Rafael Monteiro', email: 'rafael.monteiro@itsagro.com.br', tipo: 'Administrativo', vinculo: 'MATRIZ - SORRISO MT', status: 'Ativo', ultimoAcesso: 'Agora mesmo' },
-  { id: '12', code: '618', nome: 'Lucas Henrique Silveira', email: 'lucas.silveira@itsagroservice.com.br', tipo: 'Operacional', vinculo: 'FOB MT1 - SORRISO', status: 'Ativo', ultimoAcesso: 'Hoje às 11:05' }
-];
-
 export const INITIAL_CLIENTES: ClienteRecord[] = [
   // Nacionais
   { id: 'c1', code: '48', razaoSocial: 'ADM DO BRASIL LTDA', nomeFantasia: 'ADM Agro Matriz', nivel: 'Nacional', cnpj: '02.003.402/0009-22', email: 'fiscalizacoes@adm.com', telefone: '(11) 5185-3649', uf: 'MS', cidade: 'CAMPO GRANDE', status: 'Ativo' },

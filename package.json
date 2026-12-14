@@ -1,12 +1,21 @@
 {
-  "name": "react-vite-tailwind",
+  "name": "its-agroservice",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "IT'S AgroService — sistema de gestão agroindustrial (white-label AgroSphere'OS)",
   "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.api.json --noEmit",
+    "test": "playwright test",
+    "db:migrate": "node db/migrate.mjs",
+    "db:gerente": "node db/criar-gerente.mjs",
+    "check": "npm run typecheck && npm audit --omit=dev && npm run build"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.0",
@@ -27,7 +36,7 @@
     "@vitejs/plugin-react": "5.1.1",
     "tailwindcss": "4.1.17",
     "typescript": "5.9.3",
-    "vite": "7.3.2",
+    "vite": "^7.3.8",
     "vite-plugin-singlefile": "2.3.0"
   }
 }

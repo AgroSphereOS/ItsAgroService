@@ -1,8 +1,6 @@
 import { useMemo } from 'react';
 import {
-  ATENDENTES_INTEGRA, CARGAS_POR_HORA, COLABORADORES_ATENCAO, COMPOSICAO_EFETIVO,
-  COORDENACOES_PRODUCAO, LANCAMENTOS_DIARIOS, LOCAIS_MAPA, PRODUCAO_META, RANKING_BLOQUEIOS,
-  SERIE_ANUAL, SERIE_BLOQUEIOS_DIA, SERIE_CONFIABILIDADE, SERIE_PROATIVIDADE, SERIE_REGULARIDADE,
+  COMPOSICAO_EFETIVO, COORDENACOES_PRODUCAO, LANCAMENTOS_DIARIOS, LOCAIS_MAPA, PRODUCAO_META,
 } from '../data/gestao-data';
 import { useAdministracao } from '../providers/administracao-provider';
 import { useOperacao } from '../providers/operacao-provider';
@@ -89,16 +87,3 @@ export function useLiveMetrics(): LiveMetrics {
   }, [contasBancarias, cartoes, rubricas, metas, tagsPedagio, servicos, sementes, saldoConsolidado]);
 }
 
-export const liveSources = {
-  serieAnual: SERIE_ANUAL,
-  cargasPorHora: CARGAS_POR_HORA,
-  colaboradoresAtencao: COLABORADORES_ATENCAO,
-  rankingBloqueios: RANKING_BLOQUEIOS,
-  atendentesIntegra: ATENDENTES_INTEGRA,
-  seriesDesempenho: {
-    proatividade: SERIE_PROATIVIDADE,
-    regularidade: SERIE_REGULARIDADE,
-    confiabilidade: SERIE_CONFIABILIDADE,
-    bloqueios: SERIE_BLOQUEIOS_DIA,
-  },
-} as const;
