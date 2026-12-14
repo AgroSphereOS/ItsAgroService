@@ -72,8 +72,10 @@ export default async function handler(req: any, res: any) {
     responder(res, 403, { ok: false, error: 'origem_invalida' });
     return;
   }
+  let etapa = 'config';
   try {
     if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL missing');
+    etapa = 'consulta';
     const corpo = lerCorpo(req);
     const email = normalizarEmail(corpo.email);
     const senha = typeof corpo.senha === 'string' ? corpo.senha : '';
@@ -88,6 +90,7 @@ export default async function handler(req: any, res: any) {
       [email],
     );
     const linha = consulta[0];
+    etapa = 'senha';
     const senhaConfere = linha?.senha_hash
       ? await conferirSenha(senha, String(linha.senha_hash))
       : false;
@@ -107,6 +110,7 @@ export default async function handler(req: any, res: any) {
       return;
     }
 
+    etapa = 'sessao';
     const token = randomBytes(32).toString('base64url');
     const tokenHash = createHash('sha256').update(token).digest('hex');
     const expira = new Date(Date.now() + 12 * 60 * 60 * 1000).toISOString();
@@ -119,6 +123,6 @@ export default async function handler(req: any, res: any) {
     res.setHeader('Set-Cookie', `its_session=${token}; Path=/; HttpOnly; SameSite=Lax; Secure; Max-Age=43200`);
     responder(res, 200, { ok: true, user: usuario });
   } catch {
-    responder(res, 503, { ok: false, error: 'indisponivel', message: 'Servidor indisponível. Tente novamente.' });
+    responder(res, 503, { ok: false, error: 'indisponivel', etapa });
   }
 }
