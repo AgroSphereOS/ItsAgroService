@@ -159,16 +159,29 @@ export function DadosProvider({ perfil, empresa, demo, children }: DadosProvider
 
   useEffect(() => {
     let ativo = true;
-    const carregar = demo ? carregarDemo(perfil, empresa) : carregarServidor();
-    carregar
-      .then((resultado) => { if (ativo) { atual = resultado; setDados(resultado); } })
-      .catch(() => {
+    let timer: number | undefined;
+    let vazioAplicado = false;
+    const tentar = async () => {
+      try {
+        const resultado = demo ? await carregarDemo(perfil, empresa) : await carregarServidor();
         if (!ativo) return;
-        atual = completar(undefined, undefined);
-        setFalhou(true);
-        setDados(atual);
-      });
-    return () => { ativo = false; };
+        atual = resultado;
+        setDados(resultado);
+        setFalhou(false);
+        if (timer) window.clearInterval(timer);
+      } catch {
+        if (!ativo) return;
+        if (!vazioAplicado) {
+          atual = completar(undefined, undefined);
+          vazioAplicado = true;
+          setDados(atual);
+        }
+        setFalhou(false);
+      }
+    };
+    void tentar();
+    timer = window.setInterval(() => { void tentar(); }, 5000);
+    return () => { ativo = false; if (timer) window.clearInterval(timer); };
   }, [perfil, empresa, demo]);
 
   if (!dados) return <div className="auth-splash" role="status" aria-label="Carregando dados"><ITSLogoMark /></div>;

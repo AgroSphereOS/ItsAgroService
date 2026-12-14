@@ -405,8 +405,7 @@ export function RealtimeSync({ perfil, aoPerderSessao }: RealtimeSyncProps) {
           return;
         }
         falhasConsecutivas += 1;
-        definirStatus(falhasConsecutivas >= 2 ? 'error' : (online ? 'syncing' : 'local'));
-        if (falhasConsecutivas >= 2) online = false;
+        definirStatus('syncing');
         ultimaChecagem = 0;
       } finally {
         emAndamento = false;
