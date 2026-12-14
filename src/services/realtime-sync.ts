@@ -267,6 +267,7 @@ export function RealtimeSync({ perfil, aoPerderSessao }: RealtimeSyncProps) {
     let ultimaChecagem = 0;
     let online = false;
     let avisouOnline = false;
+    let falhasConsecutivas = 0;
     let timer: number | undefined;
 
     const ciclo = async () => {
@@ -284,9 +285,11 @@ export function RealtimeSync({ perfil, aoPerderSessao }: RealtimeSyncProps) {
             online = false;
           }
           if (!online) {
-            definirStatus('local');
+            falhasConsecutivas += 1;
+            definirStatus(falhasConsecutivas >= 2 ? 'error' : 'local');
             return;
           }
+          falhasConsecutivas = 0;
           definirStatus('syncing');
           if (!avisouOnline) {
             avisouOnline = true;
@@ -392,6 +395,7 @@ export function RealtimeSync({ perfil, aoPerderSessao }: RealtimeSyncProps) {
         }
 
         salvarMeta(meta);
+        falhasConsecutivas = 0;
         definirStatus('online');
       } catch (erro) {
         if (erro instanceof ErroSessao) {
@@ -400,8 +404,9 @@ export function RealtimeSync({ perfil, aoPerderSessao }: RealtimeSyncProps) {
           aoPerderSessao();
           return;
         }
-        definirStatus(online ? 'error' : 'local');
-        online = false;
+        falhasConsecutivas += 1;
+        definirStatus(falhasConsecutivas >= 2 ? 'error' : (online ? 'syncing' : 'local'));
+        if (falhasConsecutivas >= 2) online = false;
         ultimaChecagem = 0;
       } finally {
         emAndamento = false;
