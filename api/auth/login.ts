@@ -21,7 +21,7 @@ async function sqlNeon(query: string, params: unknown[] = []): Promise<Record<st
   try {
     dados = JSON.parse(texto) as { fields?: { name: string }[]; rows?: unknown[][] };
   } catch {
-    throw new Error('Invalid JSON');
+    throw new Error(`Invalid JSON (${texto.length} bytes)`);
   }
   const campos = dados.fields ?? [];
   return (dados.rows ?? []).map((linha) =>
@@ -132,11 +132,12 @@ export default async function handler(req: any, res: any) {
     res.setHeader('Set-Cookie', `its_session=${token}; Path=/; HttpOnly; SameSite=Lax; Secure; Max-Age=43200`);
     responder(res, 200, { ok: true, user: usuario });
   } catch (erro) {
+    const detalhe = erro instanceof Error ? erro.message : 'erro_desconhecido';
     responder(res, 503, {
       ok: false,
       error: 'indisponivel',
       etapa,
-      detalhe: erro instanceof Error ? erro.message : 'erro_desconhecido',
+      detalhe: detalhe === 'Invalid JSON' ? 'Resposta do banco não é JSON' : detalhe,
     });
   }
 }
