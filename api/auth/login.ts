@@ -25,7 +25,7 @@ export default async function handler(req: any, res: any) {
     return;
   }
   try {
-    const sql = getSql();
+    const sql = await getSql();
     const corpo = lerCorpo(req);
     const email = normalizarEmail(corpo.email);
     const senha = typeof corpo.senha === 'string' ? corpo.senha : '';

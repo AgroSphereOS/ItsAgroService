@@ -1,7 +1,5 @@
 import type { NeonQueryFunction } from '@neondatabase/serverless';
 
-const { neon } = await import('@neondatabase/serverless');
-
 /**
  * Conexão compartilhada com o Neon (serverless).
  * Arquivos com prefixo `_` em /api não viram endpoints no Vercel.
@@ -33,10 +31,11 @@ export function isEntity(value: unknown): value is EntityName {
 
 let cached: NeonQueryFunction<false, false> | null = null;
 
-export function getSql() {
+export async function getSql(): Promise<NeonQueryFunction<false, false>> {
   if (cached) return cached;
   const url = process.env.DATABASE_URL;
   if (!url) throw new Error('DATABASE_URL não configurada no servidor.');
+  const { neon } = await import('@neondatabase/serverless');
   cached = neon(url);
   return cached;
 }

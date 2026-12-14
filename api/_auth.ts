@@ -153,7 +153,7 @@ export function responder(res: any, status: number, corpo: unknown) {
 /* ---------------------------- sessões ---------------------------- */
 
 export async function criarSessao(req: any, res: any, userId: string) {
-  const sql = getSql();
+  const sql = await getSql();
   const token = randomBytes(32).toString('base64url');
   const expira = new Date(Date.now() + DURACAO_SESSAO_MS);
   await sql`INSERT INTO app_sessions (token_hash, user_id, expira_em) VALUES (${hashToken(token)}, ${userId}, ${expira.toISOString()})`;
@@ -164,12 +164,15 @@ export async function criarSessao(req: any, res: any, userId: string) {
 
 export async function encerrarSessao(req: any, res: any) {
   const token = lerCookies(req)[COOKIE_SESSAO];
-  if (token) await getSql()`DELETE FROM app_sessions WHERE token_hash = ${hashToken(token)}`;
+  if (token) {
+    const sql = await getSql();
+    await sql`DELETE FROM app_sessions WHERE token_hash = ${hashToken(token)}`;
+  }
   res.setHeader('Set-Cookie', montarCookie('', 0, req));
 }
 
 export async function encerrarSessoesDoUsuario(userId: string, exceto?: string) {
-  const sql = getSql();
+  const sql = await getSql();
   if (exceto) await sql`DELETE FROM app_sessions WHERE user_id = ${userId} AND token_hash <> ${hashToken(exceto)}`;
   else await sql`DELETE FROM app_sessions WHERE user_id = ${userId}`;
 }
@@ -194,7 +197,8 @@ export function linhaParaUsuario(linha: any): UsuarioSessao | null {
 export async function usuarioDaSessao(req: any): Promise<UsuarioSessao | null> {
   const token = tokenDaRequisicao(req);
   if (!token || token.length > 200) return null;
-  const linhas = await getSql()`
+  const sql = await getSql();
+  const linhas = await sql`
     SELECT u.id, u.email, u.nome, u.perfil, u.empresa, u.trocar_senha
     FROM app_sessions s JOIN app_users u ON u.id = s.user_id
     WHERE s.token_hash = ${hashToken(token)} AND s.expira_em > NOW() AND u.ativo = TRUE
@@ -242,7 +246,8 @@ export async function exigirUsuario(
  */
 export async function carregarPoliticaAcesso() {
   try {
-    const linhas = await getSql()`SELECT data FROM app_access_policy WHERE id = 1`;
+    const sql = await getSql();
+    const linhas = await sql`SELECT data FROM app_access_policy WHERE id = 1`;
     definirPoliticaAcesso(linhas[0] ? normalizarPolitica(linhas[0].data, TODAS_TELAS) ?? POLITICA_PADRAO : POLITICA_PADRAO);
   } catch {
     definirPoliticaAcesso(POLITICA_PADRAO);

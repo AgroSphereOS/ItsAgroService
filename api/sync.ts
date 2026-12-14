@@ -63,7 +63,7 @@ export default async function handler(req: any, res: any) {
   try {
     const usuario = await exigirUsuario(req, res);
     if (!usuario) return;
-    const sql = getSql();
+    const sql = await getSql();
     const legiveis = ENTITIES.filter((entidade) => podeLerEntidade(usuario.perfil, entidade));
 
     if (req.method === 'GET') {

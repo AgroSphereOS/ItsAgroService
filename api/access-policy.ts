@@ -27,7 +27,8 @@ export default async function handler(req: any, res: any) {
       const corpo = lerCorpo(req);
       const politica = normalizarPolitica(corpo.politica, TODAS_TELAS);
       if (!politica) return responder(res, 400, { ok: false, error: 'politica_invalida', message: 'Política em formato inválido.' });
-      await getSql()`
+      const sql = await getSql();
+      await sql`
         INSERT INTO app_access_policy (id, data, updated_at, updated_by)
         VALUES (1, ${JSON.stringify(politica)}::jsonb, NOW(), ${usuario.id})
         ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = NOW(), updated_by = EXCLUDED.updated_by`;
@@ -38,7 +39,8 @@ export default async function handler(req: any, res: any) {
     if (req.method === 'DELETE') {
       const usuario = await exigirUsuario(req, res, ['gerencia']);
       if (!usuario) return;
-      await getSql()`DELETE FROM app_access_policy WHERE id = 1`;
+      const sql = await getSql();
+      await sql`DELETE FROM app_access_policy WHERE id = 1`;
       definirPoliticaAcesso(POLITICA_PADRAO);
       return responder(res, 200, { ok: true, politica: POLITICA_PADRAO });
     }

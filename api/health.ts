@@ -11,7 +11,7 @@ export default async function handler(req: any, res: any) {
     return;
   }
   try {
-    const sql = getSql();
+    const sql = await getSql();
     const ping = await sql`SELECT 1 AS ok`;
     res.status(200).json({
       ok: true,

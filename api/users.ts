@@ -64,7 +64,7 @@ export default async function handler(req: any, res: any) {
   try {
     const gerente = await exigirUsuario(req, res, ['gerencia']);
     if (!gerente) return;
-    const sql = getSql();
+    const sql = await getSql();
 
     if (req.method === 'GET') {
       const linhas = await sql`
